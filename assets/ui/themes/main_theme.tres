@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ceerhjx4v37nr"]
+
+[ext_resource type="FontFile" uid="uid://cmy48v5ys3tjm" path="res://assets/fonts/PatrickHand-Regular.ttf" id="1_rlocv"]
+
+[resource]
+default_font = ExtResource("1_rlocv")
+default_font_size = 36

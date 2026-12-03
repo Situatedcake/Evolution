@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://042f11ifitf5"]
+
+[ext_resource type="Theme" uid="uid://ceerhjx4v37nr" path="res://assets/ui/themes/main_theme.tres" id="1_euy4r"]
+[ext_resource type="Script" uid="uid://id5bf51jwkd3" path="res://scripts/ui/main_menu.gd" id="2_bre17"]
+[ext_resource type="Shader" uid="uid://oqvqjdxcr17c" path="res://scenes/menu_background.gdshader" id="3_88kup"]
+[ext_resource type="Script" uid="uid://b00h83nk8kofu" path="res://scripts/ui/background/bubble_layer.gd" id="4_bh4e2"]
+[ext_resource type="PackedScene" uid="uid://itvc24skivda" path="res://scenes/organisms/background_euglena.tscn" id="5_3w8rc"]
+[ext_resource type="PackedScene" uid="uid://byeqv4vgvy2d8" path="res://scenes/organisms/background_organism.tscn" id="6_uxao6"]
+[ext_resource type="PackedScene" uid="uid://j2n6abfmfsd3" path="res://scenes/organisms/background_parmecium.tscn" id="7_vr0hv"]
+[ext_resource type="FontFile" uid="uid://dncbf1nkskvxi" path="res://assets/fonts/Chewy-Regular.ttf" id="8_a3hrp"]
+[ext_resource type="FontFile" uid="uid://cmy48v5ys3tjm" path="res://assets/fonts/PatrickHand-Regular.ttf" id="9_25m6f"]
+[ext_resource type="PackedScene" uid="uid://bygyj2mmwb0jy" path="res://scenes/interface/toast_notification.tscn" id="10_nkawv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxnf"]
+shader = ExtResource("3_88kup")
+shader_parameter/top_color = Color(0, 0.55, 0.49, 1)
+shader_parameter/middle_color = Color(0.02, 0.2, 0.29, 1)
+shader_parameter/bottom_color = Color(0.008, 0.012, 0.065, 1)
+
+[sub_resource type="Theme" id="Theme_ggytl"]
+
+[node name="MainMenu" type="Control" unique_id=1577032203]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_euy4r")
+script = ExtResource("2_bre17")
+
+[node name="background" type="ColorRect" parent="." unique_id=762113582]
+material = SubResource("ShaderMaterial_ekxnf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_ggytl")
+color = Color(0.8392157, 1, 0.87058824, 1)
+
+[node name="bacgroundGlow" type="ColorRect" parent="." unique_id=92280932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.09019608)
+
+[node name="BubbleLayer" type="Node2D" parent="." unique_id=434954741]
+script = ExtResource("4_bh4e2")
+
+[node name="OrganismLayer" type="Control" parent="." unique_id=706620594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackgroundEuglena" parent="OrganismLayer" unique_id=1777068254 instance=ExtResource("5_3w8rc")]
+position = Vector2(279, 323)
+
+[node name="BackgroundEuglena2" parent="OrganismLayer" unique_id=208760549 instance=ExtResource("5_3w8rc")]
+position = Vector2(943, 622)
+
+[node name="BackgroundOrganism2" parent="OrganismLayer" unique_id=493302144 instance=ExtResource("6_uxao6")]
+position = Vector2(1073, 135)
+
+[node name="BackgroundOrganism3" parent="OrganismLayer" unique_id=1364027635 instance=ExtResource("6_uxao6")]
+position = Vector2(1449, 596)
+
+[node name="BackgroundParmcium" parent="OrganismLayer" unique_id=447476360 instance=ExtResource("7_vr0hv")]
+position = Vector2(432, 776)
+
+[node name="BackgroundParmcium2" parent="OrganismLayer" unique_id=1014736203 instance=ExtResource("7_vr0hv")]
+position = Vector2(1747, 870)
+
+[node name="MenuCenter" type="CenterContainer" parent="." unique_id=1143389951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="MenuCenter" unique_id=763656983]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="MenuCenter/Content" unique_id=1883849262]
+custom_maximum_size = Vector2(-1, 220)
+propagate_maximum_size = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+theme_override_colors/font_color = Color(0.95686275, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09411765, 0.1254902, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = ExtResource("8_a3hrp")
+theme_override_font_sizes/font_size = 150
+text = "EVOLUTION
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MenuCenter/Content" unique_id=1095125952]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.827451, 0.8509804, 1)
+theme_override_font_sizes/font_size = 22
+text = "LIFE SIMULATION PROJECT"
+horizontal_alignment = 1
+
+[node name="MenuSpacer" type="Control" parent="MenuCenter/Content" unique_id=1314300089]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SimulationModeButton" type="Button" parent="MenuCenter/Content" unique_id=1022135465]
+custom_minimum_size = Vector2(360, 62)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("9_25m6f")
+text = "Simulation"
+flat = true
+icon_alignment = 1
+
+[node name="FreeModeButton" type="Button" parent="MenuCenter/Content" unique_id=1315001876]
+custom_minimum_size = Vector2(360, 62)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("9_25m6f")
+text = "Free Adventure"
+flat = true
+icon_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="MenuCenter/Content" unique_id=41834419]
+custom_minimum_size = Vector2(360, 62)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("9_25m6f")
+text = "Settings"
+flat = true
+
+[node name="ExitButton" type="Button" parent="MenuCenter/Content" unique_id=955956621]
+custom_minimum_size = Vector2(360, 62)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("9_25m6f")
+text = "Exit"
+flat = true
+
+[node name="ToastNotification" parent="." unique_id=247882738 instance=ExtResource("10_nkawv")]
+layout_mode = 1

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dwxhcn2lcrfwc"]
+
+[ext_resource type="Script" uid="uid://c810c5e0dicpc" path="res://scripts/organisms/background/organism_visual.gd" id="1_7450f"]
+[ext_resource type="Script" uid="uid://qibg5ug61yv5" path="res://scripts/organisms/background/organelles_visual.gd" id="2_isjdn"]
+
+[sub_resource type="Shader" id="Shader_m2775"]
+code = "
+shader_type canvas_item;
+
+uniform vec4 center_color : source_color =
+    vec4(0.58, 0.73, 0.47, 0.85);
+
+uniform vec4 edge_color : source_color =
+    vec4(0.18, 0.39, 0.30, 0.65);
+
+uniform float cell_radius = 58.0;
+
+varying vec2 local_position;
+
+
+void vertex() {
+    local_position = VERTEX;
+}
+
+
+void fragment() {
+    float radial_distance = length(local_position)
+        / cell_radius;
+
+    float gradient = smoothstep(
+        0.0,
+        1.0,
+        radial_distance
+    );
+
+    vec4 cell_color = mix(
+        center_color,
+        edge_color,
+        gradient
+    );
+
+    float pulse = sin(TIME * 0.8) * 0.025;
+
+    cell_color.rgb += vec3(pulse);
+
+    COLOR = cell_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2775"]
+shader = SubResource("Shader_m2775")
+shader_parameter/center_color = Color(0.58, 0.73, 0.47, 0.85)
+shader_parameter/edge_color = Color(0.18, 0.39, 0.3, 0.65)
+shader_parameter/cell_radius = 58.0
+
+[node name="Visual" type="Node2D" unique_id=1861772820]
+script = ExtResource("1_7450f")
+point_count = 48
+pseudopodia_length = 25.0
+pseudopodia_width = 4.0
+pseudopodia_speed = 1.4
+
+[node name="Cytoplasm" type="Polygon2D" parent="." unique_id=1460836226]
+material = SubResource("ShaderMaterial_m2775")
+
+[node name="Membrane" type="Line2D" parent="." unique_id=1822225587]
+
+[node name="Organelles" type="Node2D" parent="." unique_id=541732638]
+script = ExtResource("2_isjdn")

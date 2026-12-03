@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cap2j6uxuv7y7"]
+
+[ext_resource type="Script" uid="uid://dmmukmxivgokm" path="res://scripts/tests/phenotype_test.gd" id="1_q601t"]
+
+[node name="phenotype_test" type="Node" unique_id=1656651578]
+script = ExtResource("1_q601t")

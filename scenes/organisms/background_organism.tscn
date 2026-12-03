@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://byeqv4vgvy2d8"]
+
+[ext_resource type="Script" uid="uid://ee5ts5t7mcjs" path="res://scripts/organisms/background/background_organism.gd" id="1_emqa3"]
+[ext_resource type="PackedScene" uid="uid://dwxhcn2lcrfwc" path="res://scenes/organisms/visualas/amoeba_visual.tscn" id="2_emqa3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ggytl"]
+radius = 60.0
+
+[node name="BackgroundOrganism" type="Node2D" unique_id=1777068254]
+script = ExtResource("1_emqa3")
+base_speed = 10.0
+acceleration = 1.5
+rotation_speed = 0.0
+direction_change_interval = 7.0
+avoid_speed = 40.0
+escape_speed = 100.0
+avoid_angle = 20.0
+avoid_turn_speed = 0.8
+min_activity_duration = 8.0
+max_activity_duration = 20.0
+min_rest_duration = 3.0
+max_rest_duration = 7.0
+
+[node name="Visual" parent="." unique_id=1861772820 instance=ExtResource("2_emqa3")]
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=133812971]
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1031875068]
+shape = SubResource("CircleShape2D_ggytl")

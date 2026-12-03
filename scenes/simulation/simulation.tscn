@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://gg0goxfbupaf"]
+
+[ext_resource type="Script" uid="uid://tehy2j0mmiis" path="res://scripts/simulation/simulation.gd" id="1_2ksak"]
+
+[node name="Simulation" type="Node2D" unique_id=1788310001]
+script = ExtResource("1_2ksak")
+
+[node name="World" type="Node2D" parent="." unique_id=137833588]
+
+[node name="Camera2D" type="Camera2D" parent="World" unique_id=160248772]
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1843340115]
+
+[node name="DebugLabel" type="Label" parent="Interface" unique_id=11929101]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 72.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 24

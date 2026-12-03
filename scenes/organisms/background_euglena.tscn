@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://itvc24skivda"]
+
+[ext_resource type="Script" uid="uid://ee5ts5t7mcjs" path="res://scripts/organisms/background/background_organism.gd" id="1_sxnnh"]
+[ext_resource type="Script" uid="uid://bvmio6bj6jbaw" path="res://scripts/organisms/background/euglena_visual.gd" id="2_6hv3h"]
+[ext_resource type="Script" uid="uid://rk8jkogje7iu" path="res://scripts/organisms/background/euglena_organelles.gd" id="3_sxnnh"]
+
+[sub_resource type="Shader" id="Shader_m2775"]
+code = "
+shader_type canvas_item;
+
+uniform vec4 center_color : source_color =
+    vec4(0.58, 0.73, 0.47, 0.85);
+
+uniform vec4 edge_color : source_color =
+    vec4(0.18, 0.39, 0.30, 0.65);
+
+uniform float cell_radius = 58.0;
+
+varying vec2 local_position;
+
+
+void vertex() {
+    local_position = VERTEX;
+}
+
+
+void fragment() {
+    float radial_distance = length(local_position)
+        / cell_radius;
+
+    float gradient = smoothstep(
+        0.0,
+        1.0,
+        radial_distance
+    );
+
+    vec4 cell_color = mix(
+        center_color,
+        edge_color,
+        gradient
+    );
+
+    float pulse = sin(TIME * 0.8) * 0.025;
+
+    cell_color.rgb += vec3(pulse);
+
+    COLOR = cell_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2775"]
+shader = SubResource("Shader_m2775")
+shader_parameter/center_color = Color(0.60784316, 0.74509805, 0.39607844, 0.8509804)
+shader_parameter/edge_color = Color(0.20784314, 0.41960785, 0.21176471, 0.7019608)
+shader_parameter/cell_radius = 65.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ulbjk"]
+radius = 25.0
+height = 130.0
+
+[node name="BackgroundEuglena" type="Node2D" unique_id=1777068254]
+script = ExtResource("1_sxnnh")
+base_speed = 55.0
+acceleration = 3.0
+rotation_speed = 3.0
+rotate_body = true
+screen_margin = 160.0
+avoid_speed = 100.0
+escape_speed = 200.0
+max_activity_duration = 15.0
+min_rest_duration = 1.0
+max_rest_duration = 3.0
+
+[node name="Visual" type="Node2D" parent="." unique_id=498880084]
+script = ExtResource("2_6hv3h")
+
+[node name="Cytoplasm" type="Polygon2D" parent="Visual" unique_id=1929032864]
+material = SubResource("ShaderMaterial_m2775")
+
+[node name="Membrane" type="Line2D" parent="Visual" unique_id=681770200]
+
+[node name="Flagellum" type="Line2D" parent="Visual" unique_id=1956337399]
+
+[node name="Organelles" type="Node2D" parent="Visual" unique_id=62937790]
+script = ExtResource("3_sxnnh")
+chloroplast_length = 11.0
+chloroplast_width = 4.0
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=133812971]
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1031875068]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ulbjk")

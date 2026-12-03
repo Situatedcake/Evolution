@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://1pxqjp0bivcr"]
+
+[ext_resource type="Script" uid="uid://c4wf0haqt0irl" path="res://scripts/tests/genome_test.gd" id="1_ermnq"]
+
+[node name="GenomeTest" type="Node" unique_id=801431649]
+script = ExtResource("1_ermnq")

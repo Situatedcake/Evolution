@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://brpvtqqlsumc0"]
+
+[ext_resource type="Theme" uid="uid://ceerhjx4v37nr" path="res://assets/ui/themes/main_theme.tres" id="1_wvovh"]
+[ext_resource type="Script" uid="uid://dr0532lfm2pvv" path="res://scenes/interface/trait_row.gd" id="2_47pim"]
+
+[node name="TraitRow" type="VBoxContainer" unique_id=298453701]
+custom_minimum_size = Vector2(360, 90)
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_wvovh")
+theme_override_constants/separation = 8
+script = ExtResource("2_47pim")
+
+[node name="Header" type="HBoxContainer" parent="." unique_id=753407148]
+layout_mode = 2
+
+[node name="TraitName" type="Label" parent="Header" unique_id=273250911]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95686275, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Membrane strength"
+
+[node name="TraitValue" type="Label" parent="Header" unique_id=1431505611]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5019608, 0.9490196, 0.8745098, 1)
+theme_override_font_sizes/font_size = 26
+text = "1 / 10"
+horizontal_alignment = 2
+
+[node name="Controls" type="HBoxContainer" parent="." unique_id=1494832443]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DecreaseButton" type="Button" parent="Controls" unique_id=941206242]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "-"
+flat = true
+
+[node name="Segments" type="HBoxContainer" parent="Controls" unique_id=164584491]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="IncreaseButton" type="Button" parent="Controls" unique_id=198646675]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "+"
+flat = true

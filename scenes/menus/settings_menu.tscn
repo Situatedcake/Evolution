@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dk6ufuulj3esp"]
+
+[ext_resource type="Theme" uid="uid://ceerhjx4v37nr" path="res://assets/ui/themes/main_theme.tres" id="1_7i3iu"]
+[ext_resource type="Script" uid="uid://bedufw63pjaqy" path="res://scripts/ui/settings_menu.gd" id="2_s2d1y"]
+
+[node name="SettingsMenu" type="Control" unique_id=509679933]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7i3iu")
+script = ExtResource("2_s2d1y")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=518788549]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.023529412, 0.0627451, 0.10980392, 0.9019608)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1415828488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=471932604]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Content" unique_id=801780899]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Content" unique_id=53167752]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="DisplayModeRow" type="HBoxContainer" parent="Center/Content" unique_id=1745955629]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Content/DisplayModeRow" unique_id=163010120]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Display mode"
+
+[node name="DisplayMode" type="OptionButton" parent="Center/Content/DisplayModeRow" unique_id=2049903837]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="ResolutionRow" type="HBoxContainer" parent="Center/Content" unique_id=1139622609]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Content/ResolutionRow" unique_id=860234613]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution"
+
+[node name="Resolution" type="OptionButton" parent="Center/Content/ResolutionRow" unique_id=1234269968]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="BottomSpacer" type="Control" parent="Center/Content" unique_id=1675177265]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="ApplyButton" type="Button" parent="Center/Content" unique_id=166242118]
+layout_mode = 2
+text = "APPLY"
+flat = true
+
+[node name="BackButton" type="Button" parent="Center/Content" unique_id=37641235]
+layout_mode = 2
+text = "BACK"
+flat = true

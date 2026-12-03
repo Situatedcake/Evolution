@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bygyj2mmwb0jy"]
+
+[ext_resource type="Script" uid="uid://r6q4ycyly6u6" path="res://scripts/ui/toast_notification.gd" id="1_anfdc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6i5xg"]
+bg_color = Color(1, 1, 1, 0.101960786)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[node name="ToastNotification" type="Control" unique_id=247882738]
+z_index = 100
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_anfdc")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1645719261]
+custom_minimum_size = Vector2(300, 65)
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6i5xg")
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=1282452821]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="Message" type="Label" parent="Panel/Margin" unique_id=1168871588]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Work in progress"
+horizontal_alignment = 1
+vertical_alignment = 1

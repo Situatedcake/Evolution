@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://bb8jgau7fgt4i"]
+
+[ext_resource type="Theme" uid="uid://ceerhjx4v37nr" path="res://assets/ui/themes/main_theme.tres" id="1_jumk5"]
+[ext_resource type="Shader" uid="uid://oqvqjdxcr17c" path="res://scenes/menu_background.gdshader" id="2_pxj5l"]
+[ext_resource type="Script" uid="uid://vpc7m6fj50t2" path="res://scripts/ui/organism_creator.gd" id="2_wmhqn"]
+[ext_resource type="FontFile" uid="uid://dncbf1nkskvxi" path="res://assets/fonts/Chewy-Regular.ttf" id="3_pxj5l"]
+[ext_resource type="Script" uid="uid://cqnkfj11hyl8r" path="res://scripts/ui/effects/button_feedback.gd" id="5_ka7aa"]
+[ext_resource type="Script" uid="uid://dubkc3bspyv04" path="res://scripts/organisms/visuals/genome_visual_controller.gd" id="5_kqsom"]
+[ext_resource type="PackedScene" uid="uid://dwxhcn2lcrfwc" path="res://scenes/organisms/visualas/amoeba_visual.tscn" id="5_okfqx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wmhqn"]
+shader = ExtResource("2_pxj5l")
+shader_parameter/top_color = Color(0, 0.55, 0.49, 1)
+shader_parameter/middle_color = Color(0.02, 0.2, 0.29, 1)
+shader_parameter/bottom_color = Color(0.008, 0.012, 0.065, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xy2oe"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(1, 1, 1, 0.050980393)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.2509804)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6i5xg"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5019608, 0.9490196, 0.8745098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxj5l"]
+bg_color = Color(0.023529412, 0.09411765, 0.1254902, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14901961)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nx87o"]
+bg_color = Color(1, 1, 1, 0.03137255)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14901961)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="OrganismCreator" type="Control" unique_id=902458926]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jumk5")
+script = ExtResource("2_wmhqn")
+
+[node name="Background" type="ColorRect" parent="." unique_id=88299951]
+material = SubResource("ShaderMaterial_wmhqn")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=823093224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 40
+
+[node name="Layout" type="VBoxContainer" parent="MainMargin" unique_id=1794528509]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="MainMargin/Layout" unique_id=1210321602]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleGroup" type="VBoxContainer" parent="MainMargin/Layout/Header" unique_id=1636535734]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Title" type="Label" parent="MainMargin/Layout/Header/TitleGroup" unique_id=1170388260]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_pxj5l")
+theme_override_font_sizes/font_size = 48
+text = "Organism Creator"
+
+[node name="Subtitle" type="Label" parent="MainMargin/Layout/Header/TitleGroup" unique_id=172904515]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.827451, 0.8509804, 1)
+theme_override_font_sizes/font_size = 22
+text = "EVOLUTION"
+
+[node name="NameCenter" type="CenterContainer" parent="MainMargin/Layout/Header" unique_id=385569744]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SpeciesName" type="LineEdit" parent="MainMargin/Layout/Header/NameCenter" unique_id=148906650]
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_xy2oe")
+theme_override_styles/focus = SubResource("StyleBoxFlat_6i5xg")
+text = "Species 001"
+placeholder_text = "Enter species name"
+alignment = 1
+max_length = 32
+
+[node name="PointsGroup" type="VBoxContainer" parent="MainMargin/Layout/Header" unique_id=1790469551]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="PointsTitle" type="Label" parent="MainMargin/Layout/Header/PointsGroup" unique_id=788181972]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.827451, 0.8509804, 1)
+theme_override_font_sizes/font_size = 22
+text = "AVAILABLE POINTS"
+horizontal_alignment = 2
+
+[node name="PointsValue" type="Label" parent="MainMargin/Layout/Header/PointsGroup" unique_id=891113583]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5019608, 0.9490196, 0.8745098, 1)
+theme_override_font_sizes/font_size = 48
+text = "20 / 20"
+horizontal_alignment = 2
+
+[node name="EditorBody" type="HBoxContainer" parent="MainMargin/Layout" unique_id=991070100]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PhysicalTraits" type="VBoxContainer" parent="MainMargin/Layout/EditorBody" unique_id=1294711773]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="MainMargin/Layout/EditorBody/PhysicalTraits" unique_id=2002172123]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.827451, 0.8509804, 1)
+theme_override_font_sizes/font_size = 30
+text = "PHYSICAL TRAITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PreviewContainer" type="PanelContainer" parent="MainMargin/Layout/EditorBody" unique_id=147700686]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pxj5l")
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="MainMargin/Layout/EditorBody/PreviewContainer" unique_id=1210927442]
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="MainMargin/Layout/EditorBody/PreviewContainer/PreviewViewportContainer" unique_id=1012283784]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_2d = 2
+size = Vector2i(1022, 660)
+render_target_update_mode = 4
+
+[node name="PreviewWorld" type="Node2D" parent="MainMargin/Layout/EditorBody/PreviewContainer/PreviewViewportContainer/PreviewViewport" unique_id=2132899501]
+
+[node name="Camera2D" type="Camera2D" parent="MainMargin/Layout/EditorBody/PreviewContainer/PreviewViewportContainer/PreviewViewport/PreviewWorld" unique_id=800281821]
+zoom = Vector2(2.5, 2.5)
+
+[node name="Organism" type="Node2D" parent="MainMargin/Layout/EditorBody/PreviewContainer/PreviewViewportContainer/PreviewViewport/PreviewWorld" unique_id=572929212]
+script = ExtResource("5_kqsom")
+
+[node name="AmoebaVisual" parent="MainMargin/Layout/EditorBody/PreviewContainer/PreviewViewportContainer/PreviewViewport/PreviewWorld/Organism" unique_id=1861772820 instance=ExtResource("5_okfqx")]
+
+[node name="BiologicalTraits" type="VBoxContainer" parent="MainMargin/Layout/EditorBody" unique_id=1746709189]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="MainMargin/Layout/EditorBody/BiologicalTraits" unique_id=1999982673]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.827451, 0.8509804, 1)
+theme_override_font_sizes/font_size = 30
+text = "	BIOLOGICAL TRAITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TraitDescription" type="PanelContainer" parent="MainMargin/Layout" unique_id=193869589]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nx87o")
+
+[node name="Margin" type="MarginContainer" parent="MainMargin/Layout/TraitDescription" unique_id=798616089]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="MainMargin/Layout/TraitDescription/Margin" unique_id=873732901]
+layout_mode = 2
+
+[node name="TraitName" type="Label" parent="MainMargin/Layout/TraitDescription/Margin/Content" unique_id=1511812609]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5019608, 0.9490196, 0.8745098, 1)
+theme_override_font_sizes/font_size = 30
+text = "	Thermotolerance"
+
+[node name="Description" type="Label" parent="MainMargin/Layout/TraitDescription/Margin/Content" unique_id=228375149]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8509804, 0.90588236, 0.90588236, 1)
+theme_override_font_sizes/font_size = 24
+text = "Resistance to environmental temperature stress."
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="MainMargin/Layout" unique_id=75445821]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainMargin/Layout/Footer" unique_id=772436393]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+text = "BACK"
+flat = true
+script = ExtResource("5_ka7aa")
+
+[node name="LeftSpacer" type="Control" parent="MainMargin/Layout/Footer" unique_id=607151608]
+layout_mode = 2
+size_flags_horizontal = 2
+mouse_filter = 2
+
+[node name="ResetButton" type="Button" parent="MainMargin/Layout/Footer" unique_id=687452693]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+text = "RESET"
+flat = true
+script = ExtResource("5_ka7aa")
+
+[node name="RightSpacer" type="Control" parent="MainMargin/Layout/Footer" unique_id=1653878352]
+layout_mode = 2
+size_flags_horizontal = 2
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="MainMargin/Layout/Footer" unique_id=146188052]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+disabled = true
+text = "START"
+flat = true
+script = ExtResource("5_ka7aa")
