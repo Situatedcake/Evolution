@@ -64,9 +64,7 @@ func trait_factor(trait_id: String) -> float:
 
 
 func structure_factor(structure_id: String) -> float:
-	return float(
-		genome.get_structure_level(structure_id)
-	) / float(StructureCatalog.MAX_LEVEL)
+	return phenotype.expressed_level(structure_id) / float(StructureCatalog.MAX_LEVEL)
 
 func recalculate() -> void:
 	calculate_physical_stats()
@@ -131,6 +129,7 @@ func calculate_physical_stats() -> void:
 	detection_radius = lerpf(
 		35.0, 180.0, sensitivity
 	)
+	detection_radius *= 1.0 + 0.2 * structure_factor("photoreceptor")
 	
 func calculate_vital_stats() -> void:
 	var size_factor := trait_factor("size")

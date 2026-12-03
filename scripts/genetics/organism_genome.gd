@@ -130,7 +130,7 @@ func is_valid_for_creator() -> bool:
 	)
 
 func has_trait(trait_id: String) -> bool:
-	return get_traits().has(trait_id)
+	return TraitCatalog.DATA.has(trait_id)
 
 
 func get_trait(trait_id: String) -> int:

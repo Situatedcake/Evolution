@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://gg0goxfbupaf"]
 
 [ext_resource type="Script" uid="uid://tehy2j0mmiis" path="res://scripts/simulation/simulation.gd" id="1_2ksak"]
+[ext_resource type="Script" uid="uid://bfnmtltn0lwku" path="res://scripts/world/simulation_camera.gd" id="2_iicj5"]
+[ext_resource type="Script" uid="uid://dbigf6mtpf00m" path="res://scripts/world/environment_renderer.gd" id="3_332bl"]
+[ext_resource type="Script" uid="uid://y32nts5hyc3v" path="res://scripts/world/food_renderer.gd" id="4_01gxh"]
+[ext_resource type="Script" uid="uid://c0ivdg1h0bwox" path="res://scripts/organisms/visuals/organism_layer.gd" id="5_tnmvs"]
+[ext_resource type="Script" uid="uid://bt724lnfmtkwr" path="res://scripts/ui/simulation_hud.gd" id="6_332bl"]
+[ext_resource type="Theme" path="res://assets/ui/themes/simulation_theme.tres" id="7_01gxh"]
 
 [node name="Simulation" type="Node2D" unique_id=1788310001]
 script = ExtResource("1_2ksak")
@@ -8,12 +14,219 @@ script = ExtResource("1_2ksak")
 [node name="World" type="Node2D" parent="." unique_id=137833588]
 
 [node name="Camera2D" type="Camera2D" parent="World" unique_id=160248772]
+script = ExtResource("2_iicj5")
+
+[node name="Water" type="Sprite2D" parent="World" unique_id=483994041]
+script = ExtResource("3_332bl")
+
+[node name="Food" type="Node2D" parent="World" unique_id=841268993]
+script = ExtResource("4_01gxh")
+
+[node name="OrganismLayer" type="Node2D" parent="World" unique_id=20813731]
+script = ExtResource("5_tnmvs")
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=1843340115]
+script = ExtResource("6_332bl")
 
-[node name="DebugLabel" type="Label" parent="Interface" unique_id=11929101]
-offset_left = 32.0
-offset_top = 32.0
-offset_right = 72.0
-offset_bottom = 55.0
-theme_override_font_sizes/font_size = 24
+[node name="Population" type="PanelContainer" parent="Interface" unique_id=1095052036]
+custom_minimum_size = Vector2(364, 0)
+offset_left = 28.0
+offset_top = 26.0
+theme = ExtResource("7_01gxh")
+
+[node name="Content" type="VBoxContainer" parent="Interface/Population" unique_id=1164725223]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="HBoxContainer" parent="Interface/Population/Content" unique_id=463916033]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Species" type="Label" parent="Interface/Population/Content/Heading" unique_id=1733966710]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SpeciesTitle"
+text_overrun_behavior = 3
+
+[node name="Time" type="PanelContainer" parent="Interface/Population/Content/Heading" unique_id=969466000]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ClockTile"
+
+[node name="Clock" type="Label" parent="Interface/Population/Content/Heading/Time" unique_id=1168709851]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Simulation time"
+theme_type_variation = &"Caption"
+
+[node name="Metrics" type="HBoxContainer" parent="Interface/Population/Content" unique_id=491489820]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Living" type="PanelContainer" parent="Interface/Population/Content/Metrics" unique_id=1457519569]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatTile"
+
+[node name="Text" type="VBoxContainer" parent="Interface/Population/Content/Metrics/Living" unique_id=1948300845]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LivingValue" type="Label" parent="Interface/Population/Content/Metrics/Living/Text" unique_id=258592903]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Metric"
+theme_override_colors/font_color = Color(0.6627451, 0.91764706, 0.8352941, 1)
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Interface/Population/Content/Metrics/Living/Text" unique_id=535717959]
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "Living"
+horizontal_alignment = 1
+
+[node name="Births" type="PanelContainer" parent="Interface/Population/Content/Metrics" unique_id=1109050630]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatTile"
+
+[node name="Text" type="VBoxContainer" parent="Interface/Population/Content/Metrics/Births" unique_id=71344654]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BirthsValue" type="Label" parent="Interface/Population/Content/Metrics/Births/Text" unique_id=1648588889]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Metric"
+theme_override_colors/font_color = Color(0.7137255, 0.8627451, 0.9137255, 1)
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Interface/Population/Content/Metrics/Births/Text" unique_id=991694707]
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "Births"
+horizontal_alignment = 1
+
+[node name="Deaths" type="PanelContainer" parent="Interface/Population/Content/Metrics" unique_id=1858512507]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatTile"
+
+[node name="Text" type="VBoxContainer" parent="Interface/Population/Content/Metrics/Deaths" unique_id=1478999436]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DeathsValue" type="Label" parent="Interface/Population/Content/Metrics/Deaths/Text" unique_id=17965477]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Metric"
+theme_override_colors/font_color = Color(0.89411765, 0.7490196, 0.61960787, 1)
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Interface/Population/Content/Metrics/Deaths/Text" unique_id=80457556]
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "Deaths"
+horizontal_alignment = 1
+
+[node name="Controls" type="HBoxContainer" parent="Interface/Population/Content" unique_id=1920453274]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Pause" type="Button" parent="Interface/Population/Content/Controls" unique_id=2114581611]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Pause or resume the simulation"
+theme_type_variation = &"PlayButton"
+text = "Pause"
+
+[node name="Speed" type="Button" parent="Interface/Population/Content/Controls" unique_id=976754890]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Change simulation speed"
+text = "1x"
+
+[node name="Menu" type="Button" parent="Interface/Population/Content/Controls" unique_id=1856700491]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Return to the main menu"
+text = "Main Menu"
+
+[node name="Inspector" type="PanelContainer" parent="Interface" unique_id=534707209]
+custom_minimum_size = Vector2(364, 0)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -26.0
+offset_bottom = -26.0
+grow_vertical = 0
+theme = ExtResource("7_01gxh")
+
+[node name="Content" type="VBoxContainer" parent="Interface/Inspector" unique_id=899772792]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Subject" type="Label" parent="Interface/Inspector/Content" unique_id=1744272488]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InspectorTitle"
+
+[node name="Detail" type="Label" parent="Interface/Inspector/Content" unique_id=653576206]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+
+[node name="Meters" type="VBoxContainer" parent="Interface/Inspector/Content" unique_id=923306896]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="First" type="HBoxContainer" parent="Interface/Inspector/Content/Meters" unique_id=337134520]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FirstLabel" type="Label" parent="Interface/Inspector/Content/Meters/First" unique_id=1493343966]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Caption"
+
+[node name="FirstMeter" type="ProgressBar" parent="Interface/Inspector/Content/Meters/First" unique_id=1350970435]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(145, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="Second" type="HBoxContainer" parent="Interface/Inspector/Content/Meters" unique_id=77620669]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SecondLabel" type="Label" parent="Interface/Inspector/Content/Meters/Second" unique_id=782731431]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"Caption"
+
+[node name="SecondMeter" type="ProgressBar" parent="Interface/Inspector/Content/Meters/Second" unique_id=372106491]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(145, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"SecondaryMeter"
+max_value = 1.0
+step = 0.001
+show_percentage = false

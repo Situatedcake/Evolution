@@ -1,0 +1,49 @@
+class_name LifeHistory
+extends RefCounted
+
+var lifetime := 0.0
+var moving_time := 0.0
+var distance := 0.0
+var starvation_time := 0.0
+var cold_time := 0.0
+var cold_dose := 0.0
+var heat_time := 0.0
+var heat_dose := 0.0
+var chemical_time := 0.0
+var chemical_dose := 0.0
+var light_exposure := 0.0
+var damage_received := 0.0
+var food_energy := 0.0
+var predation_energy := 0.0
+var photosynthesis_energy := 0.0
+var reproductions := 0
+var use_time: Dictionary[String, float] = {}
+var use_count: Dictionary[String, int] = {}
+var _in_use: Dictionary[String, bool] = {}
+
+
+func record_step(delta: float, travelled: float, starving: bool, cold: float, heat: float,
+		chemical: float, light: float, usage: Dictionary[String, float]) -> void:
+	lifetime += delta
+	distance += travelled
+	if travelled > 0.0:
+		moving_time += delta
+	if starving:
+		starvation_time += delta
+	if cold > 0.0:
+		cold_time += delta
+		cold_dose += cold * delta
+	if heat > 0.0:
+		heat_time += delta
+		heat_dose += heat * delta
+	if chemical > 0.0:
+		chemical_time += delta
+		chemical_dose += chemical * delta
+	light_exposure += light * delta
+	for id in StructureCatalog.IDS:
+		var active: bool = usage.get(id, 0.0) > 0.0
+		if active:
+			use_time[id] = use_time.get(id, 0.0) + delta
+			if not _in_use.get(id, false):
+				use_count[id] = use_count.get(id, 0) + 1
+		_in_use[id] = active

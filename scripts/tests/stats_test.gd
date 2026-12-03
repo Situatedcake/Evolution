@@ -115,6 +115,41 @@ func run_tests() -> void:
 		assert(is_finite(float(value)))
 		assert(float(value) >= 0.0)
 
+	var usage: Dictionary[String, float] = {"flagella": 1.0}
+	var rested_speed := stats.max_speed
+	assert(phenotype.update_structures(8.0, {}) > 0.0)
+	stats.recalculate()
+	assert(stats.max_speed < rested_speed)
+	assert(phenotype.expressed_level("pseudopodia") == 0.0)
+	var rested := phenotype.expressed_level("flagella")
+	phenotype.update_structures(8.0, usage)
+	assert(phenotype.expressed_level("flagella") > rested)
+	assert(genome.get_structure_level("flagella") == 3)
+	var newborn := OrganismPhenotype.new(genome.clone())
+	assert(newborn.expressed_level("flagella") == 3.0)
+
+	var state := OrganismState.new(stats, 1, 1, 12.0)
+	assert(state.spend_energy(2000.0) == 12.0)
+	assert(state.gain_energy(INF) == 0.0)
+	state.energy = NAN
+	assert(state.energy == 0.0)
+	assert(state.gain_energy(2000.0) == stats.max_energy)
+	state.division_progress = 2.0
+	assert(state.can_divide())
+	var injury := state.damage(10.0, OrganismState.Death.PREDATION)
+	assert(injury > 0.0 and is_equal_approx(state.heal(100.0), injury))
+	state.advance_age(stats.max_age)
+	assert(not state.can_divide() and not state.die(OrganismState.Death.PREDATION))
+	assert(state.death_cause == OrganismState.Death.OLD_AGE)
+
+	var history := LifeHistory.new()
+	for i in 2:
+		history.record_step(0.5, 2.0, true, 0.2, 0.0, 0.1, 0.8, usage)
+	assert(history.distance == 4.0 and history.starvation_time == 1.0)
+	assert(history.use_count["flagella"] == 1 and history.use_time["flagella"] == 1.0)
+	assert(history.cold_dose == 0.2 and history.light_exposure == 0.8)
+	assert(history.photosynthesis_energy == 0.0 and history.heat_time == 0.0)
+
 	print("==============================")
 	print("STATS TESTS PASSED")
 	print("==============================")

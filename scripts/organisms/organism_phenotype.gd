@@ -13,6 +13,27 @@ var heat_adaptation: float = 0.0
 var chemical_adaptation: float = 0.0
 var starvation_adaptation: float = 0.0
 var light_adaptation: float = 0.0
+var development: Dictionary[String, float] = {}
+var activity: Dictionary[String, float] = {}
+
+
+func expressed_level(id: String) -> float:
+	return genome.get_structure_level(id) * development.get(id, 1.0) * activity.get(id, 1.0)
+
+
+# Уровни доступны отрисовке; вызов возвращает затраченную энергию.
+func update_structures(delta: float, usage: Dictionary[String, float]) -> float:
+	var cost := 0.0
+	for id in StructureCatalog.IDS:
+		if not genome.has_structure(id):
+			continue
+		var demand := clampf(usage.get(id, 0.0), 0.0, 1.0)
+		var previous: float = development.get(id, 1.0)
+		var previous_activity: float = activity.get(id, 1.0)
+		development[id] = adapt(previous, lerpf(0.55, 1.0, demand), delta)
+		activity[id] = adapt(previous_activity, lerpf(0.5, 1.0, demand), delta * 4.0)
+		cost += absf(development[id] - previous) + absf(activity[id] - previous_activity)
+	return cost
 
 
 func _init(source_genome: OrganismGenome) -> void:
@@ -36,10 +57,16 @@ func update_adaptation(
 	chemical_stress: float,
 	starvation_stress: float,
 	light_intensity: float
-) -> void:
+) -> float:
 
-	if delta <= 0.0:
-		return
+	if not is_finite(delta) or delta <= 0.0:
+		return 0.0
+
+	var old_cold := cold_adaptation
+	var old_heat := heat_adaptation
+	var old_chemical := chemical_adaptation
+	var old_starvation := starvation_adaptation
+	var old_light := light_adaptation
 
 	cold_adaptation = adapt(
 		cold_adaptation,
@@ -75,6 +102,11 @@ func update_adaptation(
 		light_target,
 		delta
 	)
+	# Обратная акклиматизация пассивна; оплачиваем только приобретение.
+	return (maxf(0.0, cold_adaptation - old_cold) + maxf(0.0, heat_adaptation - old_heat)
+		+ maxf(0.0, chemical_adaptation - old_chemical)
+		+ maxf(0.0, starvation_adaptation - old_starvation)
+		+ maxf(0.0, light_adaptation - old_light))
 
 
 func adapt(
@@ -83,6 +115,8 @@ func adapt(
 	delta: float
 ) -> float:
 
+	if not is_finite(target) or not is_finite(delta) or delta <= 0.0:
+		return current
 	target = clampf(target, 0.0, 1.0)
 
 	var rate: float = RECOVERY_RATE
@@ -101,6 +135,8 @@ func adapt(
 
 
 func reset() -> void:
+	development.clear()
+	activity.clear()
 	cold_adaptation = 0.0
 	heat_adaptation = 0.0
 	chemical_adaptation = 0.0

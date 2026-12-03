@@ -6,7 +6,7 @@
         "-y",
         "@shin2344234/godot-mcp@0.1.2",
         "--project",
-        "C:\\Users\\situa\\Desktop\\KURSACH\\e-prototype"
+        "."
       ]
     }
   }
