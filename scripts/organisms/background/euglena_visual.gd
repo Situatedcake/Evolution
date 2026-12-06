@@ -33,9 +33,22 @@ extends Node2D
 var elapsed_time: float = 0.0
 var current_activity: float = 1.0
 var flagellum_time: float = 0.0
+var _shape_points := PackedVector2Array()
+var _flagellum_points := PackedVector2Array()
+var _visual_timer := 0.0
+var _shape_directions := PackedVector2Array()
+var _shape_angles := PackedFloat32Array()
 
 
 func _ready() -> void:
+	_shape_points.resize(point_count)
+	_shape_directions.resize(point_count)
+	_shape_angles.resize(point_count)
+	for i in range(point_count):
+		var angle := TAU * float(i) / float(point_count)
+		_shape_angles[i] = angle
+		_shape_directions[i] = Vector2(cos(angle), sin(angle))
+	_flagellum_points.resize(flagellum_points + 1)
 	cytoplasm.color = cytoplasm_color
 	cytoplasm.antialiased = true
 
@@ -57,22 +70,24 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
+	_visual_timer -= delta
 
 	flagellum_time += (
 		delta * current_activity
 	)
-
+	if _visual_timer > 0.0:
+		return
+	_visual_timer = 1.0 / 30.0
 	update_shape()
 	update_flagellum()
 
 
 func update_shape() -> void:
-	var points := PackedVector2Array()
-
 	for i in range(point_count):
-		var angle := TAU * float(i) / float(point_count)
-		var x := cos(angle) * body_length
-		var taper := 0.85 + 0.15 * cos(angle)
+		var direction := _shape_directions[i]
+		var angle := _shape_angles[i]
+		var x := direction.x * body_length
+		var taper := 0.85 + 0.15 * direction.x
 		var deformation_multiplier := lerpf(
 			resting_deformation,
 			1.0,
@@ -83,19 +98,17 @@ func update_shape() -> void:
 			+ elapsed_time * deformation_speed
 		) * deformation * deformation_multiplier
 
-		var y := sin(angle) * (
+		var y := direction.y * (
 			body_width * taper + wave
 		)
-		points.append(Vector2(x, y))
+		_shape_points[i] = Vector2(x, y)
 
-	cytoplasm.polygon = points
-	membrane.points = points
+	cytoplasm.polygon = _shape_points
+	membrane.points = _shape_points
 
 
 
 func update_flagellum() -> void:
-	var points := PackedVector2Array()
-
 	for i in range(flagellum_points + 1):
 		var t := float(i) / float(flagellum_points)
 
@@ -114,9 +127,9 @@ func update_flagellum() -> void:
 
 		var y := wave * amplitude
 
-		points.append(Vector2(x, y))
+		_flagellum_points[i] = Vector2(x, y)
 
-	flagellum.points = points
+	flagellum.points = _flagellum_points
 
 
 func set_activity(

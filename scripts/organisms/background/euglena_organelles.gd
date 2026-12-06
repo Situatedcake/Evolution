@@ -39,15 +39,33 @@ var elapsed_time: float = 0.0
 var chloroplasts: Array[Dictionary] = []
 var mitochondria: Array[Dictionary] = []
 var particles: Array[Dictionary] = []
+var _folds := PackedVector2Array()
+var _bounds := Rect2()
+var _bounds_ready := false
+var _redraw_timer := 0.0
 
 
 func _ready() -> void:
+	_folds.resize(24)
+	for i in range(_folds.size()):
+		var t := float(i) / float(_folds.size() - 1)
+		_folds[i] = Vector2(lerpf(-3.5, 3.5, t), sin(t * TAU * 3.0) * 2.0)
 	generate_organelles()
 
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
-	queue_redraw()
+	_redraw_timer -= delta
+	var body_scale := Vector2(float(visual.get("body_length")) / 65.0,
+		float(visual.get("body_width")) / 24.0)
+	var bounds := Rect2(Vector2(-75.0, -38.0) * body_scale, Vector2(160.0, 76.0) * body_scale)
+	if not _bounds_ready or bounds != _bounds:
+		_bounds = bounds
+		_bounds_ready = true
+		queue_redraw()
+	elif drift_amplitude > 0.0 and _redraw_timer <= 0.0:
+		_redraw_timer = 1.0 / 30.0
+		queue_redraw()
 
 
 func generate_organelles() -> void:
@@ -227,18 +245,8 @@ func draw_mitochondria(body_scale: Vector2) -> void:
 			true
 		)
 
-		var folds := PackedVector2Array()
-
-		for i in range(24):
-			var t := float(i) / 23.0
-
-			folds.append(Vector2(
-				lerpf(-3.5, 3.5, t),
-				sin(t * TAU * 3.0) * 2.0
-			))
-
 		draw_polyline(
-			folds,
+			_folds,
 			Color("#80633E"),
 			0.8,
 			true

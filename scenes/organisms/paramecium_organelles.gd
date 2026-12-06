@@ -37,15 +37,33 @@ var elapsed_time: float = 0.0
 var food_vacuoles: Array[Dictionary] = []
 var mitochondria: Array[Dictionary] = []
 var particles: Array[Dictionary] = []
+var _redraw_timer := 0.0
+var _mitochondrial_folds := PackedVector2Array()
+var _macronucleus_local_points := PackedVector2Array()
+var _macronucleus_points := PackedVector2Array()
 
 
 func _ready() -> void:
+	_macronucleus_local_points.resize(64)
+	_macronucleus_points.resize(65)
+	for i in range(_macronucleus_local_points.size()):
+		var angle := TAU * float(i) / float(_macronucleus_local_points.size())
+		var x := cos(angle) * macronucleus_radius * 1.45
+		var y := sin(angle) * macronucleus_radius * 0.7 - cos(angle * 2.0) * 2.5
+		_macronucleus_local_points[i] = Vector2(x, y)
+	_mitochondrial_folds.resize(24)
+	for i in range(_mitochondrial_folds.size()):
+		var t := float(i) / float(_mitochondrial_folds.size() - 1)
+		_mitochondrial_folds[i] = Vector2(lerpf(-3.2, 3.2, t), sin(t * TAU * 3.0) * 1.8)
 	generate_organelles()
 
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
-	queue_redraw()
+	_redraw_timer -= delta
+	if _redraw_timer <= 0.0:
+		_redraw_timer = 1.0 / 30.0
+		queue_redraw()
 
 
 func generate_organelles() -> void:
@@ -144,27 +162,12 @@ func draw_macronucleus(body_scale: Vector2) -> void:
 		Vector2(-4.0, -2.0) + get_drift(0.0)
 	) * body_scale
 
-	var points := PackedVector2Array()
-
-	for i in range(64):
-		var angle := TAU * float(i) / 64.0
-
-		var x := cos(angle) * macronucleus_radius * 1.45
-		var y := sin(angle) * macronucleus_radius * 0.7
-
-		# Формируем бобовидный изгиб
-		y -= cos(angle * 2.0) * 2.5
-
-		points.append(
-			center + Vector2(x, y) * body_scale
-		)
-
-	draw_colored_polygon(points, nucleus_color)
-
-	points.append(points[0])
-
+	for i in range(_macronucleus_local_points.size()):
+		_macronucleus_points[i] = center + _macronucleus_local_points[i] * body_scale
+	_macronucleus_points[64] = _macronucleus_points[0]
+	draw_colored_polygon(_macronucleus_points, nucleus_color)
 	draw_polyline(
-		points,
+		_macronucleus_points,
 		Color("#B9BAD4"),
 		0.9,
 		true
@@ -338,18 +341,8 @@ func draw_mitochondria(body_scale: Vector2) -> void:
 			true
 		)
 
-		var folds := PackedVector2Array()
-
-		for i in range(24):
-			var t := float(i) / 23.0
-
-			folds.append(Vector2(
-				lerpf(-3.2, 3.2, t),
-				sin(t * TAU * 3.0) * 1.8
-			))
-
 		draw_polyline(
-			folds,
+			_mitochondrial_folds,
 			Color("#80633E"),
 			0.7,
 			true

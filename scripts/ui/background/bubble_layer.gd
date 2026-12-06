@@ -31,9 +31,18 @@ class Bubble:
 
 var bubbles: Array[Bubble] = []
 var elapsed_time: float = 0.0
+var _screen_size := Vector2.ZERO
+var _draw_timer := 0.0
 
 
 func _ready() -> void:
+	_screen_size = get_viewport_rect().size
+	generate_bubbles()
+	get_viewport().size_changed.connect(_resized)
+
+
+func _resized() -> void:
+	_screen_size = get_viewport_rect().size
 	generate_bubbles()
 
 
@@ -46,7 +55,6 @@ func generate_bubbles() -> void:
 
 func create_bubble(random_height: bool) -> Bubble:
 	var bubble := Bubble.new()
-	var screen_size := get_viewport_rect().size
 
 	bubble.radius = randf_range(
 		min_radius,
@@ -67,17 +75,17 @@ func create_bubble(random_height: bool) -> Bubble:
 
 	bubble.position.x = randf_range(
 		0.0,
-		screen_size.x
+		_screen_size.x
 	)
 
 	if random_height:
 		bubble.position.y = randf_range(
 			0.0,
-			screen_size.y
+		_screen_size.y
 		)
 	else:
 		bubble.position.y = (
-			screen_size.y + bubble.radius * 2.0
+			_screen_size.y + bubble.radius * 2.0
 		)
 
 	return bubble
@@ -85,24 +93,29 @@ func create_bubble(random_height: bool) -> Bubble:
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
-
-	var screen_size := get_viewport_rect().size
+	_draw_timer -= delta
+	var moved := false
 
 	for i in range(bubbles.size()):
 		var bubble := bubbles[i]
 
+		var previous_y := bubble.position.y
 		bubble.position.y -= bubble.speed * delta
 
-		if bubble.position.y < -bubble.radius * 2.0:
+		if previous_y - bubble.radius * 2.0 >= 0.0 and bubble.position.y - bubble.radius * 2.0 < 0.0:
 			bubbles[i] = create_bubble(false)
+			moved = true
 
-		elif bubble.position.x > screen_size.x:
+		elif bubble.position.x > _screen_size.x:
 			bubble.position.x = randf_range(
 				0.0,
-				screen_size.x
+				_screen_size.x
 			)
+			moved = true
 
-	queue_redraw()
+	if moved or _draw_timer <= 0.0:
+		_draw_timer = 1.0 / 30.0
+		queue_redraw()
 
 
 func _draw() -> void:

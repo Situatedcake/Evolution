@@ -29,8 +29,19 @@ var elapsed_time: float = 0.0
 var deformation_angle: float = 0.0
 var current_activity: float = 1.0
 var pseudopodia_time: float = 0.0
+var _points := PackedVector2Array()
+var _directions := PackedVector2Array()
+var _angles := PackedFloat32Array()
+var _visual_timer := 0.0
 
 func _ready() -> void:
+	_points.resize(point_count)
+	_directions.resize(point_count)
+	_angles.resize(point_count)
+	for i in range(point_count):
+		var angle := TAU * float(i) / float(point_count)
+		_angles[i] = angle
+		_directions[i] = Vector2(cos(angle), sin(angle))
 	cytoplasm.color = cytoplasm_color
 
 	membrane.default_color = membrane_color
@@ -43,6 +54,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
+	_visual_timer -= delta
 
 	pseudopodia_time += (
 		delta
@@ -50,16 +62,18 @@ func _process(delta: float) -> void:
 		* pseudopodia_speed
 	)
 
-	update_shape()
+	if _visual_timer <= 0.0:
+		_visual_timer = 1.0 / 30.0
+		update_shape()
 
 func update_shape() -> void:
-	var points := PackedVector2Array()
 	var time := elapsed_time * deformation_speed
 
 	var pulse := 0.5 + 0.5 * sin(pseudopodia_time)
 
 	for i in range(point_count):
-		var angle := TAU * float(i) / float(point_count)
+		var direction := _directions[i]
+		var angle := _angles[i]
 
 		var wave_a := sin(angle * 3.0 + time)
 		var wave_b := sin(angle * 5.0 - time * 0.7)
@@ -98,12 +112,12 @@ func update_shape() -> void:
 				* clampf(current_activity, 0.0, 1.5)
 			)
 
-		var point := Vector2.from_angle(angle) * current_radius
+		var point := direction * current_radius
 
-		points.append(point)
+		_points[i] = point
 
-	cytoplasm.polygon = points
-	membrane.points = points
+	cytoplasm.polygon = _points
+	membrane.points = _points
 	membrane.width = membrane_width
 
 func set_movement_direction(

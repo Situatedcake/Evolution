@@ -92,6 +92,18 @@ func run() -> void:
 	for cause: OrganismState.Death in [OrganismState.Death.STARVATION, OrganismState.Death.THERMAL_STRESS,
 			OrganismState.Death.CHEMICAL_DAMAGE, OrganismState.Death.OLD_AGE, OrganismState.Death.PREDATION]:
 		assert(expect_death(cause))
+	var background_manager := SimulationManager.new(WorldGenerator.generate(54), 54)
+	background_manager.seed_population(genome, 1, 1, background_manager.grid.center)
+	var background_cell: Organism = background_manager.organisms[1]
+	background_manager.set_visible_bounds(Rect2(Vector2.ZERO, Vector2.ONE * 64.0))
+	for n in 19:
+		background_manager.step(0.05)
+	assert(background_cell.state.age == 0.0)
+	background_manager.step(0.05)
+	assert(is_equal_approx(background_cell.state.age, 1.0))
+	background_manager.set_visible_bounds(Rect2(background_cell.position - Vector2.ONE * 100.0, Vector2.ONE * 200.0))
+	background_manager.step(0.05)
+	assert(is_equal_approx(background_cell.state.age, 1.05))
 	var start := Time.get_ticks_msec()
 	for n in 10000:
 		manager.advance(0.05)

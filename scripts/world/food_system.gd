@@ -14,6 +14,7 @@ func consume(i: int, requested: float) -> float:
 	var taken := minf(requested, grid.food[i])
 	if taken > 0.0:
 		grid.food[i] -= taken
+		grid.food_disturbed[i] = true
 	return taken
 
 

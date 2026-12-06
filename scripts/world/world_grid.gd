@@ -16,6 +16,7 @@ var waste := PackedFloat32Array()
 var detritus := PackedFloat32Array()
 var turbidity := PackedFloat32Array()
 var disturbed: Dictionary[int, bool] = {}
+var food_disturbed: Dictionary[int, bool] = {}
 
 
 func _init(section_size: float = DEFAULT_CELL_SIZE) -> void:

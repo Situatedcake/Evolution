@@ -5,6 +5,7 @@ const MENU_PATH := "res://scenes/menus/main_menu.tscn"
 const SPEEDS := [1.0, 2.0, 4.0, 8.0]
 
 @export_range(1, 120) var steps_per_second := 20
+@export_range(0.25, 5.0, 0.25) var offscreen_update_interval := 1.0
 @export_range(16.0, 128.0, 1.0) var cell_size: float = WorldGrid.DEFAULT_CELL_SIZE
 @onready var camera: SimulationCamera = $World/Camera2D
 @onready var water: EnvironmentRenderer = $World/Water
@@ -16,7 +17,6 @@ var speed_index := 0
 var refresh_in := 0.0
 var inspected_point: Vector2
 var has_selection := false
-var previous_view := Transform2D()
 
 
 func _ready() -> void:
@@ -26,6 +26,7 @@ func _ready() -> void:
 	var grid := WorldGenerator.generate(GameSession.world_seed, cell_size)
 	manager = SimulationManager.new(grid, GameSession.world_seed)
 	manager.steps_per_second = steps_per_second
+	manager.offscreen_update_interval = offscreen_update_interval
 	manager.seed_population(GameSession.initial_genome, 25, 1, grid.center)
 	camera.setup(grid.extent)
 	water.setup(grid)
@@ -41,15 +42,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if manager == null:
 		return
+	var view := get_canvas_transform().affine_inverse()
+	var viewport_size := get_viewport_rect().size
+	var visible_bounds := Rect2(view * Vector2.ZERO, Vector2.ZERO).expand(view * viewport_size).grow(90.0)
+	manager.set_visible_bounds(visible_bounds)
 	manager.advance(delta)
 	cells.refresh()
 	particles.refresh()
+	var camera_zoom := camera.zoom.x
+	particles.visible = camera_zoom >= FoodRenderer.PARTICLE_ZOOM_THRESHOLD
 	refresh_in -= delta
 	if refresh_in <= 0.0:
 		refresh_in = 0.22
 		update_hud()
-	if previous_view != get_canvas_transform():
-		previous_view = get_canvas_transform()
 
 
 func toggle_pause() -> void:

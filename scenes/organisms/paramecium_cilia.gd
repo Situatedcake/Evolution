@@ -14,6 +14,7 @@ extends Node2D
 @onready var visual: Node2D = get_parent()
 
 var elapsed_time: float = 0.0
+var _redraw_timer := 0.0
 
 
 func _process(delta: float) -> void:
@@ -22,8 +23,10 @@ func _process(delta: float) -> void:
 	)
 
 	elapsed_time += delta * activity
-
-	queue_redraw()
+	_redraw_timer -= delta
+	if _redraw_timer <= 0.0:
+		_redraw_timer = 1.0 / 30.0
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -94,15 +97,5 @@ func draw_cilium(
 		+ tangent * swing * cilia_length
 	)
 
-	var points := PackedVector2Array([
-		root,
-		middle,
-		tip
-	])
-
-	draw_polyline(
-		points,
-		cilia_color,
-		cilia_width,
-		true
-	)
+	draw_line(root, middle, cilia_color, cilia_width, true)
+	draw_line(middle, tip, cilia_color, cilia_width, true)

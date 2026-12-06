@@ -27,9 +27,11 @@ func run() -> void:
 	var env := EnvironmentSystem.new(grid)
 	var i := grid.index_at(grid.center)
 	assert(food.consume(i, 100000.0) == grid.capacity[i] and grid.food[i] == 0.0)
+	assert(grid.food_disturbed.has(i) and grid.disturbed.is_empty())
 	assert(food.consume(i, -1.0) == 0.0)
 	var partial := i + 1
 	food.consume(partial, 12.0)
+	assert(grid.food_disturbed.has(partial))
 	var remaining := grid.food[partial]
 	assert(grid.disturbed.is_empty())
 	food.deposit(i, 2.0, 3.0)
@@ -63,6 +65,19 @@ func run() -> void:
 	drag.relative = Vector2(60.0, -30.0)
 	camera._unhandled_input(drag)
 	assert(camera.position.x < grid.center.x and camera.position.y > grid.center.y)
+	var food_renderer := FoodRenderer.new()
+	root.add_child(food_renderer)
+	food_renderer.grid = grid
+	camera.make_current()
+	camera.zoom = Vector2.ONE * 1.5
+	await process_frame
+	food_renderer.refresh()
+	assert(food_renderer._particle_multimesh.instance_count == food_renderer._visible_food.size())
+	assert(food_renderer._particle_multimesh.instance_count > 0)
+	camera.zoom = Vector2.ONE * 0.7
+	await process_frame
+	food_renderer.refresh()
+	assert(food_renderer._particle_multimesh.instance_count == 0 and food_renderer._visible_food.is_empty())
 	var water := EnvironmentRenderer.new()
 	root.add_child(water)
 	var render_started := Time.get_ticks_usec()

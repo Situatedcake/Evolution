@@ -27,9 +27,15 @@ var elapsed_time: float = 0.0
 var current_activity: float = 1.0
 
 var body_points := PackedVector2Array()
+var _angles := PackedFloat32Array()
+var _visual_timer := 0.0
 
 
 func _ready() -> void:
+	body_points.resize(point_count)
+	_angles.resize(point_count)
+	for i in range(point_count):
+		_angles[i] = TAU * float(i) / float(point_count)
 	cytoplasm.antialiased = true
 
 	membrane.default_color = membrane_color
@@ -43,8 +49,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
-
-	update_shape()
+	_visual_timer -= delta
+	if _visual_timer <= 0.0:
+		_visual_timer = 1.0 / 30.0
+		update_shape()
 
 
 func set_activity(
@@ -64,14 +72,8 @@ func set_activity(
 
 
 func update_shape() -> void:
-	body_points.clear()
-
 	for i in range(point_count):
-		var angle := TAU * float(i) / float(point_count)
-
-		body_points.append(
-			get_body_point(angle)
-		)
+		body_points[i] = _calculate_body_point(_angles[i])
 
 	cytoplasm.polygon = body_points
 	membrane.points = body_points
@@ -79,6 +81,15 @@ func update_shape() -> void:
 
 
 func get_body_point(angle: float) -> Vector2:
+	if body_points.is_empty():
+		return _calculate_body_point(angle)
+	var sample := fposmod(angle, TAU) / TAU * float(body_points.size())
+	var first := floori(sample)
+	var second := (first + 1) % body_points.size()
+	return body_points[first].lerp(body_points[second], sample - float(first))
+
+
+func _calculate_body_point(angle: float) -> Vector2:
 	var x := cos(angle) * body_length
 
 	var width_multiplier := (
@@ -94,7 +105,7 @@ func get_body_point(angle: float) -> Vector2:
 	# Ротовая бороздка
 	var groove_center := PI * 0.45
 
-	var angle_difference := wrapf(
+	var groove_delta := wrapf(
 		angle - groove_center,
 		-PI,
 		PI
@@ -102,7 +113,7 @@ func get_body_point(angle: float) -> Vector2:
 
 	var groove := exp(
 		-pow(
-			angle_difference / oral_groove_width,
+			groove_delta / oral_groove_width,
 			2.0
 		)
 	)

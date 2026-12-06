@@ -41,8 +41,8 @@ func apply_settings() -> void:
 		)
 
 		window.position = screen.position + (
-			screen.size - window.size
-		) / 2
+			Vector2i((screen.size - window.size) / 2.0)
+		)
 
 	settings_changed.emit()
 

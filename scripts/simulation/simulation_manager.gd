@@ -20,11 +20,16 @@ var simulation_time := 0.0
 var paused := false
 var speed := 1.0
 var steps_per_second := 20
+var offscreen_update_interval := 1.0
+var _visible_bounds := Rect2()
+var _visibility_culling_enabled := false
 var _accumulator := 0.0
 var _environment_time := 0.0
 var _next_id := 1
 var _birth_queue: Array[Organism] = []
 var _death_queue: Array[Organism] = []
+var _organism_cells: Array[Organism] = []
+var _offscreen_elapsed: Dictionary[int, float] = {}
 
 
 func _init(source: WorldGrid, world_seed: int) -> void:
@@ -57,6 +62,8 @@ func seed_population(genome: OrganismGenome, count: int, species: int, origin: V
 
 func register(cell: Organism) -> void:
 	organisms[cell.state.organism_id] = cell
+	_organism_cells.append(cell)
+	_offscreen_elapsed[cell.state.organism_id] = 0.0
 	lineage[cell.state.organism_id] = cell.state.parent_id
 	var bucket := grid.cell_at(cell.position)
 	if not spatial.has(bucket):
@@ -73,6 +80,11 @@ func move_index(cell: Organism, previous: Vector2i) -> void:
 	if not spatial.has(current):
 		spatial[current] = []
 	spatial[current].append(cell)
+
+
+func set_visible_bounds(bounds: Rect2, enabled: bool = true) -> void:
+	_visible_bounds = bounds
+	_visibility_culling_enabled = enabled
 
 
 func remove_from_bucket(cell: Organism, key: Vector2i) -> void:
@@ -98,10 +110,21 @@ func nearest(point: Vector2, radius: float) -> Organism:
 
 func step(dt: float) -> void:
 	simulation_time += dt
-	for id in organisms:
-		var cell := organisms[id]
+	for cell: Organism in _organism_cells:
+		var cell_delta := dt
+		var id := cell.state.organism_id
+		if _visibility_culling_enabled and not _visible_bounds.has_point(cell.position):
+			var elapsed: float = float(_offscreen_elapsed.get(id, 0.0)) + dt
+			if elapsed + 1e-10 < offscreen_update_interval:
+				_offscreen_elapsed[id] = elapsed
+				continue
+			cell_delta = elapsed
+			_offscreen_elapsed[id] = 0.0
+		else:
+			cell_delta += _offscreen_elapsed.get(id, 0.0)
+			_offscreen_elapsed[id] = 0.0
 		var previous := grid.cell_at(cell.position)
-		cell.advance(dt, grid, food, rng)
+		cell.advance(cell_delta, grid, food, rng)
 		move_index(cell, previous)
 		if not cell.state.alive:
 			_death_queue.append(cell)
@@ -115,6 +138,8 @@ func step(dt: float) -> void:
 		food.deposit(grid.index_at(cell.position), 0.0, cell.stats.body_radius + cell.state.energy * 0.4)
 		remove_from_bucket(cell, grid.cell_at(cell.position))
 		organisms.erase(cell.state.organism_id)
+		_organism_cells.erase(cell)
+		_offscreen_elapsed.erase(cell.state.organism_id)
 		organism_removed.emit(cell.state.organism_id)
 	for child in _birth_queue:
 		register(child)

@@ -1,6 +1,9 @@
 class_name Organism
 extends RefCounted
 
+const MOVEMENT_STRUCTURES: Array[String] = ["pseudopodia", "flagella", "cilia"]
+const FEEDING_STRUCTURES: Array[String] = ["pseudopodia", "cilia"]
+
 var genome: OrganismGenome
 var phenotype: OrganismPhenotype
 var stats: OrganismStats
@@ -63,7 +66,10 @@ func advance(dt: float, grid: WorldGrid, food: FoodSystem, rng: RandomNumberGene
 
 
 func move(dt: float, grid: WorldGrid) -> float:
-	var moving := state.action in [OrganismState.Action.WANDER, OrganismState.Action.SEEK_FOOD, OrganismState.Action.ESCAPE]
+	var moving := false
+	match state.action:
+		OrganismState.Action.WANDER, OrganismState.Action.SEEK_FOOD, OrganismState.Action.ESCAPE:
+			moving = true
 	var target_speed := stats.max_speed if moving else 0.0
 	state.speed = move_toward(state.speed, target_speed, stats.acceleration * dt)
 	var angle := rotate_toward(state.direction.angle(), behavior.desired_direction.angle(), stats.turn_speed * dt)
@@ -72,7 +78,7 @@ func move(dt: float, grid: WorldGrid) -> float:
 	position = grid.bound_position(position + state.direction * state.speed * dt)
 	var travelled := previous.distance_to(position)
 	if travelled > 0.0:
-		for id: String in ["pseudopodia", "flagella", "cilia"]:
+		for id: String in MOVEMENT_STRUCTURES:
 			if genome.has_structure(id):
 				_usage[id] = 1.0
 	return travelled
@@ -84,7 +90,7 @@ func feed(dt: float, grid: WorldGrid, food: FoodSystem, i: int) -> void:
 		var raw := food.consume(i, minf(needed, stats.digestion_rate * 6.0 * dt))
 		history.food_energy += state.gain_energy(stats.get_food_energy(raw))
 		if raw > 0.0:
-			for id: String in ["pseudopodia", "cilia"]:
+			for id: String in FEEDING_STRUCTURES:
 				if genome.has_structure(id):
 					_usage[id] = 1.0
 	var photo := state.gain_energy(stats.get_photosynthesis_income(grid.light[i]) * dt)

@@ -35,9 +35,15 @@ var target_mitochondria_count: int = 4
 var target_vacuole_count: int = 3
 
 var elapsed_time: float = 0.0
+var _mitochondrial_folds := PackedVector2Array()
+var _redraw_timer := 0.0
 
 
 func _ready() -> void:
+	_mitochondrial_folds.resize(21)
+	for i in range(_mitochondrial_folds.size()):
+		var x := -5.0 + float(i) * 0.5
+		_mitochondrial_folds[i] = Vector2(x, sin(x * 2.0) * 2.0)
 	target_mitochondria_count = clampi(
 		mitochondria_count, 0, MAX_MITOCHONDRIA
 	)
@@ -51,6 +57,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
+	_redraw_timer -= delta
 
 	update_organelle_visibility(
 		mitochondria,
@@ -64,7 +71,9 @@ func _process(delta: float) -> void:
 		delta
 	)
 
-	queue_redraw()
+	if _redraw_timer <= 0.0:
+		_redraw_timer = 1.0 / 30.0
+		queue_redraw()
 
 
 func generate_organelles() -> void:
@@ -215,16 +224,8 @@ func draw_mitochondria() -> void:
 			true
 		)
 
-		var folds := PackedVector2Array()
-
-		for i in range(21):
-			var x := -5.0 + float(i) * 0.5
-			var y := sin(x * 2.0) * 2.0
-
-			folds.append(Vector2(x, y))
-
 		draw_polyline(
-			folds,
+			_mitochondrial_folds,
 			with_opacity(
 				mitochondria_color.darkened(0.4),
 				visibility

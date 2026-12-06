@@ -24,7 +24,7 @@ extends Button
 
 
 var animation_tween: Tween
-var is_hovered: bool = false
+var pointer_hovered: bool = false
 
 
 func _ready() -> void:
@@ -78,7 +78,7 @@ func animate_button(
 
 func restore_state() -> void:
 	var highlighted := (
-		is_hovered
+		pointer_hovered
 		and hover_enabled
 		and not disabled
 	)
@@ -91,14 +91,14 @@ func restore_state() -> void:
 
 
 func _on_mouse_entered() -> void:
-	is_hovered = true
+	pointer_hovered = true
 
 	if not is_pressed():
 		restore_state()
 
 
 func _on_mouse_exited() -> void:
-	is_hovered = false
+	pointer_hovered = false
 
 	if not is_pressed():
 		restore_state()

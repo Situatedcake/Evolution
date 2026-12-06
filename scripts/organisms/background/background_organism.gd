@@ -56,6 +56,9 @@ var direction_timer: float = 0.0
 var escape_timer: float = 0.0
 var activity_timer: float = 0.0
 var rest_timer: float = 0.0
+var _visual_update_timer := 0.0
+var _visual_elapsed := 0.0
+var _visual_is_active := true
 
 func _ready() -> void:
 	start_activity()
@@ -68,23 +71,37 @@ func _ready() -> void:
 	)
 
 func _process(delta: float) -> void:
+	# Организмы меню остаются активными за пределами кадра, но не обновляют
+	# дорогую форму и органеллы, пока игрок их не видит.
+	_visual_update_timer -= delta
+	_visual_elapsed = minf(_visual_elapsed + delta, 1.0 / 30.0)
+	var camera := get_viewport().get_camera_2d()
+	var inside_view := true
+	if camera != null and camera.enabled:
+		var bounds := camera.get_viewport_rect()
+		var point := camera.get_canvas_transform() * global_position
+		inside_view = bounds.grow(screen_margin).has_point(point)
+	if not inside_view:
+		set_visual_processing(false)
+		update_state(delta)
+		update_movement(delta)
+		if rotate_body:
+			update_rotation(delta)
+		handle_screen_bounds()
+		return
+	set_visual_processing(true)
+
 	update_state(delta)
-	update_visual_activity(delta)
+	if _visual_update_timer > 0.0:
+		update_movement(delta)
+		if rotate_body:
+			update_rotation(delta)
+		handle_screen_bounds()
+		return
+	_visual_update_timer = 1.0 / 30.0
+	update_visual_activity(_visual_elapsed)
+	_visual_elapsed = 0.0
 	update_movement(delta)
-
-	if rotate_body:
-		update_rotation(delta)
-
-	elif visual.has_method("set_movement_direction"):
-		visual.call(
-			"set_movement_direction",
-			visual.to_local(
-				visual.global_position + velocity
-			),
-			delta
-		)
-
-	handle_screen_bounds()
 
 	if rotate_body:
 		update_rotation(delta)
@@ -97,6 +114,13 @@ func _process(delta: float) -> void:
 		)
 
 	handle_screen_bounds()
+
+
+func set_visual_processing(active: bool) -> void:
+	if _visual_is_active == active:
+		return
+	_visual_is_active = active
+	visual.propagate_call("set_process", [active])
 
 
 func update_state(delta: float) -> void:
@@ -338,7 +362,7 @@ func update_avoidance_direction(delta: float) -> void:
 		* avoidance_side
 	)
 
-	var angle_difference := wrapf(
+	var turn_difference := wrapf(
 		target_direction.angle() - forward.angle(),
 		-PI,
 		PI
@@ -348,7 +372,7 @@ func update_avoidance_direction(delta: float) -> void:
 	var max_turn := avoid_turn_speed * delta
 
 	var turn := clampf(
-		angle_difference,
+		turn_difference,
 		-max_turn,
 		max_turn
 	)
