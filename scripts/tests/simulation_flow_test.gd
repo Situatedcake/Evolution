@@ -47,7 +47,8 @@ func run() -> void:
 	sim.hud.pause_button.pressed.emit()
 	sim.hud.speed_button.pressed.emit()
 	sim.manager.advance(0.5)
-	assert(is_equal_approx(sim.manager.simulation_time - stamp, 1.0))
+	assert(is_equal_approx(sim.manager.simulation_time - stamp + sim.manager._accumulator, 1.0))
+	assert(sim.manager._accumulator > 0.0)
 	var cell := sim.manager.organisms[1]
 	assert(sim.manager.nearest(cell.position, 1.0) == cell)
 	var click := InputEventMouseButton.new()
@@ -59,25 +60,58 @@ func run() -> void:
 	click.position = sim.get_canvas_transform() * (sim.manager.grid.center + Vector2(260, 120))
 	tree.root.push_input(click, true)
 	assert("Water" in sim.hud.subject.text and sim.hud.living.text == "25")
-	assert(sim.hud.meters.visible and "Food" in sim.hud.first_label.text)
+	assert(sim.hud.meters.visible and "Bacterioplankton" in sim.hud.first_label.text)
 	sim.camera.position = sim.manager.grid.extent * 0.15
 	var age := cell.state.age
 	sim.manager.advance(1.0)
 	assert(cell.state.age > age)
 	sim.camera.position = sim.manager.grid.center
+	var visual_index := sim.manager.grid.index_at(sim.manager.grid.center)
+	sim.manager.grid.set_food_capacity(FoodCatalog.MICROALGAE, visual_index, 24.0)
+	sim.manager.grid.set_food_amount(FoodCatalog.MICROALGAE, visual_index, 24.0)
+	assert(sim.manager.food.create_object(FoodCatalog.RICH_ORGANIC_MATTER,
+		sim.manager.grid.center, 14.0, 7.0) != null)
+	sim.manager.paused = true
+	sim.camera.zoom = Vector2.ONE * 1.5
+	sim.camera.force_update_scroll()
 	await tree.process_frame
 	await tree.process_frame
-	if DisplayServer.get_name() != "headless" and OS.has_environment("EVOLUTION_TEST_CAPTURE"):
+	sim.particles.refresh()
+	assert(sim.particles._multimesh_by_type[FoodCatalog.MICROALGAE].instance_count > 0)
+	assert(not sim.particles._visible_objects.is_empty())
+	var food_energy_before_zoom := sim.manager.food.total_potential_energy()
+	sim.camera.zoom = Vector2.ONE * 0.7
+	sim.particles.refresh()
+	assert(sim.particles._particle_multimesh.instance_count == 0)
+	assert(sim.manager.food.total_potential_energy() == food_energy_before_zoom)
+	sim.camera.zoom = Vector2.ONE * 1.5
+	sim.camera.force_update_scroll()
+	sim.particles.refresh()
+	sim.manager.paused = false
+	if DisplayServer.get_name() != "headless":
 		var started := Time.get_ticks_usec()
 		for frame in 60:
 			await tree.process_frame
-		print("RENDER SAMPLE | 60 frames | %.2f ms/frame" % ((Time.get_ticks_usec() - started) / 60000.0))
+		var frame_ms := (Time.get_ticks_usec() - started) / 60000.0
+		print("RENDER SAMPLE | 60 frames | %.2f ms/frame | %.1f FPS" % [frame_ms, 1000.0 / frame_ms])
 		await RenderingServer.frame_post_draw
-		var screenshot := get_viewport().get_texture().get_image()
-		assert(screenshot.save_png(OS.get_environment("EVOLUTION_TEST_CAPTURE")) == OK)
+		if OS.has_environment("EVOLUTION_TEST_CAPTURE"):
+			var screenshot := get_viewport().get_texture().get_image()
+			assert(screenshot.save_png(OS.get_environment("EVOLUTION_TEST_CAPTURE")) == OK)
+		if OS.has_environment("EVOLUTION_TEST_CAPTURE_CLOSE"):
+			sim.camera.position = sim.manager.grid.center
+			sim.camera.zoom = Vector2.ONE * sim.camera.maximum_zoom
+			sim.camera.force_update_scroll()
+			await tree.process_frame
+			await tree.process_frame
+			sim.particles.refresh()
+			await RenderingServer.frame_post_draw
+			var close_screenshot := get_viewport().get_texture().get_image()
+			assert(close_screenshot.save_png(OS.get_environment("EVOLUTION_TEST_CAPTURE_CLOSE")) == OK)
 	# Гарантируем одно настоящее деление и проверяем переходы в симуляционном времени.
 	sim.set_process(false)
-	sim.cells._render_timer = 0.0
+	sim.manager.speed = 1.0
+	sim.manager._accumulator = 0.0
 	sim.cells._render_timer = 0.0
 	cell.state.energy = cell.stats.max_energy
 	cell.state.division_progress = 1.0
@@ -88,10 +122,10 @@ func run() -> void:
 	sim.hud.pause_button.pressed.emit()
 	sim.manager.advance(10.0)
 	sim.cells._render_timer = 0.0
-	sim.cells._render_timer = 0.0
 	sim.cells.refresh()
 	assert(pair.started_at == sim.manager.simulation_time and sim.cells.divisions.size() == 2)
 	sim.hud.pause_button.pressed.emit()
+	sim.manager.speed = 2.0
 	sim.camera.position = (cell.position + sim.manager.organisms[pair.child_id].position) * 0.5
 	sim.camera.target_zoom = sim.camera.maximum_zoom
 	sim.camera.zoom = Vector2.ONE * sim.camera.maximum_zoom

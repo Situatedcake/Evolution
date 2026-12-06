@@ -2,45 +2,90 @@ class_name FoodRenderer
 extends Node2D
 
 var grid: WorldGrid
-var _visible_food: Array[Vector2] = []
+var food_system: FoodSystem
+var _points_by_cell: Dictionary[int, Dictionary] = {}
+var _slots_by_cell: Dictionary[int, Dictionary] = {}
+var _free_slots_by_type: Dictionary[StringName, Array] = {}
+var _cell_type_offsets: Dictionary[StringName, int] = {}
+var _visible_objects: Array[FoodObject] = []
 var _visible_limits := Rect2i(-1, -1, 0, 0)
-var _particle_color := Color(0.78, 0.98, 0.64, 0.65)
 var _particle_texture: ImageTexture
-var _particle_multimesh := MultiMesh.new()
+var _particle_textures: Dictionary[StringName, Texture2D] = {}
+var world_seed := 0
+var _multimesh_by_type: Dictionary[StringName, MultiMesh] = {}
 var _detail_level := -1
+var _visible_particle_count := 0
+var _particle_multimesh := MultiMesh.new()
 const PARTICLE_ZOOM_THRESHOLD := 0.8
 const PARTICLE_FULL_DETAIL_ZOOM := 1.8
 const PARTICLE_MEDIUM_DETAIL_ZOOM := 1.05
 
 
 func _ready() -> void:
-	var image := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-	for y in 16:
-		for x in 16:
-			var offset := Vector2(float(x) - 7.5, float(y) - 7.5)
-			var alpha := 1.0 - smoothstep(0.68, 1.0, offset.length() / 8.0)
+	for id in FoodCatalog.grid_ids():
+		var definition := FoodCatalog.get_definition(id)
+		_particle_textures[id] = _make_particle_texture(definition.visual_variant)
+	for id in FoodCatalog.grid_ids():
+		var multimesh := _create_multimesh()
+		_multimesh_by_type[id] = multimesh
+	_particle_multimesh = _multimesh_by_type[FoodCatalog.BACTERIOPLANKTON]
+	_particle_texture = _particle_textures[FoodCatalog.BACTERIOPLANKTON]
+
+
+func _make_particle_texture(variant: int) -> ImageTexture:
+	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	for y in 32:
+		for x in 32:
+			var offset := Vector2(float(x) - 15.5, float(y) - 15.5) / 14.5
+			var shape := offset.length()
+			match variant:
+				0:
+					shape = Vector2(offset.x * 1.05, offset.y * 1.05).length()
+				1:
+					shape = Vector2(offset.x * 0.72, offset.y * 1.35).length()
+				2:
+					var angle := atan2(offset.y, offset.x)
+					shape *= 0.82 + 0.12 * sin(angle * 3.0) + 0.06 * cos(angle * 5.0)
+				3:
+					shape = Vector2(offset.x * 0.9, offset.y * 0.62).length()
+			var alpha := 1.0 - smoothstep(0.66, 1.0, shape)
 			image.set_pixel(x, y, Color(1.0, 1.0, 1.0, alpha))
-	_particle_texture = ImageTexture.create_from_image(image)
+	return ImageTexture.create_from_image(image)
+
+
+func _create_multimesh() -> MultiMesh:
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
-	_particle_multimesh.transform_format = MultiMesh.TRANSFORM_2D
-	_particle_multimesh.use_colors = true
-	_particle_multimesh.mesh = quad
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_2D
+	multimesh.use_colors = true
+	multimesh.mesh = quad
+	return multimesh
+
+
+func _clear_visible() -> void:
+	for id in _multimesh_by_type:
+		(_multimesh_by_type[id] as MultiMesh).instance_count = 0
+	_points_by_cell.clear()
+	_slots_by_cell.clear()
+	_free_slots_by_type.clear()
+	_cell_type_offsets.clear()
+	_visible_objects.clear()
+	_visible_limits = Rect2i(-1, -1, 0, 0)
+	_detail_level = -1
+	_visible_particle_count = 0
 
 
 func refresh() -> void:
-	if grid == null:
+	if grid == null or food_system == null:
 		return
 	var camera := get_viewport().get_camera_2d()
 	if camera == null:
 		return
 	var zoom := camera.zoom.x
 	if zoom < PARTICLE_ZOOM_THRESHOLD:
-		var had_food := not _visible_food.is_empty()
-		_visible_food.clear()
-		_particle_multimesh.instance_count = 0
-		_visible_limits = Rect2i(-1, -1, 0, 0)
-		_detail_level = -1
+		var had_food := _visible_particle_count > 0 or not _visible_objects.is_empty()
+		_clear_visible()
 		grid.food_disturbed.clear()
 		if had_food:
 			queue_redraw()
@@ -51,54 +96,218 @@ func refresh() -> void:
 	var last := grid.cell_at(view * get_viewport_rect().size)
 	var limits := Rect2i(first, last - first + Vector2i.ONE)
 	var view_dirty := limits != _visible_limits or detail != _detail_level
-	var visible_food_changed := view_dirty
-	for index in grid.food_disturbed:
-		var x := index % WorldGrid.SIDE
-		@warning_ignore("integer_division")
-		var y := index / WorldGrid.SIDE
-		if x >= first.x and x <= last.x and y >= first.y and y <= last.y:
-			visible_food_changed = true
-			break
-	if not visible_food_changed:
+	if view_dirty and detail == _detail_level and _can_shift_visible_cache(limits):
+		_shift_visible_cache(limits, detail)
+		_visible_limits = limits
+		food_system.fill_objects_in_cell_range(_visible_objects, first, last, FoodCatalog.RICH_ORGANIC_MATTER)
+		grid.food_disturbed.clear()
+		queue_redraw()
+		return
+	var dirty_visible: Array[int] = []
+	if not view_dirty:
+		for index in grid.food_disturbed:
+			var x := index % WorldGrid.SIDE
+			@warning_ignore("integer_division")
+			var y := index / WorldGrid.SIDE
+			if x >= first.x and x <= last.x and y >= first.y and y <= last.y:
+				dirty_visible.append(index)
+	if not view_dirty and dirty_visible.is_empty():
 		grid.food_disturbed.clear()
 		return
 	_visible_limits = limits
 	_detail_level = detail
-	_visible_food.clear()
-	var foods := grid.food
-	for y in range(first.y, last.y + 1):
-		for x in range(first.x, last.x + 1):
-			var index := y * WorldGrid.SIDE + x
-			var count := 0
-			match detail:
-				2:
-					count = clampi(ceili(foods[index] / 24.0), 0, 4)
-				1:
-					count = clampi(ceili(foods[index] / 48.0), 0, 2)
-				0:
-					count = 1 if foods[index] > 0.0 else 0
-			for particle in count:
-				var seed := index * 4 + particle
-				var horizontal: int = posmod(seed * 73 + 19, 256)
-				var vertical: int = posmod(seed * 151 + 47, 256)
-				var offset := Vector2(float(horizontal), float(vertical)) / 256.0
-				_visible_food.append((Vector2(x, y) + offset) * grid.cell_size)
-	_particle_multimesh.instance_count = _visible_food.size()
-	var diameter := 2.6
-	for i in range(_visible_food.size()):
-		var point := _visible_food[i]
-		var transform := Transform2D(Vector2.RIGHT * diameter, Vector2.DOWN * diameter, point)
-		_particle_multimesh.set_instance_transform_2d(i, transform)
-		_particle_multimesh.set_instance_color(i, _particle_color)
+	if view_dirty:
+		_points_by_cell.clear()
+		_slots_by_cell.clear()
+		_free_slots_by_type.clear()
+		_cell_type_offsets.clear()
+		_visible_particle_count = 0
+		for id in FoodCatalog.grid_ids():
+			_free_slots_by_type[id] = []
+			(_multimesh_by_type[id] as MultiMesh).instance_count = 0
+		for y in range(first.y, last.y + 1):
+			for x in range(first.x, last.x + 1):
+				var index := y * WorldGrid.SIDE + x
+				_store_cell_points(index, detail)
+		_build_visible_multimeshes()
+	else:
+		for index in dirty_visible:
+			_update_dirty_cell(index, detail)
+	food_system.fill_objects_in_cell_range(_visible_objects, first, last, FoodCatalog.RICH_ORGANIC_MATTER)
 	grid.food_disturbed.clear()
 	queue_redraw()
 
 
+func _store_cell_points(index: int, detail: int) -> void:
+	var points_by_type: Dictionary = _points_by_cell.get(index, {})
+	for id in FoodCatalog.grid_ids():
+		var definition := FoodCatalog.get_definition(id)
+		var amount := grid.get_food_amount(id, index)
+		var count := _particle_count(amount, definition, detail)
+		var points: Array = points_by_type.get(id, [])
+		points.clear()
+		for particle in count:
+			var point := _particle_position(index, particle, id)
+			points.append(point)
+		points_by_type[id] = points
+	_points_by_cell[index] = points_by_type
+
+
+func _build_visible_multimeshes() -> void:
+	var instance_counts: Dictionary[StringName, int] = {}
+	for id in FoodCatalog.grid_ids():
+		instance_counts[id] = 0
+	for cell_points in _points_by_cell.values():
+		for id in FoodCatalog.grid_ids():
+			instance_counts[id] += (cell_points[id] as Array).size()
+	for id in FoodCatalog.grid_ids():
+		(_multimesh_by_type[id] as MultiMesh).instance_count = instance_counts[id]
+	for index in _points_by_cell:
+		var slots: Dictionary = {}
+		var cell_points: Dictionary = _points_by_cell[index]
+		for id in FoodCatalog.grid_ids():
+			var slot_ids: Array[int] = []
+			var points: Array = cell_points[id]
+			var definition := FoodCatalog.get_definition(id)
+			var multimesh: MultiMesh = _multimesh_by_type[id]
+			for point in points:
+				var instance := int(_cell_type_offsets.get(id, 0))
+				_cell_type_offsets[id] = instance + 1
+				_set_instance(multimesh, instance, point, definition)
+				slot_ids.append(instance)
+			slots[id] = slot_ids
+			_visible_particle_count += points.size()
+		_slots_by_cell[index] = slots
+
+
+func _update_dirty_cell(index: int, detail: int) -> void:
+	var previous_slots: Dictionary = _slots_by_cell.get(index, {})
+	for id in FoodCatalog.grid_ids():
+		var multimesh: MultiMesh = _multimesh_by_type[id]
+		var slots: Array = previous_slots.get(id, [])
+		for instance in slots:
+			multimesh.set_instance_transform_2d(instance, Transform2D(Vector2.ZERO, Vector2.ZERO, Vector2.ZERO))
+			(_free_slots_by_type[id] as Array).append(instance)
+		_visible_particle_count -= slots.size()
+		slots.clear()
+	_store_cell_points(index, detail)
+	var current_points: Dictionary = _points_by_cell[index]
+	var current_slots := previous_slots
+	for id in FoodCatalog.grid_ids():
+		var points: Array = current_points[id]
+		var slot_ids: Array = current_slots.get(id, [])
+		slot_ids.clear()
+		var multimesh: MultiMesh = _multimesh_by_type[id]
+		var definition := FoodCatalog.get_definition(id)
+		for point in points:
+			var free_slots: Array = _free_slots_by_type[id]
+			var instance: int
+			if not free_slots.is_empty():
+				instance = free_slots.pop_back()
+			else:
+				instance = multimesh.instance_count
+				var previous_buffer := multimesh.buffer
+				multimesh.instance_count += 1
+				if not previous_buffer.is_empty():
+					previous_buffer.resize(multimesh.instance_count * 12)
+					multimesh.buffer = previous_buffer
+			_set_instance(multimesh, instance, point, definition)
+			slot_ids.append(instance)
+		current_slots[id] = slot_ids
+		_visible_particle_count += points.size()
+	_slots_by_cell[index] = current_slots
+
+
+func _can_shift_visible_cache(limits: Rect2i) -> bool:
+	if _visible_limits.size.x <= 0 or _visible_limits.size.y <= 0:
+		return false
+	var intersection_start := _visible_limits.position.max(limits.position)
+	var intersection_end := (_visible_limits.position + _visible_limits.size).min(limits.position + limits.size)
+	var intersection := (intersection_end - intersection_start).max(Vector2i.ZERO)
+	var overlap_area := intersection.x * intersection.y
+	var previous_area := _visible_limits.size.x * _visible_limits.size.y
+	return previous_area > 0 and float(overlap_area) / previous_area >= 0.45
+
+
+func _shift_visible_cache(limits: Rect2i, detail: int) -> void:
+	for index in _points_by_cell.keys():
+		var cell_index := int(index)
+		var x: int = cell_index % WorldGrid.SIDE
+		@warning_ignore("integer_division")
+		var y: int = cell_index / WorldGrid.SIDE
+		if limits.has_point(Vector2i(x, y)):
+			continue
+		var old_slots: Dictionary = _slots_by_cell.get(cell_index, {})
+		for id in FoodCatalog.grid_ids():
+			var multimesh: MultiMesh = _multimesh_by_type[id]
+			var slots: Array = old_slots.get(id, [])
+			for instance in slots:
+				multimesh.set_instance_transform_2d(instance, Transform2D(Vector2.ZERO, Vector2.ZERO, Vector2.ZERO))
+				(_free_slots_by_type[id] as Array).append(instance)
+				_visible_particle_count -= 1
+		_points_by_cell.erase(cell_index)
+		_slots_by_cell.erase(cell_index)
+	for y in range(limits.position.y, limits.position.y + limits.size.y):
+		for x in range(limits.position.x, limits.position.x + limits.size.x):
+			var index := y * WorldGrid.SIDE + x
+			if not _points_by_cell.has(index):
+				_update_dirty_cell(index, detail)
+	for index in grid.food_disturbed:
+		var x := index % WorldGrid.SIDE
+		@warning_ignore("integer_division")
+		var y := index / WorldGrid.SIDE
+		if limits.has_point(Vector2i(x, y)) and _points_by_cell.has(index):
+			_update_dirty_cell(index, detail)
+
+
+func _set_instance(multimesh: MultiMesh, instance: int, point: Vector2,
+		definition: FoodDefinition) -> void:
+	var size := definition.visual_size
+	multimesh.set_instance_transform_2d(instance,
+		Transform2D(Vector2.RIGHT * size, Vector2.DOWN * size, point))
+	multimesh.set_instance_color(instance, definition.visual_color)
+
+
+func _particle_count(amount: float, definition: FoodDefinition, detail: int) -> int:
+	var maximum := 4 if detail == 2 else 2 if detail == 1 else 1
+	var per_particle := 11.0 / maxf(definition.visual_density, 0.05)
+	return mini(maximum, ceili(amount / per_particle))
+
+
+func _particle_position(index: int, particle: int, id: StringName) -> Vector2:
+	var type_seed := float(FoodCatalog.IDS.find(id) + 1) * 97.17
+	var seed_value := float(index) * 127.1 + float(particle) * 311.7 + float(world_seed) * 74.7 + type_seed
+	var horizontal := fposmod(sin(seed_value) * 43758.5453, 1.0)
+	var vertical := fposmod(sin(seed_value + 39.346) * 24634.6345, 1.0)
+	var x := index % WorldGrid.SIDE
+	@warning_ignore("integer_division")
+	var y := index / WorldGrid.SIDE
+	return (Vector2(x, y) + Vector2(horizontal, vertical)) * grid.cell_size
+
+
 func _draw() -> void:
-	if grid == null:
+	if grid == null or food_system == null:
 		return
 	var camera := get_viewport().get_camera_2d()
 	if camera == null or camera.zoom.x < PARTICLE_ZOOM_THRESHOLD:
 		return
-	if _particle_multimesh.instance_count > 0:
-		draw_multimesh(_particle_multimesh, _particle_texture)
+	for id in FoodCatalog.grid_ids():
+		var multimesh: MultiMesh = _multimesh_by_type[id]
+		if multimesh.instance_count > 0:
+			draw_multimesh(multimesh, _particle_textures[id])
+	if not _visible_objects.is_empty():
+		var definition := FoodCatalog.get_definition(FoodCatalog.RICH_ORGANIC_MATTER)
+		for object in _visible_objects:
+			var fraction := object.current_mass / maxf(object.initial_mass, 0.001)
+			var radius := object.radius * sqrt(clampf(fraction, 0.0, 1.0))
+			var tint := definition.visual_color
+			tint.a *= clampf(0.4 + fraction * 0.6, 0.0, 1.0)
+			var points := PackedVector2Array()
+			var edges := 9
+			var phase := float(posmod(object.id * 37, 360)) * PI / 180.0
+			for edge in edges:
+				var angle := phase + TAU * float(edge) / edges
+				var irregularity := 0.78 + 0.18 * float(posmod(object.id * (edge + 5), 17)) / 16.0
+				points.append(object.position + Vector2.from_angle(angle) * radius * irregularity)
+			draw_colored_polygon(points, tint)
+			draw_polyline(points + PackedVector2Array([points[0]]), Color(1.0, 0.83, 0.62, tint.a), 1.0, true)

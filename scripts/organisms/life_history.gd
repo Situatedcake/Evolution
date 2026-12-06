@@ -14,12 +14,23 @@ var chemical_dose := 0.0
 var light_exposure := 0.0
 var damage_received := 0.0
 var food_energy := 0.0
+var food_mass_by_type: Dictionary[StringName, float] = {}
+var food_energy_by_type: Dictionary[StringName, float] = {}
 var predation_energy := 0.0
 var photosynthesis_energy := 0.0
 var reproductions := 0
 var use_time: Dictionary[String, float] = {}
 var use_count: Dictionary[String, int] = {}
 var _in_use: Dictionary[String, bool] = {}
+
+
+func record_food(id: StringName, consumed_mass: float, assimilated_energy: float) -> void:
+	if consumed_mass <= 0.0 or not is_finite(consumed_mass):
+		return
+	var safe_energy := maxf(0.0, assimilated_energy) if is_finite(assimilated_energy) else 0.0
+	food_mass_by_type[id] = food_mass_by_type.get(id, 0.0) + consumed_mass
+	food_energy_by_type[id] = food_energy_by_type.get(id, 0.0) + safe_energy
+	food_energy += safe_energy
 
 
 func record_step(delta: float, travelled: float, starving: bool, cold: float, heat: float,

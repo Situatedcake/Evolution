@@ -2,19 +2,104 @@ class_name EnvironmentSystem
 extends RefCounted
 
 var grid: WorldGrid
+var _detritus: FoodGridField
 
 
-func _init(source: WorldGrid) -> void:
+var signals: ChemicalSignals
+var signal_time := 0.0
+var food: FoodSystem
+var photosynthetic_energy := 0.0
+var converted_detritus := 0.0
+var decayed_mass := 0.0
+
+func _init(source: WorldGrid, resources: FoodSystem = null) -> void:
 	grid = source
+	food = resources
+	if food != null:
+		signals = ChemicalSignals.new(grid)
+	_detritus = grid.get_food_field(FoodCatalog.DETRITUS)
 
 
 func advance(delta: float) -> Array[int]:
+	if not is_finite(delta) or delta <= 0.0:
+		return []
+	for index: int in grid.grazed.keys():
+		_grow(index, delta)
 	var changed: Array[int] = grid.disturbed.keys()
 	for i in changed:
-		grid.detritus[i] *= exp(-0.06 * delta)
+		if food != null and _detritus.amounts[i] >= 32.0 and not food.objects_by_section.has(i):
+			var spent := minf(16.0, _detritus.amounts[i] * (1.0 - exp(-0.02 * delta)))
+			if spent >= 0.5:
+				var point := (Vector2(i % WorldGrid.SIDE, floori(float(i) / WorldGrid.SIDE)) + Vector2.ONE * 0.5) * grid.cell_size
+				if food.create_object(FoodCatalog.RICH_ORGANIC_MATTER, point, spent * 0.25, 5.0) != null:
+					_detritus.amounts[i] -= spent
+					converted_detritus += spent
+		var previous_detritus := _detritus.amounts[i]
+		_detritus.amounts[i] *= exp(-FoodCatalog.get_definition(FoodCatalog.DETRITUS).decay_rate * delta)
+		decayed_mass += previous_detritus - _detritus.amounts[i]
+		if _detritus.amounts[i] != previous_detritus:
+			grid.signal_dirty[i] = true
+			grid.food_disturbed[i] = true
 		grid.waste[i] *= exp(-0.09 * delta)
-		if grid.detritus[i] < 0.001 and grid.waste[i] < 0.001:
-			grid.detritus[i] = 0.0
+		if _detritus.amounts[i] < 0.001 and grid.waste[i] < 0.001:
+			_detritus.amounts[i] = 0.0
 			grid.waste[i] = 0.0
 			grid.disturbed.erase(i)
+	if signals != null:
+		var tiles: Dictionary[int, int] = {}
+		for i in grid.signal_dirty:
+			tiles[signals._tile(i)] = i
+		for i: int in tiles.values():
+			signals.sync_section(i, food)
+		grid.signal_dirty.clear()
+		signal_time += delta
+		while signal_time >= 1.0:
+			signals.advance()
+			signal_time -= 1.0
 	return changed
+
+func _grow(index: int, delta: float) -> void:
+	var pending := false
+	for id in [FoodCatalog.BACTERIOPLANKTON, FoodCatalog.MICROALGAE]:
+		var field := grid.get_food_field(id)
+		var cap := field.capacities[index]
+		var mass := field.amounts[index]
+		if cap <= 0.0 or cap - mass <= 0.001:
+			continue
+		pending = true
+		var definition := FoodCatalog.get_definition(id)
+		var suitability := maxf(0.0, 1.0 - absf(grid.temperature[index] - definition.preferred_temperature) / definition.temperature_tolerance)
+		suitability *= grid.fertility[index] * (1.0 - grid.toxicity(index))
+		if id == FoodCatalog.MICROALGAE:
+			suitability *= grid.light[index]
+		if suitability <= 0.0:
+			continue
+		if mass == 0.0:
+			for offset in [-1, 1, -WorldGrid.SIDE, WorldGrid.SIDE]:
+				var neighbor := index + int(offset)
+				if neighbor < 0 or neighbor >= WorldGrid.COUNT or abs(neighbor % WorldGrid.SIDE - index % WorldGrid.SIDE) > 1:
+					continue
+				if field.amounts[neighbor] > 1.0:
+					var transfer := minf(cap, 0.01 * minf(delta, 1.0))
+					field.amounts[neighbor] -= transfer
+					field.amounts[index] += transfer
+					grid.grazed[neighbor] = true
+					grid.signal_dirty[neighbor] = true
+					grid.food_disturbed[neighbor] = true
+					grid.signal_dirty[index] = true
+					grid.food_disturbed[index] = true
+					break
+			continue
+		var gain := cap / (1.0 + (cap / mass - 1.0) * exp(-0.006 * delta * suitability)) - mass
+		if id == FoodCatalog.BACTERIOPLANKTON:
+			gain = minf(gain, _detritus.amounts[index])
+			_detritus.amounts[index] -= gain
+			converted_detritus += gain
+		else:
+			photosynthetic_energy += gain * definition.energy_density
+		if gain > 0.0:
+			field.amounts[index] += gain
+			grid.signal_dirty[index] = true
+			grid.food_disturbed[index] = true
+	if not pending:
+		grid.grazed.erase(index)

@@ -1,7 +1,7 @@
 class_name OrganismState
 extends RefCounted
 
-enum Action { WANDER, SEEK_FOOD, FEED, ESCAPE, REST, DIVIDE }
+enum Action { WANDER, SEEK_FOOD, FEED, ESCAPE, REST, DIVIDE, EXPLORE, SEEK_LIGHT }
 enum Death { NONE, STARVATION, THERMAL_STRESS, CHEMICAL_DAMAGE, PREDATION, OLD_AGE }
 const DEATH_NAMES := ["", "Starvation", "Thermal stress", "Chemical damage", "Predation", "Old age"]
 

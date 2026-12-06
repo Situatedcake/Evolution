@@ -35,14 +35,22 @@ func show_cell(cell: Organism, dividing: bool) -> void:
 	detail.text = "%s   ·   Cold %d%%   Heat %d%%   Chemical %d%%" % [action,
 		roundi(cell.phenotype.cold_adaptation * 100), roundi(cell.phenotype.heat_adaptation * 100),
 		roundi(cell.phenotype.chemical_adaptation * 100)]
+	detail.tooltip_text = "Target %s · Speed %.1f · Food memories %d · Travel and basal cost %.1f" % [cell.behavior.target_source, cell.state.speed, cell.behavior.sensors.memory.food.size(), cell.spent_energy]
 	show_meters("Energy   %.1f / %.0f" % [cell.state.energy, cell.stats.max_energy], cell.state.energy / cell.stats.max_energy,
 		"Health   %.1f / %.0f" % [cell.state.health, cell.stats.max_health], cell.state.health / cell.stats.max_health)
 
 
 func show_water(sample: Dictionary) -> void:
 	subject.text = "Water sample"
-	detail.text = "%.1f °C   ·   Toxicity %d%%" % [sample.temperature, roundi(sample.toxicity * 100)]
-	show_meters("Food   %.1f / %.1f" % [sample.food, sample.capacity], sample.food / maxf(sample.capacity, 0.001),
+	var amounts: Dictionary = sample.get("food_amounts", {})
+	detail.text = "%.1f °C · Tox %d%% · Bact %.1f · Algae %.1f · Rich %.1f · Detritus %.1f" % [
+		sample.temperature, roundi(sample.toxicity * 100),
+		amounts.get(FoodCatalog.BACTERIOPLANKTON, 0.0), amounts.get(FoodCatalog.MICROALGAE, 0.0),
+		amounts.get(FoodCatalog.RICH_ORGANIC_MATTER, 0.0), amounts.get(FoodCatalog.DETRITUS, 0.0)]
+	var capacities: Dictionary = sample.get("food_capacities", {})
+	var bacteria_capacity: float = capacities.get(FoodCatalog.BACTERIOPLANKTON, 0.0)
+	show_meters("Bacterioplankton   %.1f / %.1f" % [amounts.get(FoodCatalog.BACTERIOPLANKTON, 0.0), bacteria_capacity],
+		amounts.get(FoodCatalog.BACTERIOPLANKTON, 0.0) / maxf(bacteria_capacity, 0.001),
 		"Light   %d%%" % roundi(sample.light * 100), sample.light)
 
 
