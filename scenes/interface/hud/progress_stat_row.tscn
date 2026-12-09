@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://4r6p0fioa46q"]
+
+[ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_72qyt"]
+[ext_resource type="Script" uid="uid://sthfwxgl4rfr" path="res://scenes/interface/hud/stat_row.gd" id="2_qa7p1"]
+[ext_resource type="FontFile" uid="uid://b0abnaxe82ji" path="res://assets/fonts/Inter-Regular.ttf" id="3_o3qkw"]
+[ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="4_lcoce"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wypo6"]
+color = Color(0.50980395, 0.70980394, 0.76862746, 0.1882353)
+grow_begin = 0.0
+grow_end = 0.0
+
+[node name="StatRow" type="VBoxContainer" unique_id=1230698168]
+custom_minimum_size = Vector2(0, 30)
+offset_right = 393.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme = ExtResource("1_72qyt")
+theme_override_constants/separation = 3
+script = ExtResource("2_qa7p1")
+
+[node name="Content" type="HBoxContainer" parent="." unique_id=612876729]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Content" unique_id=382857292]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Content" unique_id=1281151232]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8352941, 0.9137255, 0.9254902, 1)
+theme_override_fonts/font = ExtResource("3_o3qkw")
+theme_override_font_sizes/font_size = 17
+text = "Age"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Content" unique_id=1116676256]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Value" type="Label" parent="Content" unique_id=179344494]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88235295, 0.9411765, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("4_lcoce")
+theme_override_font_sizes/font_size = 17
+text = "3.7 min"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="." unique_id=1338339262]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_wypo6")

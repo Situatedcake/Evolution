@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_qpkcd"]
 [ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="2_23xuu"]
+[ext_resource type="FontFile" uid="uid://b0abnaxe82ji" path="res://assets/fonts/Inter-Regular.ttf" id="2_cbwnd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejn8r"]
 content_margin_left = 0.0
@@ -21,6 +22,41 @@ corner_radius_bottom_left = 16
 shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
 shadow_size = 5
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23xuu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dso3i"]
+bg_color = Color(0.14117648, 0.42745098, 0.49019608, 0.8666667)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.50980395, 0.70980394, 0.76862746, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbwnd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1254902, 0.3254902, 0.38039216, 0.53333336)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.5921569, 0.6431373, 0.53333336)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_pvts0"]
+color = Color(0.50980395, 0.70980394, 0.76862746, 0.5019608)
+grow_begin = 0.0
+grow_end = 0.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23xuu"]
 content_margin_left = 14.0
 content_margin_top = 7.0
@@ -37,7 +73,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbwnd"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmfsi"]
 content_margin_left = 14.0
 content_margin_top = 7.0
 content_margin_right = 14.0
@@ -55,7 +91,7 @@ corner_radius_bottom_left = 8
 shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
 shadow_size = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dso3i"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvts0"]
 bg_color = Color(0.1254902, 0.3254902, 0.38039216, 0.53333336)
 border_width_left = 1
 border_width_top = 1
@@ -96,8 +132,103 @@ custom_minimum_size = Vector2(0, 104)
 layout_mode = 2
 mouse_filter = 2
 
+[node name="HeaderActions" type="HBoxContainer" parent="MarginContainer/Content/Header" unique_id=1756537318]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Spacer" type="Control" parent="MarginContainer/Content/Header/HeaderActions" unique_id=1785143852]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="MarginContainer/Content/Header/HeaderActions" unique_id=902958673]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 20
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_23xuu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dso3i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cbwnd")
+text = "x"
+icon_alignment = 1
+expand_icon = true
+
+[node name="OrganismNavigation" type="HBoxContainer" parent="MarginContainer/Content/Header" unique_id=2072843374]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PreviousButton" type="Button" parent="MarginContainer/Content/Header/OrganismNavigation" unique_id=579407468]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 20
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_23xuu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dso3i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cbwnd")
+text = "<"
+icon_alignment = 1
+expand_icon = true
+
+[node name="OrganismPreview" type="Control" parent="MarginContainer/Content/Header/OrganismNavigation" unique_id=522085325]
+custom_minimum_size = Vector2(90, 80)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OrganismInformation" type="VBoxContainer" parent="MarginContainer/Content/Header/OrganismNavigation" unique_id=90642872]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="OrganismName" type="Label" parent="MarginContainer/Content/Header/OrganismNavigation/OrganismInformation" unique_id=1583397104]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88235295, 0.9411765, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("2_cbwnd")
+theme_override_font_sizes/font_size = 24
+text = "Amoeba sp."
+text_overrun_behavior = 3
+
+[node name="OrganismType" type="Label" parent="MarginContainer/Content/Header/OrganismNavigation/OrganismInformation" unique_id=2042661203]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61960787, 0.7019608, 0.74509805, 1)
+theme_override_fonts/font = ExtResource("2_cbwnd")
+theme_override_font_sizes/font_size = 16
+text = "Amoeboid organism"
+
+[node name="OrganismID" type="Label" parent="MarginContainer/Content/Header/OrganismNavigation/OrganismInformation" unique_id=1025612798]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.50980395, 0.70980394, 0.76862746, 1)
+theme_override_fonts/font = ExtResource("2_cbwnd")
+theme_override_font_sizes/font_size = 13
+text = "ID #0042"
+
+[node name="NextButton" type="Button" parent="MarginContainer/Content/Header/OrganismNavigation" unique_id=1342631699]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 20
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_23xuu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dso3i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cbwnd")
+text = ">"
+icon_alignment = 1
+expand_icon = true
+
 [node name="HeaderSparator" type="HSeparator" parent="MarginContainer/Content" unique_id=1946323296]
 layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_pvts0")
 
 [node name="TabButtons" type="HBoxContainer" parent="MarginContainer/Content" unique_id=376960335]
 custom_minimum_size = Vector2(0, 44)
@@ -113,8 +244,8 @@ focus_mode = 0
 theme_override_fonts/font = ExtResource("2_23xuu")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_23xuu")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cbwnd")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dso3i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hmfsi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvts0")
 toggle_mode = true
 button_pressed = true
 button_group = SubResource("ButtonGroup_dso3i")
@@ -128,8 +259,8 @@ focus_mode = 0
 theme_override_fonts/font = ExtResource("2_23xuu")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_23xuu")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cbwnd")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dso3i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hmfsi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvts0")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_dso3i")
 text = "Behavior"
@@ -142,8 +273,8 @@ focus_mode = 0
 theme_override_fonts/font = ExtResource("2_23xuu")
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_23xuu")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cbwnd")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dso3i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hmfsi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvts0")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_dso3i")
 text = "Genome"
