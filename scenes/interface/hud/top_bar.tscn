@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dddaiurn16r2i"]
+
+[ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_mltiw"]
+[ext_resource type="PackedScene" uid="uid://c2ju1qw68w1k3" path="res://scenes/interface/hud/game_identity.tscn" id="2_4oejv"]
+[ext_resource type="Script" uid="uid://bscb7fimi4ubj" path="res://scenes/interface/hud/top_bar.gd" id="2_vx1b7"]
+[ext_resource type="PackedScene" uid="uid://bst83t108i5r7" path="res://scenes/interface/hud/time_controls.tscn" id="3_vx1b7"]
+[ext_resource type="PackedScene" uid="uid://srkok3e1jcjr" path="res://scenes/interface/hud/population_stats.tscn" id="4_dwe14"]
+[ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="6_vx1b7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xy2oe"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.0627451, 0.16862746, 0.22352941, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.50980395, 0.70980394, 0.76862746, 0.53333336)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_size = 2
+
+[node name="TopBar" type="Control" unique_id=467130076]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme = ExtResource("1_mltiw")
+script = ExtResource("2_vx1b7")
+
+[node name="GameIdentity" parent="." unique_id=966773029 instance=ExtResource("2_4oejv")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 596.0
+offset_bottom = 84.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="TimeControls" parent="." unique_id=302864425 instance=ExtResource("3_vx1b7")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -202.5
+offset_top = 26.0
+offset_right = 202.0
+offset_bottom = 74.0
+grow_horizontal = 2
+
+[node name="PopulationStats" parent="." unique_id=176522696 instance=ExtResource("4_dwe14")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -726.0
+offset_top = 20.0
+offset_right = -16.0
+offset_bottom = 80.0
+grow_horizontal = 0
+
+[node name="ClockPanel" type="PanelContainer" parent="." unique_id=543235399]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_top = 86.0
+offset_right = 68.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xy2oe")
+
+[node name="ClockLabel" type="Label" parent="ClockPanel" unique_id=1519594700]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88235295, 0.9411765, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("6_vx1b7")
+theme_override_font_sizes/font_size = 19
+text = "00:00:00"
+horizontal_alignment = 1
+vertical_alignment = 1

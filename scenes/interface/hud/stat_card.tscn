@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://8bs1sw25nlbg"]
+
+[ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_u1was"]
+[ext_resource type="FontFile" uid="uid://b0abnaxe82ji" path="res://assets/fonts/Inter-Regular.ttf" id="2_r452i"]
+[ext_resource type="Script" uid="uid://d1q0sfiocenws" path="res://scenes/interface/hud/stat_card.gd" id="2_x2rb0"]
+[ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="3_x2rb0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ggytl"]
+bg_color = Color(0.0627451, 0.16862746, 0.22352941, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.50980395, 0.70980394, 0.76862746, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 3
+
+[node name="StatCard" type="PanelContainer" unique_id=633793004]
+custom_minimum_size = Vector2(170, 60)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme = ExtResource("1_u1was")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ggytl")
+script = ExtResource("2_x2rb0")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=767771366]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="HBoxContainer" parent="MarginContainer" unique_id=60130334]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/Content" unique_id=1493425223]
+self_modulate = Color(0.38431373, 0.8745098, 0.8980392, 1)
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Information" type="VBoxContainer" parent="MarginContainer/Content" unique_id=969654364]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/Content/Information" unique_id=125399681]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77254903, 0.84705883, 0.8745098, 1)
+theme_override_fonts/font = ExtResource("2_r452i")
+theme_override_font_sizes/font_size = 15
+text = "Population"
+
+[node name="Value" type="Label" parent="MarginContainer/Content/Information" unique_id=575517574]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88235295, 0.9411765, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("3_x2rb0")
+theme_override_font_sizes/font_size = 22
+text = "25"

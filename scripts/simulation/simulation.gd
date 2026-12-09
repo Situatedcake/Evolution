@@ -12,6 +12,7 @@ const SPEEDS := [1.0, 2.0, 4.0, 8.0]
 @onready var particles: FoodRenderer = $World/Food
 @onready var cells: OrganismLayer = $World/OrganismLayer
 @onready var hud: SimulationHUD = $Interface
+@onready var time_controls = $Interface/TopBar/TimeControls
 var manager: SimulationManager
 var speed_index := 0
 var refresh_in := 0.0
@@ -31,12 +32,10 @@ func _ready() -> void:
 	camera.setup(grid.extent)
 	water.setup(grid)
 	particles.grid = grid
-	particles.food_system = manager.food
-	particles.world_seed = GameSession.world_seed
 	cells.setup(manager)
 	manager.environment_changed.connect(water.refresh)
-	hud.pause_button.pressed.connect(toggle_pause)
-	hud.speed_button.pressed.connect(change_speed)
+	time_controls.pause_changed.connect(_on_pause_changed)
+	time_controls.speed_changed.connect(_on_speed_changed)
 	hud.menu_button.pressed.connect(return_to_menu)
 	update_hud()
 
@@ -88,17 +87,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func update_hud() -> void:
 	hud.show_population(GameSession.species_name, manager)
-	var step_time := 1.0 / clampi(manager.steps_per_second, 1, 120)
-	var backlog := manager._accumulator
-	hud.speed_button.text = "%d×" % int(manager.speed)
-	if backlog >= step_time:
-		hud.speed_button.text += " · очередь %.1fс" % backlog
-	hud.speed_button.tooltip_text = "Запрошено: %.1f× · фактически в последнем кадре: %.1f×" % [manager.speed, manager.effective_speed]
 	var cell: Organism = manager.organisms.get(cells.selected_id)
 	if cell != null:
 		inspected_point = cell.position
 		hud.show_cell(cell, cells.divisions.has(cells.selected_id))
 	elif has_selection:
-		hud.show_water(manager.food.sample(inspected_point))
+		hud.show_water(manager.grid.sample(inspected_point))
 	else:
 		hud.show_navigation()
+
+func _on_pause_changed(paused: bool) -> void:
+	manager.paused = paused
+
+
+func _on_speed_changed(speed: int) -> void:
+	if speed not in [1, 2, 4, 8]:
+		return
+
+	manager.speed = float(speed)

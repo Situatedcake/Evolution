@@ -63,8 +63,6 @@ func remove_visual(id: int) -> void:
 
 
 func refresh() -> void:
-	if not simulation.paused:
-		queue_redraw()
 	_render_timer -= get_process_delta_time()
 	var current_transform := get_canvas_transform()
 	var viewport_size := get_viewport_rect().size
@@ -134,7 +132,7 @@ func _draw() -> void:
 		var lod := detail_for(cell, zoom)
 		var pair: Division = divisions.get(id)
 		if pair == null:
-			appearance(cell).draw_at(self, cell, id == selected_id, cell.previous_position.lerp(cell.position, clampf(simulation._accumulator * simulation.steps_per_second, 0.0, 1.0)), 1.0, 1.0, lod)
+			appearance(cell).draw_at(self, cell, id == selected_id, cell.position, 1.0, 1.0, lod)
 		elif id == pair.parent_id:
 			var child := simulation.organisms[pair.child_id]
 			var progress := clampf((simulation.simulation_time - pair.started_at) / DIVISION_DURATION, 0.0, 1.0)

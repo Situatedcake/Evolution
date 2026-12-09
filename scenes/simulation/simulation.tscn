@@ -6,7 +6,8 @@
 [ext_resource type="Script" uid="uid://y32nts5hyc3v" path="res://scripts/world/food_renderer.gd" id="4_01gxh"]
 [ext_resource type="Script" uid="uid://c0ivdg1h0bwox" path="res://scripts/organisms/visuals/organism_layer.gd" id="5_tnmvs"]
 [ext_resource type="Script" uid="uid://bt724lnfmtkwr" path="res://scripts/ui/simulation_hud.gd" id="6_332bl"]
-[ext_resource type="Theme" path="res://assets/ui/themes/simulation_theme.tres" id="7_01gxh"]
+[ext_resource type="Theme" uid="uid://cph23udkke4ea" path="res://assets/ui/themes/simulation_theme.tres" id="7_01gxh"]
+[ext_resource type="PackedScene" uid="uid://dddaiurn16r2i" path="res://scenes/interface/hud/top_bar.tscn" id="8_01gxh"]
 
 [node name="Simulation" type="Node2D" unique_id=1788310001]
 script = ExtResource("1_2ksak")
@@ -29,9 +30,12 @@ script = ExtResource("5_tnmvs")
 script = ExtResource("6_332bl")
 
 [node name="Population" type="PanelContainer" parent="Interface" unique_id=1095052036]
+visible = false
 custom_minimum_size = Vector2(364, 0)
-offset_left = 28.0
-offset_top = 26.0
+offset_left = 5.0
+offset_top = 76.0
+offset_right = 369.0
+offset_bottom = 290.0
 theme = ExtResource("7_01gxh")
 
 [node name="Content" type="VBoxContainer" parent="Interface/Population" unique_id=1164725223]
@@ -230,3 +234,8 @@ theme_type_variation = &"SecondaryMeter"
 max_value = 1.0
 step = 0.001
 show_percentage = false
+
+[node name="TopBar" parent="Interface" unique_id=467130076 instance=ExtResource("8_01gxh")]
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 0.0

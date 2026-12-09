@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c2ju1qw68w1k3"]
+
+[ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_j11e6"]
+[ext_resource type="FontFile" uid="uid://dncbf1nkskvxi" path="res://assets/fonts/Chewy-Regular.ttf" id="2_0xyle"]
+[ext_resource type="Texture2D" uid="uid://degw8i6rja4g7" path="res://assets/ui/icons/dna.svg" id="2_pwjc8"]
+[ext_resource type="FontFile" uid="uid://b0abnaxe82ji" path="res://assets/fonts/Inter-Regular.ttf" id="3_pwjc8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ggytl"]
+bg_color = Color(0.0627451, 0.16862746, 0.22352941, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.50980395, 0.70980394, 0.76862746, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_c2up5"]
+color = Color(0.50980395, 0.70980394, 0.76862746, 0.8)
+grow_begin = 0.0
+grow_end = 0.0
+vertical = true
+
+[node name="GameIdentity" type="Control" unique_id=966773029]
+custom_minimum_size = Vector2(580, 68)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1340.0
+offset_bottom = -1012.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_j11e6")
+
+[node name="Background" type="Panel" parent="." unique_id=208397854]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ggytl")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=777792952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="HBoxContainer" parent="MarginContainer" unique_id=2125642099]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="DNAIcon" type="TextureRect" parent="MarginContainer/Content" unique_id=1189065748]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("2_pwjc8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo" type="Label" parent="MarginContainer/Content" unique_id=375392448]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88235295, 0.9411765, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("2_0xyle")
+theme_override_font_sizes/font_size = 44
+text = "EVOLUTION"
+vertical_alignment = 1
+
+[node name="Separator" type="VSeparator" parent="MarginContainer/Content" unique_id=982181754]
+custom_minimum_size = Vector2(12, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_c2up5")
+
+[node name="ModeLabel" type="Label" parent="MarginContainer/Content" unique_id=418134577]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70980394, 0.8509804, 0.8666667, 1)
+theme_override_fonts/font = ExtResource("3_pwjc8")
+theme_override_font_sizes/font_size = 22
+text = "Simulation Mode"
+vertical_alignment = 1

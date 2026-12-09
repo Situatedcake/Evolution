@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://cqo2exjikjxrl"]
+
+[ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_qpkcd"]
+[ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="2_23xuu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejn8r"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0627451, 0.16862746, 0.22352941, 0.8666667)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.50980395, 0.70980394, 0.76862746, 0.8)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_23xuu"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25882354, 0.3764706, 0.42352942, 0.53333336)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbwnd"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.14117648, 0.42745098, 0.49019608, 0.8666667)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.69803923, 0.9843137, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dso3i"]
+bg_color = Color(0.1254902, 0.3254902, 0.38039216, 0.53333336)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.50980395, 0.70980394, 0.76862746, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 2
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_dso3i"]
+
+[node name="OrganismInspector" type="PanelContainer" unique_id=1523678350]
+custom_minimum_size = Vector2(425, 670)
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_qpkcd")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ejn8r")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1533280438]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="MarginContainer" unique_id=1138705828]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="VBoxContainer" parent="MarginContainer/Content" unique_id=1688220686]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HeaderSparator" type="HSeparator" parent="MarginContainer/Content" unique_id=1946323296]
+layout_mode = 2
+
+[node name="TabButtons" type="HBoxContainer" parent="MarginContainer/Content" unique_id=376960335]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="StatusButton" type="Button" parent="MarginContainer/Content/TabButtons" unique_id=546485965]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_23xuu")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_23xuu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cbwnd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dso3i")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_dso3i")
+text = "Status"
+
+[node name="BehaviorButton" type="Button" parent="MarginContainer/Content/TabButtons" unique_id=2139834752]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_23xuu")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_23xuu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cbwnd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dso3i")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_dso3i")
+text = "Behavior"
+
+[node name="GenomeButton" type="Button" parent="MarginContainer/Content/TabButtons" unique_id=1179821900]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_23xuu")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_23xuu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cbwnd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dso3i")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_dso3i")
+text = "Genome"
+
+[node name="TabContent" type="Control" parent="MarginContainer/Content" unique_id=1927983749]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="StatusTab" type="VBoxContainer" parent="MarginContainer/Content/TabContent" unique_id=553917941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="BehaivorTab" type="VBoxContainer" parent="MarginContainer/Content/TabContent" unique_id=1508991026]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="GenomeTab" type="VBoxContainer" parent="MarginContainer/Content/TabContent" unique_id=429238666]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8

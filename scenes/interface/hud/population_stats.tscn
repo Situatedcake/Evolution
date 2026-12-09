@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://srkok3e1jcjr"]
+
+[ext_resource type="PackedScene" uid="uid://8bs1sw25nlbg" path="res://scenes/interface/hud/stat_card.tscn" id="1_jd073"]
+[ext_resource type="Texture2D" uid="uid://l0288brri63d" path="res://assets/ui/icons/population.svg" id="2_treal"]
+[ext_resource type="Texture2D" uid="uid://cstxoqba8xrm5" path="res://assets/ui/icons/species.svg" id="3_2fdw2"]
+[ext_resource type="Texture2D" uid="uid://n7edqu5t6i7e" path="res://assets/ui/icons/births.svg" id="4_2o5bd"]
+[ext_resource type="Texture2D" uid="uid://cmnnf3ndndgyn" path="res://assets/ui/icons/deaths.svg" id="5_87ww4"]
+
+[node name="PopulationStats" type="HBoxContainer" unique_id=176522696]
+custom_minimum_size = Vector2(710, 60)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Population" parent="." unique_id=633793004 instance=ExtResource("1_jd073")]
+layout_mode = 2
+stat_icon = ExtResource("2_treal")
+
+[node name="ActiveSpecies" parent="." unique_id=1513880318 instance=ExtResource("1_jd073")]
+layout_mode = 2
+stat_title = "Active Species"
+stat_value = "1"
+stat_icon = ExtResource("3_2fdw2")
+icon_color = Color(0.6039216, 0.89411765, 0.7411765, 1)
+
+[node name="Births" parent="." unique_id=2145686026 instance=ExtResource("1_jd073")]
+layout_mode = 2
+stat_title = "Births"
+stat_value = "0"
+stat_icon = ExtResource("4_2o5bd")
+icon_color = Color(0.60784316, 0.91764706, 0.5137255, 1)
+
+[node name="Deaths" parent="." unique_id=1393413371 instance=ExtResource("1_jd073")]
+layout_mode = 2
+stat_title = "Deaths"
+stat_value = "0"
+stat_icon = ExtResource("5_87ww4")
+icon_color = Color(0.8901961, 0.50980395, 0.50980395, 1)

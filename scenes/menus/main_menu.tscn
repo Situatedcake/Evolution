@@ -167,3 +167,7 @@ flat = true
 
 [node name="ToastNotification" parent="." unique_id=247882738 instance=ExtResource("10_nkawv")]
 layout_mode = 1
+offset_left = -216.0
+offset_top = 46.0
+offset_right = -216.0
+offset_bottom = 46.0
