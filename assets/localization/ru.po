@@ -1,0 +1,807 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Simulation"
+msgstr "Симуляция"
+
+msgid "Free Adventure"
+msgstr "Свободный режим"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Exit"
+msgstr "Выйти"
+
+msgid "Work in progress"
+msgstr "Режим в разработке"
+
+msgid "LIFE SIMULATION PROJECT"
+msgstr "ПРОЕКТ СИМУЛЯЦИИ ЖИЗНИ"
+
+msgid "Organism Creator"
+msgstr "Редактор организма"
+
+msgid "Enter species name"
+msgstr "Введите название организма"
+
+msgid "AVAILABLE POINTS"
+msgstr "ДОСТУПНО ОЧКОВ"
+
+msgid "PHYSICAL TRAITS"
+msgstr "ФИЗИЧЕСКИЕ ПРИЗНАКИ"
+
+msgid "\tBIOLOGICAL TRAITS"
+msgstr "БИОЛОГИЧЕСКИЕ ПРИЗНАКИ"
+
+msgid "\tThermotolerance"
+msgstr "Термостойкость"
+
+msgid "Resistance to environmental temperature stress."
+msgstr "Устойчивость к температурному стрессу."
+
+msgid "BACK"
+msgstr "НАЗАД"
+
+msgid "RESET"
+msgstr "СБРОСИТЬ"
+
+msgid "DEMO GENOME"
+msgstr "ДЕМО-ГЕНОМ"
+
+msgid "START"
+msgstr "ЗАПУСТИТЬ"
+
+msgid "Status"
+msgstr "Состояние"
+
+msgid "Behavior"
+msgstr "Поведение"
+
+msgid "Genome"
+msgstr "Геном"
+
+msgid "History"
+msgstr "История"
+
+msgid "Needs & State"
+msgstr "Потребности и состояние"
+
+msgid "Traits (summary)"
+msgstr "Ключевые признаки"
+
+msgid "Simulation Mode"
+msgstr "Режим симуляции"
+
+msgid "Simulation time"
+msgstr "Время симуляции"
+
+msgid "Living"
+msgstr "Живые"
+
+msgid "Births"
+msgstr "Рождения"
+
+msgid "Deaths"
+msgstr "Смерти"
+
+msgid "Pause or resume the simulation"
+msgstr "Поставить симуляцию на паузу или продолжить"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Change simulation speed"
+msgstr "Изменить скорость симуляции"
+
+msgid "Return to the main menu"
+msgstr "Вернуться в главное меню"
+
+msgid "Main Menu"
+msgstr "Главное меню"
+
+msgid "Population"
+msgstr "Популяция"
+
+msgid "Active Species"
+msgstr "Виды"
+
+msgid "Age"
+msgstr "Возраст"
+
+msgid "Energy"
+msgstr "Энергия"
+
+msgid "Health"
+msgstr "Здоровье"
+
+msgid "Generation"
+msgstr "Поколение"
+
+msgid "Species"
+msgstr "Вид"
+
+msgid "Current Action"
+msgstr "Текущее действие"
+
+msgid "Hunger"
+msgstr "Голод"
+
+msgid "Reproduction"
+msgstr "Размножение"
+
+msgid "Stress"
+msgstr "Стресс"
+
+msgid "Motile"
+msgstr "Подвижность"
+
+msgid "Player lineage"
+msgstr "Линия игрока"
+
+msgid "Passive"
+msgstr "Мирные"
+
+msgid "Predator"
+msgstr "Хищники"
+
+msgid "Player"
+msgstr "Игрок"
+
+msgid "Thermotolerance"
+msgstr "Термостойкость"
+
+msgid "Mobility"
+msgstr "Подвижность"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Membrane strength"
+msgstr "Прочность мембраны"
+
+msgid "Plasticity"
+msgstr "Пластичность"
+
+msgid "Metabolism"
+msgstr "Метаболизм"
+
+msgid "Division rate"
+msgstr "Скорость деления"
+
+msgid "Feeding efficiency"
+msgstr "Усвоение пищи"
+
+msgid "Chemical resistance"
+msgstr "Химическая стойкость"
+
+msgid "Sensitivity"
+msgstr "Чувствительность"
+
+msgid "Pseudopodia"
+msgstr "Ложноножки"
+
+msgid "Flagella"
+msgstr "Жгутики"
+
+msgid "Cilia"
+msgstr "Реснички"
+
+msgid "Chloroplasts"
+msgstr "Хлоропласты"
+
+msgid "Photoreceptor"
+msgstr "Фоторецептор"
+
+msgid "Protective shell"
+msgstr "Защитная оболочка"
+
+msgid "Current behavior"
+msgstr "Текущее поведение"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Target"
+msgstr "Цель"
+
+msgid "Movement"
+msgstr "Движение"
+
+msgid "Current speed"
+msgstr "Текущая скорость"
+
+msgid "Maximum speed"
+msgstr "Максимальная скорость"
+
+msgid "Perception"
+msgstr "Радиус восприятия"
+
+msgid "Distance"
+msgstr "Пройденный путь"
+
+msgid "Energy balance"
+msgstr "Баланс энергии"
+
+msgid "Accumulated income"
+msgstr "Накоплено энергии"
+
+msgid "Current income rate"
+msgstr "Текущий приток"
+
+msgid "Accumulated expenditure"
+msgstr "Потрачено энергии"
+
+msgid "Current expenditure rate"
+msgstr "Текущий расход"
+
+msgid "Basal cost"
+msgstr "Основной обмен"
+
+msgid "Movement cost"
+msgstr "Затраты на движение"
+
+msgid "Feeding"
+msgstr "Питание"
+
+msgid "Food consumed"
+msgstr "Поглощено пищи"
+
+msgid "Detritus ingested"
+msgstr "Поглощено детрита"
+
+msgid "Photosynthesis"
+msgstr "Фотосинтез"
+
+msgid "Predation"
+msgstr "Хищничество"
+
+msgid "Prey killed"
+msgstr "Убито жертв"
+
+msgid "Hunting"
+msgstr "Время охоты"
+
+msgid "Predation income"
+msgstr "Энергия от охоты"
+
+msgid "Attack cost"
+msgstr "Затраты на атаки"
+
+msgid "Individual genome"
+msgstr "Индивидуальный геном"
+
+msgid "Founder → inherited  ·  bonus  ·  effective"
+msgstr "Исходное → наследуемое · бонус · итог"
+
+msgid "Structures · founder → current"
+msgstr "Структуры · исходное → текущее"
+
+msgid "Lineage"
+msgstr "Родословная"
+
+msgid "Lifetime activity"
+msgstr "Активность за жизнь"
+
+msgid "Consumed resources"
+msgstr "Поглощённые ресурсы"
+
+msgid "Lifetime adaptations"
+msgstr "Приобретённые признаки"
+
+msgid "Recent mutations"
+msgstr "Недавние мутации"
+
+msgid "No food recorded yet"
+msgstr "Пища пока не поглощалась"
+
+msgid "No adaptations recorded yet"
+msgstr "Приобретённых признаков пока нет"
+
+msgid "No mutations recorded yet"
+msgstr "Мутаций пока нет"
+
+msgid "ID %d  ·  Parent %d"
+msgstr "№ %d · Родитель № %d"
+
+msgid "Group %d"
+msgstr "Группа %d"
+
+msgid "Generation F%d"
+msgstr "Поколение F%d"
+
+msgid "%.1f s"
+msgstr "%.1f с"
+
+msgid "%.0f s"
+msgstr "%.0f с"
+
+msgid "Mobility gene %d"
+msgstr "Ген подвижности %d"
+
+msgid "Heritable mobility gene level, not physical speed."
+msgstr "Наследуемый уровень гена подвижности."
+
+msgid "Pseudopodia %d"
+msgstr "Ложноножки %d"
+
+msgid "Adaptations %d"
+msgstr "Адаптации %d"
+
+msgid "(%.1f, %.1f) wu"
+msgstr "(%.1f, %.1f) ед."
+
+msgid "%.2f wu/sim s"
+msgstr "%.2f ед./сим. с"
+
+msgid "%.1f wu"
+msgstr "%.1f ед."
+
+msgid "%.2f E"
+msgstr "%.2f ед. энергии"
+
+msgid "%.2f E/sim s"
+msgstr "%.2f ед. энергии/сим. с"
+
+msgid "%.2f mass units"
+msgstr "%.2f ед. массы"
+
+msgid "%.1f sim s"
+msgstr "%.1f сим. с"
+
+msgid "Parent ID %d  ·  F%d  ·  %d offspring"
+msgstr "Родитель № %d · F%d · Потомков: %d"
+
+msgid "Observed %.1f sim s  ·  Moving %.1f sim s\nTravelled %.1f wu  ·  Hunting %.1f sim s"
+msgstr "Наблюдение %.1f сим. с · Движение %.1f сим. с\nПуть %.1f ед. · Охота %.1f сим. с"
+
+msgid "%s   %.2f mass units"
+msgstr "%s   %.2f ед. массы"
+
+msgid "Environment"
+msgstr "Среда"
+
+msgid "Food & Resources"
+msgstr "Пищевые ресурсы"
+
+msgid "Temperature —   Light —   Toxicity —"
+msgstr "Температура — · Свет — · Токсичность —"
+
+msgid "At (%.0f, %.0f) wu  ·  %.1f °C\nLight %.0f%%  ·  Toxicity %.0f%%"
+msgstr "Точка (%.0f, %.0f) ед. · %.1f °C\nСвет %.0f%% · Токсичность %.0f%%"
+
+msgid "WASD / arrows: pan  ·  wheel: zoom\nMiddle drag: pan  ·  left click: inspect"
+msgstr "WASD / стрелки — обзор · колесо — масштаб\nСредняя кнопка — сдвиг · левая — выбор"
+
+msgid "%.0f world units"
+msgstr "%.0f ед. мира"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "Open population and genome history"
+msgstr "Открыть историю популяции и генома"
+
+msgid "Population statistics"
+msgstr "Статистика популяции"
+
+msgid "Group population over simulation time"
+msgstr "Численность групп за время симуляции"
+
+msgid "Mean player genome"
+msgstr "Средние гены линии игрока"
+
+msgid "Mean gene level (0–10)"
+msgstr "Средний уровень гена (0–10)"
+
+msgid "Organisms (cells)"
+msgstr "Численность (клетки)"
+
+msgid "Collecting simulation history…"
+msgstr "Накапливается история симуляции…"
+
+msgid "Simulation time (s)"
+msgstr "Время симуляции (с)"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Total %d   Player %d   Passive %d   Predator %d\nBirths %d   Deaths %d   Highest generation F%d   Mutations %d\nPlayer means: mobility %.2f   feeding %.2f   thermotolerance %.2f"
+msgstr "Всего %d · Игрок %d · Мирные %d · Хищники %d\nРождения %d · Смерти %d · Макс. поколение F%d · Мутации %d\nСредние гены: движение %.2f · питание %.2f · термостойкость %.2f"
+
+msgid "Player lineage is extinct."
+msgstr "Линия игрока вымерла."
+
+msgid "Water effects"
+msgstr "Эффекты воды"
+
+msgid "Toggle decorative light, optics and suspended particles"
+msgstr "Переключить декоративный свет, оптику и взвесь"
+
+msgid "Actual %.1f× / %.1f×"
+msgstr "Факт. %.1f× / %.1f×"
+
+msgid "Queue %.2f s · lost %.2f s"
+msgstr "Очередь %.2f с · потеряно %.2f с"
+
+msgid "Requested %.2f×; measured %.2f×; simulation backlog %.3f s; dropped simulation time %.3f s."
+msgstr "Задано %.2f×, измерено %.2f×, очередь %.3f с, отброшено %.3f с."
+
+msgid "Paused"
+msgstr "Пауза"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Interface"
+msgstr "Интерфейс"
+
+msgid "Controls"
+msgstr "Управление"
+
+msgid "Low"
+msgstr "Низкое"
+
+msgid "Medium"
+msgstr "Среднее"
+
+msgid "High"
+msgstr "Высокое"
+
+msgid "Custom"
+msgstr "Пользовательское"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Reset to defaults"
+msgstr "По умолчанию"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Changes to language apply to the current game without restarting."
+msgstr "Язык применяется сразу, без перезапуска игры."
+
+msgid "Display mode"
+msgstr "Режим экрана"
+
+msgid "Windowed"
+msgstr "Оконный"
+
+msgid "Fullscreen"
+msgstr "Полноэкранный"
+
+msgid "Borderless"
+msgstr "Без рамки"
+
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "FPS limit"
+msgstr "Ограничение FPS"
+
+msgid "Unlimited"
+msgstr "Без ограничений"
+
+msgid "Vertical sync"
+msgstr "Вертикальная синхронизация"
+
+msgid "VSync can cap FPS at the monitor refresh rate. The FPS limit can lower it further."
+msgstr "Вертикальная синхронизация ограничивает FPS частотой экрана. Лимит FPS может дополнительно снизить частоту кадров."
+
+msgid "Graphics quality"
+msgstr "Качество графики"
+
+msgid "Organism detail"
+msgstr "Детализация организмов"
+
+msgid "Food particle detail"
+msgstr "Детализация пищевых частиц"
+
+msgid "Bubbles"
+msgstr "Пузырьки"
+
+msgid "Suspended particles"
+msgstr "Водная взвесь"
+
+msgid "Light rays"
+msgstr "Световые лучи"
+
+msgid "Water shimmer"
+msgstr "Водные переливы"
+
+msgid "Vignette"
+msgstr "Виньетка"
+
+msgid "Water texture"
+msgstr "Текстура воды"
+
+msgid "Glass panels"
+msgstr "Стеклянные панели"
+
+msgid "MSAA 4×"
+msgstr "Сглаживание MSAA 4×"
+
+msgid "HUD scale"
+msgstr "Масштаб HUD"
+
+msgid "Panel opacity"
+msgstr "Непрозрачность панелей"
+
+msgid "Interface animations"
+msgstr "Анимации интерфейса"
+
+msgid "Show FPS"
+msgstr "Показывать FPS"
+
+msgid "Control hints"
+msgstr "Подсказки управления"
+
+msgid "Organism trajectory"
+msgstr "Траектория организма"
+
+msgid "Selection glow"
+msgstr "Свечение выделения"
+
+msgid "Keep display settings?"
+msgstr "Сохранить параметры экрана?"
+
+msgid "Keep"
+msgstr "Сохранить"
+
+msgid "Revert"
+msgstr "Вернуть"
+
+msgid "Previous display settings will be restored in %d s."
+msgstr "Возврат прежних параметров через %d с."
+
+msgid "Settings saved"
+msgstr "Настройки сохранены"
+
+msgid "Could not save settings"
+msgstr "Не удалось сохранить настройки"
+
+msgid "Pause menu"
+msgstr "Меню паузы"
+
+msgid "Exit game"
+msgstr "Выйти из игры"
+
+msgid "Return to the main menu?"
+msgstr "Вернуться в главное меню?"
+
+msgid "Exit the game?"
+msgstr "Выйти из игры?"
+
+msgid "The current world will be lost."
+msgstr "Текущий мир не сохраняется."
+
+msgid "Leave simulation"
+msgstr "Покинуть симуляцию"
+
+msgid "Open pause menu (Esc)"
+msgstr "Открыть меню паузы (Esc)"
+
+msgid "Settings (F10)"
+msgstr "Настройки (F10)"
+
+msgid "Cell %d   ·   Gen %d"
+msgstr "Клетка № %d · Поколение %d"
+
+msgid "%s   ·   Cold %d%%   Heat %d%%   Chemical %d%%"
+msgstr "%s · Холод %d%% · Жара %d%% · Химия %d%%"
+
+msgid "Energy   %.1f / %.0f"
+msgstr "Энергия %.1f / %.0f"
+
+msgid "Health   %.1f / %.0f"
+msgstr "Здоровье %.1f / %.0f"
+
+msgid "Water sample"
+msgstr "Проба воды"
+
+msgid "%.1f °C   ·   Toxicity %d%%"
+msgstr "%.1f °C · Токсичность %d%%"
+
+msgid "Food   %.1f / %.1f"
+msgstr "Пища %.1f / %.1f"
+
+msgid "Light   %d%%"
+msgstr "Освещённость %d%%"
+
+msgid "Click a cell or water to inspect"
+msgstr "Выберите клетку или участок воды"
+
+msgid "WASD or arrows to pan   ·   Scroll to zoom"
+msgstr "WASD или стрелки — обзор · колесо — масштаб"
+
+msgid "Increases resistance to temperature stress. Requires additional energy for cellular maintenance."
+msgstr "Повышает устойчивость к перепадам температуры. Увеличивает затраты на поддержание клетки."
+
+msgid "Increases movement speed and exploration ability. Increases energy consumption during movement."
+msgstr "Ускоряет движение и исследование среды. Повышает расход энергии при движении."
+
+msgid "Increases cell size and potential resource storage. Requires more resources to grow and divide."
+msgstr "Увеличивает размер клетки и объём запасов. Рост и деление требуют больше ресурсов."
+
+msgid "Improves resistance to physical damage. May reduce flexibility and increase maintenance costs."
+msgstr "Повышает защиту от физических повреждений. Может снижать гибкость и увеличивать затраты на поддержание."
+
+msgid "Improves the ability to change shape and form pseudopodia. Requires additional energy for deformation."
+msgstr "Улучшает способность изменять форму и образовывать ложноножки. На деформацию нужна энергия."
+
+msgid "Increases the potential rate of energy processing. Increases baseline energy requirements."
+msgstr "Ускоряет обработку энергии и повышает базовый расход."
+
+msgid "Reduces the minimum time required for cell division. Increases resource demands during reproduction."
+msgstr "Сокращает минимальное время деления и увеличивает потребность в ресурсах при размножении."
+
+msgid "Improves energy extraction from consumed food. Requires investment in digestive machinery."
+msgstr "Позволяет извлекать больше энергии из пищи. Требует затрат на пищеварительные структуры."
+
+msgid "Improves survival in chemically aggressive environments. Increases cellular maintenance costs."
+msgstr "Повышает выживаемость в токсичной среде и расход на поддержание клетки."
+
+msgid "Improves detection of food, threats and environmental changes. Requires additional energy for sensory processes."
+msgstr "Улучшает обнаружение пищи, угроз и изменений среды. Работа сенсоров требует энергии."
+
+msgid "Movement and food capture."
+msgstr "Движение и захват пищи."
+
+msgid "Increases movement speed."
+msgstr "Увеличивает скорость движения."
+
+msgid "Improves maneuverability and feeding."
+msgstr "Улучшает манёвренность и питание."
+
+msgid "Provides additional protection."
+msgstr "Даёт дополнительную защиту."
+
+msgid "Enables light detection."
+msgstr "Позволяет обнаруживать свет."
+
+msgid "Enables photosynthesis."
+msgstr "Позволяет получать энергию фотосинтезом."
+
+msgid "Structure genes"
+msgstr "Структурные гены"
+
+msgid "Level %d · %s"
+msgstr "Уровень %d · %s"
+
+msgid "Spend all available points and enter a name to start."
+msgstr "Распределите все очки и введите имя для запуска."
+
+msgid "Demo lineage"
+msgstr "Демонстрационная линия"
+
+msgid "Species 001"
+msgstr "Вид 001"
+
+msgid "food.bacterioplankton"
+msgstr "Бактериопланктон"
+
+msgid "food.microalgae"
+msgstr "Микроводоросли"
+
+msgid "food.rich_organic_matter"
+msgstr "Богатая органика"
+
+msgid "food.detritus"
+msgstr "Детрит"
+
+msgid "action.EXPLORE"
+msgstr "Исследование"
+
+msgid "action.SEEK_FOOD"
+msgstr "Поиск пищи"
+
+msgid "action.FEED"
+msgstr "Питание"
+
+msgid "action.SEEK_LIGHT"
+msgstr "Поиск света"
+
+msgid "action.PHOTOSYNTHESIS"
+msgstr "Фотосинтез"
+
+msgid "action.REST"
+msgstr "Отдых"
+
+msgid "action.DIVIDE"
+msgstr "Деление"
+
+msgid "action.ESCAPE"
+msgstr "Бегство"
+
+msgid "action.HUNT"
+msgstr "Охота"
+
+msgid "action.IDLE"
+msgstr "Бездействие"
+
+msgid "action.DEAD"
+msgstr "Гибель"
+
+msgid "action.SEEK_PREY"
+msgstr "Поиск добычи"
+
+msgid "action.PURSUE"
+msgstr "Преследование"
+
+msgid "death.STARVATION"
+msgstr "Голод"
+
+msgid "death.PREDATION"
+msgstr "Хищничество"
+
+msgid "death.OLD_AGE"
+msgstr "Старость"
+
+msgid "death.ENVIRONMENT"
+msgstr "Стресс среды"
+
+msgid "death.TOXICITY"
+msgstr "Токсичность"
+
+msgid "death.DAMAGE"
+msgstr "Повреждение"
+
+msgid "action.WANDER"
+msgstr "Перемещение"
+
+msgid "death.NONE"
+msgstr "Нет"
+
+msgid "death.THERMAL_STRESS"
+msgstr "Температурный стресс"
+
+msgid "death.CHEMICAL_DAMAGE"
+msgstr "Химическое повреждение"
+
+msgid "Open settings"
+msgstr "Открыть настройки"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Keep observing"
+msgstr "Продолжить наблюдение"
+
+msgid "Restart simulation"
+msgstr "Перезапустить симуляцию"
+
+msgid "Population limit reached (%d)."
+msgstr "Достигнут предел популяции (%d)."
+
+msgid "All organisms have died."
+msgstr "Все организмы погибли."
+
+msgid "Structure genes (read-only)"
+msgstr "Структурные гены · только просмотр"
+
+msgid "Enable water effects in Graphics first."
+msgstr "Сначала включите эффекты воды в настройках графики."
+msgid "Organism preview"
+msgstr "Превью организма"
+
+msgid "Simulation paused"
+msgstr "Симуляция приостановлена"
+
+msgid "Esc — return to simulation"
+msgstr "Esc — вернуться к симуляции"

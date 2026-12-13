@@ -1,0 +1,807 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Simulation"
+msgstr "Simulation"
+
+msgid "Free Adventure"
+msgstr "Free Adventure"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Exit"
+msgstr "Exit"
+
+msgid "Work in progress"
+msgstr "Work in progress"
+
+msgid "LIFE SIMULATION PROJECT"
+msgstr "LIFE SIMULATION PROJECT"
+
+msgid "Organism Creator"
+msgstr "Organism Creator"
+
+msgid "Enter species name"
+msgstr "Enter species name"
+
+msgid "AVAILABLE POINTS"
+msgstr "AVAILABLE POINTS"
+
+msgid "PHYSICAL TRAITS"
+msgstr "PHYSICAL TRAITS"
+
+msgid "\tBIOLOGICAL TRAITS"
+msgstr "\tBIOLOGICAL TRAITS"
+
+msgid "\tThermotolerance"
+msgstr "\tThermotolerance"
+
+msgid "Resistance to environmental temperature stress."
+msgstr "Resistance to environmental temperature stress."
+
+msgid "BACK"
+msgstr "BACK"
+
+msgid "RESET"
+msgstr "RESET"
+
+msgid "DEMO GENOME"
+msgstr "DEMO GENOME"
+
+msgid "START"
+msgstr "START"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Behavior"
+msgstr "Behavior"
+
+msgid "Genome"
+msgstr "Genome"
+
+msgid "History"
+msgstr "History"
+
+msgid "Needs & State"
+msgstr "Needs & State"
+
+msgid "Traits (summary)"
+msgstr "Traits (summary)"
+
+msgid "Simulation Mode"
+msgstr "Simulation Mode"
+
+msgid "Simulation time"
+msgstr "Simulation time"
+
+msgid "Living"
+msgstr "Living"
+
+msgid "Births"
+msgstr "Births"
+
+msgid "Deaths"
+msgstr "Deaths"
+
+msgid "Pause or resume the simulation"
+msgstr "Pause or resume the simulation"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Resume"
+msgstr "Resume"
+
+msgid "Change simulation speed"
+msgstr "Change simulation speed"
+
+msgid "Return to the main menu"
+msgstr "Return to the main menu"
+
+msgid "Main Menu"
+msgstr "Main Menu"
+
+msgid "Population"
+msgstr "Population"
+
+msgid "Active Species"
+msgstr "Active Species"
+
+msgid "Age"
+msgstr "Age"
+
+msgid "Energy"
+msgstr "Energy"
+
+msgid "Health"
+msgstr "Health"
+
+msgid "Generation"
+msgstr "Generation"
+
+msgid "Species"
+msgstr "Species"
+
+msgid "Current Action"
+msgstr "Current Action"
+
+msgid "Hunger"
+msgstr "Hunger"
+
+msgid "Reproduction"
+msgstr "Reproduction"
+
+msgid "Stress"
+msgstr "Stress"
+
+msgid "Motile"
+msgstr "Motile"
+
+msgid "Player lineage"
+msgstr "Player lineage"
+
+msgid "Passive"
+msgstr "Passive"
+
+msgid "Predator"
+msgstr "Predator"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Thermotolerance"
+msgstr "Thermotolerance"
+
+msgid "Mobility"
+msgstr "Mobility"
+
+msgid "Size"
+msgstr "Size"
+
+msgid "Membrane strength"
+msgstr "Membrane strength"
+
+msgid "Plasticity"
+msgstr "Plasticity"
+
+msgid "Metabolism"
+msgstr "Metabolism"
+
+msgid "Division rate"
+msgstr "Division rate"
+
+msgid "Feeding efficiency"
+msgstr "Feeding efficiency"
+
+msgid "Chemical resistance"
+msgstr "Chemical resistance"
+
+msgid "Sensitivity"
+msgstr "Sensitivity"
+
+msgid "Pseudopodia"
+msgstr "Pseudopodia"
+
+msgid "Flagella"
+msgstr "Flagella"
+
+msgid "Cilia"
+msgstr "Cilia"
+
+msgid "Chloroplasts"
+msgstr "Chloroplasts"
+
+msgid "Photoreceptor"
+msgstr "Photoreceptor"
+
+msgid "Protective shell"
+msgstr "Protective shell"
+
+msgid "Current behavior"
+msgstr "Current behavior"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Target"
+msgstr "Target"
+
+msgid "Movement"
+msgstr "Movement"
+
+msgid "Current speed"
+msgstr "Current speed"
+
+msgid "Maximum speed"
+msgstr "Maximum speed"
+
+msgid "Perception"
+msgstr "Perception"
+
+msgid "Distance"
+msgstr "Distance"
+
+msgid "Energy balance"
+msgstr "Energy balance"
+
+msgid "Accumulated income"
+msgstr "Accumulated income"
+
+msgid "Current income rate"
+msgstr "Current income rate"
+
+msgid "Accumulated expenditure"
+msgstr "Accumulated expenditure"
+
+msgid "Current expenditure rate"
+msgstr "Current expenditure rate"
+
+msgid "Basal cost"
+msgstr "Basal cost"
+
+msgid "Movement cost"
+msgstr "Movement cost"
+
+msgid "Feeding"
+msgstr "Feeding"
+
+msgid "Food consumed"
+msgstr "Food consumed"
+
+msgid "Detritus ingested"
+msgstr "Detritus ingested"
+
+msgid "Photosynthesis"
+msgstr "Photosynthesis"
+
+msgid "Predation"
+msgstr "Predation"
+
+msgid "Prey killed"
+msgstr "Prey killed"
+
+msgid "Hunting"
+msgstr "Hunting"
+
+msgid "Predation income"
+msgstr "Predation income"
+
+msgid "Attack cost"
+msgstr "Attack cost"
+
+msgid "Individual genome"
+msgstr "Individual genome"
+
+msgid "Founder → inherited  ·  bonus  ·  effective"
+msgstr "Founder → inherited  ·  bonus  ·  effective"
+
+msgid "Structures · founder → current"
+msgstr "Structures · founder → current"
+
+msgid "Lineage"
+msgstr "Lineage"
+
+msgid "Lifetime activity"
+msgstr "Lifetime activity"
+
+msgid "Consumed resources"
+msgstr "Consumed resources"
+
+msgid "Lifetime adaptations"
+msgstr "Lifetime adaptations"
+
+msgid "Recent mutations"
+msgstr "Recent mutations"
+
+msgid "No food recorded yet"
+msgstr "No food recorded yet"
+
+msgid "No adaptations recorded yet"
+msgstr "No adaptations recorded yet"
+
+msgid "No mutations recorded yet"
+msgstr "No mutations recorded yet"
+
+msgid "ID %d  ·  Parent %d"
+msgstr "ID %d  ·  Parent %d"
+
+msgid "Group %d"
+msgstr "Group %d"
+
+msgid "Generation F%d"
+msgstr "Generation F%d"
+
+msgid "%.1f s"
+msgstr "%.1f s"
+
+msgid "%.0f s"
+msgstr "%.0f s"
+
+msgid "Mobility gene %d"
+msgstr "Mobility gene %d"
+
+msgid "Heritable mobility gene level, not physical speed."
+msgstr "Heritable mobility gene level, not physical speed."
+
+msgid "Pseudopodia %d"
+msgstr "Pseudopodia %d"
+
+msgid "Adaptations %d"
+msgstr "Adaptations %d"
+
+msgid "(%.1f, %.1f) wu"
+msgstr "(%.1f, %.1f) wu"
+
+msgid "%.2f wu/sim s"
+msgstr "%.2f wu/sim s"
+
+msgid "%.1f wu"
+msgstr "%.1f wu"
+
+msgid "%.2f E"
+msgstr "%.2f E"
+
+msgid "%.2f E/sim s"
+msgstr "%.2f E/sim s"
+
+msgid "%.2f mass units"
+msgstr "%.2f mass units"
+
+msgid "%.1f sim s"
+msgstr "%.1f sim s"
+
+msgid "Parent ID %d  ·  F%d  ·  %d offspring"
+msgstr "Parent ID %d  ·  F%d  ·  %d offspring"
+
+msgid "Observed %.1f sim s  ·  Moving %.1f sim s\nTravelled %.1f wu  ·  Hunting %.1f sim s"
+msgstr "Observed %.1f sim s  ·  Moving %.1f sim s\nTravelled %.1f wu  ·  Hunting %.1f sim s"
+
+msgid "%s   %.2f mass units"
+msgstr "%s   %.2f mass units"
+
+msgid "Environment"
+msgstr "Environment"
+
+msgid "Food & Resources"
+msgstr "Food & Resources"
+
+msgid "Temperature —   Light —   Toxicity —"
+msgstr "Temperature —   Light —   Toxicity —"
+
+msgid "At (%.0f, %.0f) wu  ·  %.1f °C\nLight %.0f%%  ·  Toxicity %.0f%%"
+msgstr "At (%.0f, %.0f) wu  ·  %.1f °C\nLight %.0f%%  ·  Toxicity %.0f%%"
+
+msgid "WASD / arrows: pan  ·  wheel: zoom\nMiddle drag: pan  ·  left click: inspect"
+msgstr "WASD / arrows: pan  ·  wheel: zoom\nMiddle drag: pan  ·  left click: inspect"
+
+msgid "%.0f world units"
+msgstr "%.0f world units"
+
+msgid "Statistics"
+msgstr "Statistics"
+
+msgid "Open population and genome history"
+msgstr "Open population and genome history"
+
+msgid "Population statistics"
+msgstr "Population statistics"
+
+msgid "Group population over simulation time"
+msgstr "Group population over simulation time"
+
+msgid "Mean player genome"
+msgstr "Mean player genome"
+
+msgid "Mean gene level (0–10)"
+msgstr "Mean gene level (0–10)"
+
+msgid "Organisms (cells)"
+msgstr "Organisms (cells)"
+
+msgid "Collecting simulation history…"
+msgstr "Collecting simulation history…"
+
+msgid "Simulation time (s)"
+msgstr "Simulation time (s)"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Total %d   Player %d   Passive %d   Predator %d\nBirths %d   Deaths %d   Highest generation F%d   Mutations %d\nPlayer means: mobility %.2f   feeding %.2f   thermotolerance %.2f"
+msgstr "Total %d   Player %d   Passive %d   Predator %d\nBirths %d   Deaths %d   Highest generation F%d   Mutations %d\nPlayer means: mobility %.2f   feeding %.2f   thermotolerance %.2f"
+
+msgid "Player lineage is extinct."
+msgstr "Player lineage is extinct."
+
+msgid "Water effects"
+msgstr "Water effects"
+
+msgid "Toggle decorative light, optics and suspended particles"
+msgstr "Toggle decorative light, optics and suspended particles"
+
+msgid "Actual %.1f× / %.1f×"
+msgstr "Actual %.1f× / %.1f×"
+
+msgid "Queue %.2f s · lost %.2f s"
+msgstr "Queue %.2f s · lost %.2f s"
+
+msgid "Requested %.2f×; measured %.2f×; simulation backlog %.3f s; dropped simulation time %.3f s."
+msgstr "Requested %.2f×; measured %.2f×; simulation backlog %.3f s; dropped simulation time %.3f s."
+
+msgid "Paused"
+msgstr "Paused"
+
+msgid "General"
+msgstr "General"
+
+msgid "Graphics"
+msgstr "Graphics"
+
+msgid "Interface"
+msgstr "Interface"
+
+msgid "Controls"
+msgstr "Controls"
+
+msgid "Low"
+msgstr "Low"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "High"
+msgstr "High"
+
+msgid "Custom"
+msgstr "Custom"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Reset to defaults"
+msgstr "Reset to defaults"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Changes to language apply to the current game without restarting."
+msgstr "Changes to language apply to the current game without restarting."
+
+msgid "Display mode"
+msgstr "Display mode"
+
+msgid "Windowed"
+msgstr "Windowed"
+
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+msgid "Borderless"
+msgstr "Borderless"
+
+msgid "Resolution"
+msgstr "Resolution"
+
+msgid "FPS limit"
+msgstr "FPS limit"
+
+msgid "Unlimited"
+msgstr "Unlimited"
+
+msgid "Vertical sync"
+msgstr "Vertical sync"
+
+msgid "VSync can cap FPS at the monitor refresh rate. The FPS limit can lower it further."
+msgstr "VSync can cap FPS at the monitor refresh rate. The FPS limit can lower it further."
+
+msgid "Graphics quality"
+msgstr "Graphics quality"
+
+msgid "Organism detail"
+msgstr "Organism detail"
+
+msgid "Food particle detail"
+msgstr "Food particle detail"
+
+msgid "Bubbles"
+msgstr "Bubbles"
+
+msgid "Suspended particles"
+msgstr "Suspended particles"
+
+msgid "Light rays"
+msgstr "Light rays"
+
+msgid "Water shimmer"
+msgstr "Water shimmer"
+
+msgid "Vignette"
+msgstr "Vignette"
+
+msgid "Water texture"
+msgstr "Water texture"
+
+msgid "Glass panels"
+msgstr "Glass panels"
+
+msgid "MSAA 4×"
+msgstr "MSAA 4×"
+
+msgid "HUD scale"
+msgstr "HUD scale"
+
+msgid "Panel opacity"
+msgstr "Panel opacity"
+
+msgid "Interface animations"
+msgstr "Interface animations"
+
+msgid "Show FPS"
+msgstr "Show FPS"
+
+msgid "Control hints"
+msgstr "Control hints"
+
+msgid "Organism trajectory"
+msgstr "Organism trajectory"
+
+msgid "Selection glow"
+msgstr "Selection glow"
+
+msgid "Keep display settings?"
+msgstr "Keep display settings?"
+
+msgid "Keep"
+msgstr "Keep"
+
+msgid "Revert"
+msgstr "Revert"
+
+msgid "Previous display settings will be restored in %d s."
+msgstr "Previous display settings will be restored in %d s."
+
+msgid "Settings saved"
+msgstr "Settings saved"
+
+msgid "Could not save settings"
+msgstr "Could not save settings"
+
+msgid "Pause menu"
+msgstr "Pause menu"
+
+msgid "Exit game"
+msgstr "Exit game"
+
+msgid "Return to the main menu?"
+msgstr "Return to the main menu?"
+
+msgid "Exit the game?"
+msgstr "Exit the game?"
+
+msgid "The current world will be lost."
+msgstr "The current world will be lost."
+
+msgid "Leave simulation"
+msgstr "Leave simulation"
+
+msgid "Open pause menu (Esc)"
+msgstr "Open pause menu (Esc)"
+
+msgid "Settings (F10)"
+msgstr "Settings (F10)"
+
+msgid "Cell %d   ·   Gen %d"
+msgstr "Cell %d   ·   Gen %d"
+
+msgid "%s   ·   Cold %d%%   Heat %d%%   Chemical %d%%"
+msgstr "%s   ·   Cold %d%%   Heat %d%%   Chemical %d%%"
+
+msgid "Energy   %.1f / %.0f"
+msgstr "Energy   %.1f / %.0f"
+
+msgid "Health   %.1f / %.0f"
+msgstr "Health   %.1f / %.0f"
+
+msgid "Water sample"
+msgstr "Water sample"
+
+msgid "%.1f °C   ·   Toxicity %d%%"
+msgstr "%.1f °C   ·   Toxicity %d%%"
+
+msgid "Food   %.1f / %.1f"
+msgstr "Food   %.1f / %.1f"
+
+msgid "Light   %d%%"
+msgstr "Light   %d%%"
+
+msgid "Click a cell or water to inspect"
+msgstr "Click a cell or water to inspect"
+
+msgid "WASD or arrows to pan   ·   Scroll to zoom"
+msgstr "WASD or arrows to pan   ·   Scroll to zoom"
+
+msgid "Increases resistance to temperature stress. Requires additional energy for cellular maintenance."
+msgstr "Increases resistance to temperature stress. Requires additional energy for cellular maintenance."
+
+msgid "Increases movement speed and exploration ability. Increases energy consumption during movement."
+msgstr "Increases movement speed and exploration ability. Increases energy consumption during movement."
+
+msgid "Increases cell size and potential resource storage. Requires more resources to grow and divide."
+msgstr "Increases cell size and potential resource storage. Requires more resources to grow and divide."
+
+msgid "Improves resistance to physical damage. May reduce flexibility and increase maintenance costs."
+msgstr "Improves resistance to physical damage. May reduce flexibility and increase maintenance costs."
+
+msgid "Improves the ability to change shape and form pseudopodia. Requires additional energy for deformation."
+msgstr "Improves the ability to change shape and form pseudopodia. Requires additional energy for deformation."
+
+msgid "Increases the potential rate of energy processing. Increases baseline energy requirements."
+msgstr "Increases the potential rate of energy processing. Increases baseline energy requirements."
+
+msgid "Reduces the minimum time required for cell division. Increases resource demands during reproduction."
+msgstr "Reduces the minimum time required for cell division. Increases resource demands during reproduction."
+
+msgid "Improves energy extraction from consumed food. Requires investment in digestive machinery."
+msgstr "Improves energy extraction from consumed food. Requires investment in digestive machinery."
+
+msgid "Improves survival in chemically aggressive environments. Increases cellular maintenance costs."
+msgstr "Improves survival in chemically aggressive environments. Increases cellular maintenance costs."
+
+msgid "Improves detection of food, threats and environmental changes. Requires additional energy for sensory processes."
+msgstr "Improves detection of food, threats and environmental changes. Requires additional energy for sensory processes."
+
+msgid "Movement and food capture."
+msgstr "Movement and food capture."
+
+msgid "Increases movement speed."
+msgstr "Increases movement speed."
+
+msgid "Improves maneuverability and feeding."
+msgstr "Improves maneuverability and feeding."
+
+msgid "Provides additional protection."
+msgstr "Provides additional protection."
+
+msgid "Enables light detection."
+msgstr "Enables light detection."
+
+msgid "Enables photosynthesis."
+msgstr "Enables photosynthesis."
+
+msgid "Structure genes"
+msgstr "Structure genes"
+
+msgid "Level %d · %s"
+msgstr "Level %d · %s"
+
+msgid "Spend all available points and enter a name to start."
+msgstr "Spend all available points and enter a name to start."
+
+msgid "Demo lineage"
+msgstr "Demo lineage"
+
+msgid "Species 001"
+msgstr "Species 001"
+
+msgid "food.bacterioplankton"
+msgstr "Bacterioplankton"
+
+msgid "food.microalgae"
+msgstr "Microalgae"
+
+msgid "food.rich_organic_matter"
+msgstr "Rich organic matter"
+
+msgid "food.detritus"
+msgstr "Detritus"
+
+msgid "action.EXPLORE"
+msgstr "Exploring"
+
+msgid "action.SEEK_FOOD"
+msgstr "Seeking food"
+
+msgid "action.FEED"
+msgstr "Feeding"
+
+msgid "action.SEEK_LIGHT"
+msgstr "Seeking light"
+
+msgid "action.PHOTOSYNTHESIS"
+msgstr "Photosynthesizing"
+
+msgid "action.REST"
+msgstr "Resting"
+
+msgid "action.DIVIDE"
+msgstr "Dividing"
+
+msgid "action.ESCAPE"
+msgstr "Escaping"
+
+msgid "action.HUNT"
+msgstr "Hunting"
+
+msgid "action.IDLE"
+msgstr "Idle"
+
+msgid "action.DEAD"
+msgstr "Dead"
+
+msgid "action.SEEK_PREY"
+msgstr "Seeking prey"
+
+msgid "action.PURSUE"
+msgstr "Pursuing"
+
+msgid "death.STARVATION"
+msgstr "Starvation"
+
+msgid "death.PREDATION"
+msgstr "Predation"
+
+msgid "death.OLD_AGE"
+msgstr "Old age"
+
+msgid "death.ENVIRONMENT"
+msgstr "Environmental stress"
+
+msgid "death.TOXICITY"
+msgstr "Toxicity"
+
+msgid "death.DAMAGE"
+msgstr "Damage"
+
+msgid "action.WANDER"
+msgstr "Wandering"
+
+msgid "death.NONE"
+msgstr "None"
+
+msgid "death.THERMAL_STRESS"
+msgstr "Thermal stress"
+
+msgid "death.CHEMICAL_DAMAGE"
+msgstr "Chemical damage"
+
+msgid "Open settings"
+msgstr "Open settings"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Keep observing"
+msgstr "Keep observing"
+
+msgid "Restart simulation"
+msgstr "Restart simulation"
+
+msgid "Population limit reached (%d)."
+msgstr "Population limit reached (%d)."
+
+msgid "All organisms have died."
+msgstr "All organisms have died."
+
+msgid "Structure genes (read-only)"
+msgstr "Structure genes (read-only)"
+
+msgid "Enable water effects in Graphics first."
+msgstr "Enable water effects in Graphics first."
+msgid "Organism preview"
+msgstr "Organism preview"
+
+msgid "Simulation paused"
+msgstr "Simulation paused"
+
+msgid "Esc — return to simulation"
+msgstr "Esc — return to simulation"

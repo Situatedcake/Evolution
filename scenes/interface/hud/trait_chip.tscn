@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://1ubyef7268fk"]
+
+[ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_f1fpn"]
+[ext_resource type="Script" uid="uid://br4ggntqmwsmw" path="res://scenes/interface/hud/trait_chip.gd" id="2_tu0tk"]
+[ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="3_v3ci7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ktjd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.38431373, 0.8745098, 0.8980392, 0.101960786)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38431373, 0.8745098, 0.8980392, 0.53333336)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 4
+
+[node name="TraitChip" type="PanelContainer" unique_id=367368188]
+custom_minimum_size = Vector2(0, 28)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme = ExtResource("1_f1fpn")
+theme_override_styles/panel = SubResource("StyleBoxFlat_3ktjd")
+script = ExtResource("2_tu0tk")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1385089069]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 9
+theme_override_constants/margin_bottom = 4
+
+[node name="Content" type="HBoxContainer" parent="MarginContainer" unique_id=1279511605]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/Content" unique_id=116117883]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="MarginContainer/Content" unique_id=506705671]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38431373, 0.8745098, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("3_v3ci7")
+theme_override_font_sizes/font_size = 14
+text = "Motile"

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+seed,simulated_seconds,player,passive,predator,births,deaths,predation_deaths,mutations,max_generation,food_energy,cpu_ms
+DETAIL,seed=42,attacks=2472,causes={ 4: 4, 1: 24, 5: 22 },births_by_species={ 2: 12 },deaths_by_species={ 1: 25, 3: 4, 2: 21 }
+42,600.00,0,9,0,12,50,4,2,2,3356597.78,17349
+DETAIL,seed=52,attacks=2426,causes={ 4: 1, 1: 24, 5: 24 },births_by_species={ 2: 4, 1: 7 },deaths_by_species={ 1: 25, 3: 4, 2: 20 }
+52,600.00,7,2,0,11,49,1,0,2,3427221.85,17773
+DETAIL,seed=123,attacks=2405,causes={ 4: 1, 1: 4, 5: 46 },births_by_species={ 2: 3, 1: 1 },deaths_by_species={ 1: 26, 3: 4, 2: 21 }
+123,586.65,0,0,0,4,51,1,1,1,3441785.51,19438

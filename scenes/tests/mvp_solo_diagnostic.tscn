@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dtexjtp7vjy17"]
+
+[ext_resource type="Script" uid="uid://n16j1dy4405j" path="res://scripts/tests/mvp_solo_diagnostic.gd" id="1_6lv04"]
+
+[node name="MvpSoloDiagnostic" type="Node2D" unique_id=1844223995]
+script = ExtResource("1_6lv04")

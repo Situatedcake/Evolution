@@ -8,16 +8,45 @@ var genome: OrganismGenome
 var phenotype: OrganismPhenotype
 var stats: OrganismStats
 var state: OrganismState
+var biomass_energy := 0.0
+var energy_at_birth := -1.0
 var history := LifeHistory.new()
+var _founder_genome: OrganismGenome
+var founder_genome: OrganismGenome:
+	get:
+		return _founder_genome.clone() if _founder_genome != null else null
+	set(value):
+		_founder_genome = value.clone() if value != null else null
+var mutation_history: Array[Dictionary] = []
+var completed_lifetimes: Array[Dictionary] = []
+var offspring_count := 0
+var new_mutations := 0
+var numeric_mutation_chance := 0.04
+var structural_mutation_chance := 0.02
+var adaptation_inheritance := 1.0
+var reproduction_energy_fraction := 0.90
+var movement_history: Array[Vector2] = []
+var _path_sample_time := 0.0
+var _adaptation_time := 0.0
+var _previous_conditions := Vector3.ZERO
+var _has_previous_conditions := false
+const PATH_SAMPLE_INTERVAL := 1.0
+const PATH_MIN_DISTANCE := 5.0
+const PATH_MAX_POINTS := 256
 var behavior := OrganismBehavior.new()
+var previous_position: Vector2
 var position: Vector2
+var action_time: Dictionary[int, float] = {}
+var spent_energy := 0.0
 var _usage: Dictionary[String, float] = {}
 
 
 func _init(source: OrganismGenome, id: int, species: int, parent: int = 0, depth: int = 0) -> void:
 	genome = source.clone()
+	founder_genome = source.clone()
 	phenotype = OrganismPhenotype.new(genome)
 	stats = OrganismStats.new(genome, phenotype)
+	biomass_energy = stats.body_radius * 2.0
 	state = OrganismState.new(stats, id, species, 0.0, parent, depth)
 
 
@@ -25,24 +54,44 @@ func advance(dt: float, grid: WorldGrid, food: FoodSystem, rng: RandomNumberGene
 	if not state.alive:
 		return
 	dt = minf(dt, stats.max_age - state.age)
+	state.reproduction_energy_fraction = clampf(reproduction_energy_fraction, 0.0, 1.0)
 	_usage.clear()
 	behavior.rethink_in -= dt
 	if behavior.rethink_in <= 0.0:
 		stats.recalculate()
-		behavior.decide(state, position, grid, rng)
+		behavior.decide(state, position, grid, food, rng)
 		if behavior.sensed_light:
 			_usage["photoreceptor"] = 1.0
+	action_time[state.action] = action_time.get(state.action, 0.0) + dt
 	var travelled := move(dt, grid)
+	_path_sample_time += dt
+	if _path_sample_time >= PATH_SAMPLE_INTERVAL:
+		_path_sample_time = fmod(_path_sample_time, PATH_SAMPLE_INTERVAL)
+		if movement_history.is_empty() or movement_history.back().distance_to(position) >= PATH_MIN_DISTANCE:
+			if movement_history.size() >= PATH_MAX_POINTS:
+				movement_history.pop_front()
+			movement_history.append(position)
 	var i := grid.index_at(position)
-	var cost := state.spend_energy(stats.basal_energy_cost * dt)
-	cost += state.spend_energy(stats.movement_energy_cost * travelled / maxf(stats.max_speed, 0.01))
+	var basal_cost := state.spend_energy(stats.basal_energy_cost * dt)
+	var movement_cost := state.spend_energy(stats.movement_energy_cost * travelled / maxf(stats.max_speed, 0.01))
+	var cost := basal_cost + movement_cost
+	history.basal_energy_spent += basal_cost
+	history.movement_energy_spent += movement_cost
+	spent_energy += cost
 	if cost > 0.0:
-		food.deposit(i, cost * 0.04, 0.0)
+		food.deposit(cost * 0.04, 0.0, i)
+	var food_before := history.food_energy
 	feed(dt, grid, food, i)
+	var food_gained := history.food_energy - food_before
 	var thermal := stats.get_effective_temperature_stress(grid.temperature[i])
 	var cold := thermal if grid.temperature[i] < stats.optimal_temperature else 0.0
 	var heat := thermal - cold
-	var chemical := stats.get_effective_chemical_stress(grid.toxicity(i))
+	var toxicity := grid.toxicity(i)
+	var chemical := stats.get_effective_chemical_stress(toxicity)
+	var conditions := Vector3(grid.temperature[i] / 24.0, toxicity, grid.light[i])
+	var environmental_change := conditions.distance_to(_previous_conditions) if _has_previous_conditions else 0.0
+	_previous_conditions = conditions
+	_has_previous_conditions = true
 	var starving := state.energy < stats.max_energy * 0.1
 	if genome.has_structure("protective_shell") and (thermal > 0.0 or chemical > 0.0):
 		_usage["protective_shell"] = 1.0
@@ -50,29 +99,105 @@ func advance(dt: float, grid: WorldGrid, food: FoodSystem, rng: RandomNumberGene
 	var adapt_time := minf(dt, state.energy * 0.5)
 	var adaptation := phenotype.update_adaptation(adapt_time, cold, heat, chemical, float(starving), grid.light[i])
 	adaptation += phenotype.update_structures(adapt_time, _usage)
-	state.spend_energy(adaptation)
+	spent_energy += state.spend_energy(adaptation)
 	state.advance_age(dt)
+	var damage_before := history.damage_received
 	history.damage_received += state.damage(thermal * 2.4 * dt, OrganismState.Death.THERMAL_STRESS)
 	history.damage_received += state.damage(chemical * 1.7 * dt, OrganismState.Death.CHEMICAL_DAMAGE)
 	if state.energy <= 0.0:
 		history.damage_received += state.damage(2.0 * dt, OrganismState.Death.STARVATION)
 	if state.action == OrganismState.Action.REST and state.energy > stats.max_energy * 0.3:
-		state.spend_energy(state.heal(0.8 * dt) * 0.65)
-	if state.energy >= stats.max_energy * 0.65:
-		state.division_progress += dt / stats.division_time
-	if state.can_divide():
+		spent_energy += state.spend_energy(state.heal(0.8 * dt) * 0.65)
+	var progress_before := state.division_progress
+	if state.energy >= stats.max_energy * reproduction_energy_fraction:
+		var rate := lerpf(0.5, 2.0, stats.trait_factor("division_rate"))
+		var chance := 1.0 - exp(-rate * dt)
+		if rng.randf() < chance:
+			state.division_progress += dt / (chance * stats.division_time)
+	if can_divide():
 		state.action = OrganismState.Action.DIVIDE
 	history.record_step(dt, travelled, starving, cold, heat, chemical, grid.light[i], _usage)
+	_accumulate_experience(dt, travelled, food_gained, cold + heat, chemical,
+		history.damage_received - damage_before, state.division_progress - progress_before, environmental_change)
+
+
+func _accumulate_experience(dt: float, distance: float, food_energy: float,
+		thermal: float, chemical: float, damage: float, division_gain: float, environmental_change: float) -> void:
+	if not state.alive:
+		return
+	var plasticity := phenotype.get_plasticity_factor()
+	_learn("mobility", distance * 0.0018 * plasticity)
+	_learn("feeding_efficiency", food_energy * 0.012 * plasticity)
+	_learn("metabolism", food_energy * 0.0084 * plasticity)
+	_learn("thermotolerance", thermal * dt * 0.036 * plasticity)
+	_learn("chemical_resistance", chemical * dt * 0.036 * plasticity)
+	_learn("membrane_strength", damage * 0.06 * plasticity)
+	if state.action == OrganismState.Action.EXPLORE or state.action == OrganismState.Action.SEEK_FOOD:
+		_learn("sensitivity", distance * 0.0012 * plasticity)
+	_learn("division_rate", division_gain * 1.2 * plasticity)
+	_learn("plasticity", environmental_change * 0.24 * plasticity)
+	if food_energy > 0.0:
+		_learn("size", food_energy * 0.0036 * plasticity)
+	_adaptation_time += dt
+	if _adaptation_time < 5.0:
+		return
+	_adaptation_time = fmod(_adaptation_time, 5.0)
+	var changed := false
+	for id: String in phenotype.trait_experience:
+		var bonus: int = phenotype.trait_bonus.get(id, 0)
+		if phenotype.trait_experience[id] >= 1.0 and bonus < 2 and genome.get_trait(id) + bonus < 10 and state.energy >= 0.4:
+			phenotype.trait_experience[id] -= 1.0
+			phenotype.trait_bonus[id] = bonus + 1
+			spent_energy += state.spend_energy(0.4)
+			changed = true
+	if changed:
+		stats.recalculate()
+
+
+func _learn(id: String, amount: float) -> void:
+	if amount > 0.0:
+		phenotype.trait_experience[id] = minf(2.0, phenotype.trait_experience.get(id, 0.0) + amount)
+
+
+func advance_offscreen(dt: float, grid: WorldGrid, food: FoodSystem, rng: RandomNumberGenerator,
+		attack_step: Callable = Callable()) -> void:
+	behavior.background = true
+	var remaining := dt
+	var spatial_limit := grid.cell_size * 0.4 / maxf(1.0, stats.max_speed)
+	var hunter := state.species_id == 3 or genome.get_structure_level("pseudopodia") >= 3
+	var max_step := minf(0.1, spatial_limit)
+	while remaining > 0.000001 and state.alive:
+		var step_size := minf(remaining, max_step)
+		advance(step_size, grid, food, rng)
+		if hunter and attack_step.is_valid():
+			attack_step.call(self, step_size)
+		remaining -= step_size
+	previous_position = position
+	behavior.background = false
 
 
 func move(dt: float, grid: WorldGrid) -> float:
 	var moving := false
 	match state.action:
-		OrganismState.Action.WANDER, OrganismState.Action.SEEK_FOOD, OrganismState.Action.ESCAPE:
+		OrganismState.Action.EXPLORE, OrganismState.Action.SEEK_LIGHT, OrganismState.Action.WANDER, OrganismState.Action.SEEK_FOOD, OrganismState.Action.ESCAPE, OrganismState.Action.HUNT:
 			moving = true
+	previous_position = position
 	var target_speed := stats.max_speed if moving else 0.0
+	var course := behavior.desired_direction
+	if moving:
+		var distance := position.distance_to(behavior.target)
+		course = position.direction_to(behavior.target) if distance > 0.01 else state.direction
+		course += behavior.sensors.separation.limit_length(1.0) * 0.45
+		if state.action == OrganismState.Action.WANDER:
+			target_speed *= 0.55
+		elif state.action != OrganismState.Action.ESCAPE:
+			target_speed = minf(target_speed, sqrt(2.0 * stats.acceleration * distance))
+		if state.action != OrganismState.Action.ESCAPE:
+			target_speed *= lerpf(0.65, 1.0, state.energy / stats.max_energy)
+	if course.length_squared() < 0.0001:
+		course = state.direction
 	state.speed = move_toward(state.speed, target_speed, stats.acceleration * dt)
-	var angle := rotate_toward(state.direction.angle(), behavior.desired_direction.angle(), stats.turn_speed * dt)
+	var angle := rotate_toward(state.direction.angle(), course.angle(), stats.turn_speed * dt)
 	state.direction = Vector2.from_angle(angle)
 	var previous := position
 	position = grid.bound_position(position + state.direction * state.speed * dt)
@@ -86,10 +211,37 @@ func move(dt: float, grid: WorldGrid) -> float:
 
 func feed(dt: float, grid: WorldGrid, food: FoodSystem, i: int) -> void:
 	if state.action == OrganismState.Action.FEED:
-		var needed := (stats.max_energy - state.energy) / stats.feeding_efficiency
-		var raw := food.consume(i, minf(needed, stats.digestion_rate * 6.0 * dt))
-		history.food_energy += state.gain_energy(stats.get_food_energy(raw))
-		if raw > 0.0:
+		var consumed_any := false
+		var nearby_object: FoodObject = food.find_object(position, stats.body_radius + 12.0)
+		var mass_budget := stats.digestion_rate * 6.0 * dt
+		if nearby_object != null:
+			mass_budget = _feed_type(nearby_object.food_type, mass_budget, food, i, nearby_object)
+			consumed_any = mass_budget < stats.digestion_rate * 6.0 * dt
+		for type_id in FoodCatalog.feeding_ids():
+			if type_id == FoodCatalog.RICH_ORGANIC_MATTER or grid.get_food_amount(type_id, i) <= 0.0:
+				continue
+			if mass_budget <= 0.0 or state.energy >= stats.max_energy:
+				break
+			var before := mass_budget
+			mass_budget = _feed_type(type_id, mass_budget, food, i)
+			consumed_any = consumed_any or mass_budget < before
+		# Scavengers may reach a carcass across a nearby grid-cell boundary.
+		if state.species_id == 3 and mass_budget > 0.0:
+			var center := grid.cell_at(position)
+			for offset_y in range(-2, 3):
+				for offset_x in range(-2, 3):
+					if mass_budget <= 0.0 or state.energy >= stats.max_energy:
+						break
+					var neighbor := center + Vector2i(offset_x, offset_y)
+					if neighbor.x < 0 or neighbor.y < 0 or neighbor.x >= WorldGrid.SIDE or neighbor.y >= WorldGrid.SIDE:
+						continue
+					var neighbor_index := neighbor.y * WorldGrid.SIDE + neighbor.x
+					if neighbor_index == i or grid.get_food_amount(FoodCatalog.DETRITUS, neighbor_index) <= 0.0:
+						continue
+					var before := mass_budget
+					mass_budget = _feed_type(FoodCatalog.DETRITUS, mass_budget, food, neighbor_index)
+					consumed_any = consumed_any or mass_budget < before
+		if consumed_any:
 			for id: String in FEEDING_STRUCTURES:
 				if genome.has_structure(id):
 					_usage[id] = 1.0
@@ -99,13 +251,150 @@ func feed(dt: float, grid: WorldGrid, food: FoodSystem, i: int) -> void:
 		_usage["chloroplasts"] = 1.0
 
 
-func divide(id: int, grid: WorldGrid, rng: RandomNumberGenerator) -> Organism:
-	if not state.can_divide():
+func _feed_type(type_id: StringName, mass_budget: float, food: FoodSystem, i: int,
+		object: FoodObject = null) -> float:
+	if mass_budget <= 0.0 or state.energy >= stats.max_energy:
+		return mass_budget
+	var definition := FoodCatalog.get_definition(type_id)
+	var feeding_modifier := 0.55 if state.species_id == 3 and type_id != FoodCatalog.DETRITUS else 1.0
+	var energy_per_mass := definition.energy_density * definition.digestibility * stats.feeding_efficiency * feeding_modifier
+	if energy_per_mass <= 0.0:
+		return mass_budget
+	var deficit_mass := (stats.max_energy - state.energy) / energy_per_mass
+	var capture := stats.capture_rate(type_id) / maxf(0.001, stats.digestion_rate * 6.0)
+	var requested := minf(mass_budget * capture, deficit_mass)
+	var raw_mass := food.consume_object(object.id, requested) if object != null else food.consume(i, requested, type_id)
+	if raw_mass <= 0.0:
+		return mass_budget
+	var assimilated := state.gain_energy(stats.get_food_energy(raw_mass * definition.energy_density * definition.digestibility * feeding_modifier))
+	history.record_food(type_id, raw_mass, assimilated)
+	if type_id == FoodCatalog.DETRITUS:
+		history.detritus_mass_ingested += raw_mass
+	return maxf(0.0, mass_budget - raw_mass / capture)
+
+
+func research_snapshot() -> Dictionary:
+	return {
+		"organism_id": state.organism_id, "parent_id": state.parent_id,
+		"species_id": state.species_id, "generation": state.generation,
+		"age": state.age, "energy": state.energy, "max_energy": stats.max_energy,
+		"energy_at_birth": energy_at_birth if energy_at_birth >= 0.0 else state.energy,
+		"health": state.health, "max_health": stats.max_health,
+		"reproduction_progress": state.division_progress,
+		"reproduction_energy_fraction": reproduction_energy_fraction, "action": state.action,
+		"target": behavior.target, "speed": state.speed,
+		"energy_income": history.food_energy + history.photosynthesis_energy,
+		"energy_expenditure": spent_energy, "biomass_energy": biomass_energy,
+		"founder_genome": founder_genome.get_traits(), "individual_genome": genome.get_traits(),
+		"founder_structures": founder_genome.get_structures(),
+		"structures": genome.get_structures(), "adaptation": phenotype.get_adaptations(),
+		"trait_adaptation": phenotype.trait_bonus.duplicate(),
+		"adaptation_experience": phenotype.trait_experience.duplicate(),
+		"effective_stats": stats.get_stats(), "mutation_history": mutation_history.duplicate(true),
+		"food_consumption": history.food_mass_by_type.duplicate(),
+		"distance": history.distance, "offspring_count": offspring_count,
+		"path": movement_history.duplicate(),
+		"hunting": {"time": history.hunt_time, "search_time": history.hunt_search_time,
+			"pursuit_time": history.hunt_pursuit_time, "contact_time": history.hunt_contact_time,
+			"damage": history.predation_damage, "kills": history.prey_kills,
+			"prey_energy_consumed": history.prey_energy_consumed,
+			"prey_biomass_consumed": history.prey_biomass_consumed,
+			"predation_energy": history.predation_energy,
+			"attack_energy_spent": history.attack_energy_spent,
+			"detritus_mass_ingested": history.detritus_mass_ingested},
+		"energy_costs": {"basal": history.basal_energy_spent,
+			"movement": history.movement_energy_spent, "total": spent_energy}
+	}
+
+
+func _mutate(rng: RandomNumberGenerator, simulation_time: float, parent_id: int) -> void:
+	var type := ""
+	var gene := ""
+	var before := 0
+	var after := 0
+	if rng.randf() < numeric_mutation_chance:
+		type = "numeric"
+		var traits := TraitCatalog.DATA.keys()
+		gene = traits[rng.randi_range(0, traits.size() - 1)]
+		before = genome.get_trait(gene)
+		var direction := 1 if rng.randi_range(0, 1) == 1 else -1
+		after = clampi(before + direction, OrganismGenome.MIN_TRAIT, OrganismGenome.MAX_TRAIT)
+		if after == before:
+			after = before - direction
+		genome.set_trait_value(gene, after)
+		_record_mutation(type, gene, before, after, simulation_time, parent_id)
+	if rng.randf() < structural_mutation_chance:
+		type = "structural"
+		gene = StructureCatalog.IDS[rng.randi_range(0, StructureCatalog.IDS.size() - 1)]
+		before = genome.get_structure_level(gene)
+		var direction := 1 if rng.randi_range(0, 1) == 1 else -1
+		after = clampi(before + direction, StructureCatalog.MIN_LEVEL, StructureCatalog.MAX_LEVEL)
+		if after == before:
+			after = before - direction
+		genome.set_structure_level(gene, after)
+		_record_mutation(type, gene, before, after, simulation_time, parent_id)
+	stats.recalculate()
+
+
+func _record_mutation(type: String, gene: String, before: int, after: int,
+		simulation_time: float, parent_id: int) -> void:
+	new_mutations += 1
+	mutation_history.append({"mutation_type": type, "gene_id": gene, "previous_value": before,
+		"new_value": after, "organism_id": state.organism_id, "parent_id": parent_id,
+		"generation": state.generation, "simulation_time": simulation_time})
+	if mutation_history.size() > 64:
+		mutation_history.pop_front()
+
+
+func can_divide() -> bool:
+	state.reproduction_energy_fraction = clampf(reproduction_energy_fraction, 0.0, 1.0)
+	return state.can_divide()
+
+
+func divide(id: int, grid: WorldGrid, rng: RandomNumberGenerator, simulation_time: float = 0.0) -> Organism:
+	if not can_divide():
 		return null
-	# Точка подключения будущего MutationEngine: родительская история доступна до рождения.
-	var child := Organism.new(genome, id, state.species_id, state.organism_id, state.generation + 1)
-	state.spend_energy(stats.division_energy_cost)
-	child.state.energy = state.spend_energy(state.energy * 0.5)
+	var inherited := genome.clone()
+	for trait_id: String in phenotype.trait_bonus:
+		var inherited_bonus := roundi(float(phenotype.trait_bonus[trait_id]) * clampf(adaptation_inheritance, 0.0, 1.0))
+		inherited.set_trait_value(trait_id, mini(10, inherited.get_trait(trait_id) + inherited_bonus))
+	var parent_id := state.organism_id
+	completed_lifetimes.append({"generation": state.generation, "age": state.age,
+		"distance": history.distance, "food_energy": history.food_energy,
+		"energy_income": history.food_energy + history.photosynthesis_energy,
+		"energy_expenditure": spent_energy, "offspring_count": history.reproductions + 1,
+		"trait_adaptation": phenotype.trait_bonus.duplicate(),
+		"adaptation_experience": phenotype.trait_experience.duplicate()})
+	if completed_lifetimes.size() > 64:
+		completed_lifetimes.pop_front()
+	var next_generation := state.generation + 1
+	var child := Organism.new(inherited, id, state.species_id, parent_id, next_generation)
+	child.founder_genome = founder_genome.clone()
+	child.numeric_mutation_chance = numeric_mutation_chance
+	child.structural_mutation_chance = structural_mutation_chance
+	child.adaptation_inheritance = adaptation_inheritance
+	child.reproduction_energy_fraction = reproduction_energy_fraction
+	child.mutation_history.assign(mutation_history.duplicate(true))
+	var cost := state.spend_energy(stats.division_energy_cost)
+	spent_energy += cost
+	completed_lifetimes.back().energy_expenditure = spent_energy
+	var energy_share := state.energy * 0.5
+	biomass_energy *= 0.5
+	child.biomass_energy = biomass_energy
+	genome = inherited.clone()
+	phenotype.genome = genome
+	stats.genome = genome
+	phenotype.reset()
+	state.generation = next_generation
+	state.age = 0.0
+	new_mutations = 0
+	_mutate(rng, simulation_time, parent_id)
+	child._mutate(rng, simulation_time, parent_id)
+	state.energy = energy_share
+	child.state.energy = energy_share
+	energy_at_birth = energy_share
+	child.energy_at_birth = energy_share
+	state.health = state.health
 	var axis := Vector2.RIGHT.rotated(rng.randf() * TAU)
 	var offset := axis * (stats.body_radius + child.stats.body_radius) * 1.05
 	var candidate := position + offset
@@ -118,6 +407,25 @@ func divide(id: int, grid: WorldGrid, rng: RandomNumberGenerator) -> Organism:
 	child.state.direction = axis
 	state.direction = -axis
 	state.division_progress = 0.0
-	history.reproductions += 1
-	behavior.rethink_in = 0.0
+	offspring_count += 1
+	history = LifeHistory.new()
+	spent_energy = 0.0
+	action_time.clear()
+	var chemical_signals := behavior.sensors.signals
+	behavior = OrganismBehavior.new()
+	behavior.sensors.signals = chemical_signals
+	movement_history.clear()
+	_path_sample_time = 0.0
+	_adaptation_time = 0.0
+	_has_previous_conditions = false
 	return child
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://5icpegh8dc60"]
+
+[ext_resource type="Script" uid="uid://csa08uatd50s1" path="res://scripts/tests/organism_visual_gallery.gd" id="1_sncop"]
+
+[node name="OrganismVisualGallery" type="Node2D" unique_id=1223416243]
+script = ExtResource("1_sncop")

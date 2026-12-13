@@ -165,6 +165,7 @@ tooltip_text = "Return to the main menu"
 text = "Main Menu"
 
 [node name="Inspector" type="PanelContainer" parent="Interface" unique_id=534707209]
+visible = false
 custom_minimum_size = Vector2(364, 0)
 anchors_preset = 2
 anchor_top = 1.0
@@ -239,3 +240,5 @@ show_percentage = false
 anchors_preset = 10
 anchor_right = 1.0
 offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2

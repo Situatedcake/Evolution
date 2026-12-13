@@ -1,0 +1,574 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POP_RUN,seed=52,founder={ "thermotolerance": 2, "mobility": 5, "size": 2, "membrane_strength": 2, "plasticity": 2, "metabolism": 2, "division_rate": 3, "feeding_efficiency": 6, "chemical_resistance": 2, "sensitivity": 4 },structures={ "pseudopodia": 3, "flagella": 0, "cilia": 0, "protective_shell": 0, "photoreceptor": 0, "chloroplasts": 0 },start=25,limit=150
+POP_SAMPLE,t=60,n=25,births=0,deaths=0,generation=0,mutations=0,mean_energy=71.998,actions={ 1: 17, 2: 7, 6: 1 },causes={  }
+POP_SAMPLE,t=120,n=35,births=10,deaths=0,generation=1,mutations=1,mean_energy=56.630,actions={ 1: 17, 2: 17, 6: 1 },causes={  }
+POP_SAMPLE,t=180,n=50,births=25,deaths=0,generation=1,mutations=5,mean_energy=57.501,actions={ 1: 24, 2: 8, 6: 13, 4: 5 },causes={  }
+POP_SAMPLE,t=240,n=53,births=28,deaths=0,generation=2,mutations=5,mean_energy=64.108,actions={ 1: 33, 2: 14, 6: 3, 4: 3 },causes={  }
+POP_SAMPLE,t=300,n=74,births=50,deaths=1,generation=2,mutations=9,mean_energy=49.770,actions={ 1: 45, 2: 25, 4: 1, 6: 3 },causes={ 1: 1 }
+POP_SAMPLE,t=360,n=90,births=66,deaths=1,generation=3,mutations=11,mean_energy=68.740,actions={ 2: 22, 1: 61, 4: 6, 6: 1 },causes={ 1: 1 }
+POP_SAMPLE,t=420,n=116,births=92,deaths=1,generation=3,mutations=13,mean_energy=64.284,actions={ 1: 72, 2: 31, 6: 7, 4: 6 },causes={ 1: 1 }
+POP_SAMPLE,t=480,n=150,births=126,deaths=1,generation=3,mutations=16,mean_energy=69.028,actions={ 4: 18, 1: 78, 5: 14, 2: 39, 6: 1 },causes={ 1: 1 }
+POP_SAMPLE,t=540,n=150,births=126,deaths=1,generation=3,mutations=16,mean_energy=68.066,actions={ 5: 42, 6: 14, 1: 57, 2: 21, 4: 16 },causes={ 1: 1 }
+POP_SAMPLE,t=600,n=150,births=127,deaths=2,generation=3,mutations=16,mean_energy=65.806,actions={ 4: 20, 2: 26, 5: 81, 1: 19, 6: 4 },causes={ 1: 1, 5: 1 }
+POP_RESULT,t=600.00,n=150,births=127,deaths=2,max_generation=3,mutations=16,causes={ 1: 1, 5: 1 }
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s
+ERROR: String formatting error: not all arguments converted during string formatting.
+   at: validated_evaluate (core/variant/variant_op.h:770)
+   GDScript backtrace (most recent call first):
+       [0] run (res://scripts/tests/mvp_player_only.gd:44)
+LINEAGE,id=%d,parent=%d,gen=%d,genome=%s,adapt=%s,mutations=%s

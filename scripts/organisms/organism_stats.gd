@@ -59,7 +59,7 @@ func trait_factor(trait_id: String) -> float:
 	return inverse_lerp(
 		1.0,
 		10.0,
-		float(genome.get_trait(trait_id))
+		clampf(float(genome.get_trait(trait_id) + phenotype.trait_bonus.get(trait_id, 0)), 1.0, 10.0)
 	)
 
 
@@ -88,7 +88,7 @@ func calculate_physical_stats() -> void:
 
 	body_radius = lerpf(8.0, 24.0, size_factor)
 
-	var base_speed := lerpf(15.0, 60.0, mobility)
+	var base_speed := lerpf(20.0, 92.0, mobility)
 
 	var propulsion := (
 		pseudopodia * 0.8
@@ -353,7 +353,7 @@ func calculate_reproduction_stats() -> void:
 		max_energy * lerpf(0.10, 0.25, division)
 	)
 
-	reproduction_threshold = max_energy * 0.8
+	reproduction_threshold = max_energy * 0.9
 
 func get_stats() -> Dictionary:
 	return {
@@ -383,3 +383,7 @@ func get_stats() -> Dictionary:
 		"division_energy_cost": division_energy_cost,
 		"reproduction_threshold": reproduction_threshold
 	}
+
+func capture_rate(id: StringName) -> float:
+	var structure := "pseudopodia" if id == FoodCatalog.RICH_ORGANIC_MATTER else "cilia"
+	return digestion_rate * 6.0 * (1.0 + 0.4 * structure_factor(structure))

@@ -29,15 +29,27 @@ var current_speed: int = 1
 var is_paused: bool = false
 
 var indicator_tween: Tween
+var realized_status: Label
 
 
 func _ready() -> void:
+	realized_status = Label.new()
+	realized_status.name = "RealizedSimulationRate"
+	realized_status.custom_minimum_size = Vector2(140.0, 44.0)
+	realized_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	realized_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	realized_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	realized_status.add_theme_font_size_override("font_size", 11)
+	add_child(realized_status)
+	set_realized_speed(1.0, 0.0, 0.0, 0.0, false)
+
 	speed_1.pressed.connect(_select_speed.bind(1))
 	speed_2.pressed.connect(_select_speed.bind(2))
 	speed_4.pressed.connect(_select_speed.bind(4))
 	speed_8.pressed.connect(_select_speed.bind(8))
 
 	pause_button.toggled.connect(_on_pause_toggled)
+	custom_minimum_size.x = 565.0
 	speed_buttons.resized.connect(_sync_indicator)
 
 	speed_1.set_pressed_no_signal(true)
@@ -84,7 +96,7 @@ func _move_indicator(
 	if indicator_tween and indicator_tween.is_valid():
 		indicator_tween.kill()
 
-	if not animated:
+	if not animated or not GameSettings.options.animations:
 		indicator.position = target_position
 		indicator.size = target.size
 		return
@@ -125,3 +137,13 @@ func _on_pause_toggled(toggled_on: bool) -> void:
 	)
 
 	pause_changed.emit(is_paused)
+
+
+func set_realized_speed(requested: float, actual: float, backlog: float, dropped: float, paused: bool) -> void:
+	if realized_status == null:
+		return
+	var heading := tr("Paused") if paused else tr("Actual %.1f× / %.1f×") % [actual, requested]
+	realized_status.text = heading + "\n" + (tr("Queue %.2f s · lost %.2f s") % [backlog, dropped])
+	var throttled := not paused and actual + 0.25 < requested
+	realized_status.add_theme_color_override("font_color", Color("#f0ad72") if throttled else Color("#b5d9dd"))
+	realized_status.tooltip_text = tr("Requested %.2f×; measured %.2f×; simulation backlog %.3f s; dropped simulation time %.3f s.") % [requested, actual, backlog, dropped]

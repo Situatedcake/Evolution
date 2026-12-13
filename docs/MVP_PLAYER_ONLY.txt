@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POP_RUN,seed=52,founder={ "thermotolerance": 2, "mobility": 4, "size": 3, "membrane_strength": 2, "plasticity": 3, "metabolism": 3, "division_rate": 3, "feeding_efficiency": 5, "chemical_resistance": 2, "sensitivity": 3 },structures={ "pseudopodia": 1, "flagella": 0, "cilia": 0, "protective_shell": 0, "photoreceptor": 0, "chloroplasts": 0 },start=25,limit=150
+POP_SAMPLE,t=60,n=25,births=0,deaths=0,generation=0,mutations=0,mean_energy=76.860,actions={ 2: 10, 1: 6, 6: 9 },causes={  }
+POP_SAMPLE,t=120,n=27,births=2,deaths=0,generation=1,mutations=0,mean_energy=56.282,actions={ 2: 7, 1: 6, 6: 14 },causes={  }
+POP_SAMPLE,t=180,n=28,births=3,deaths=0,generation=1,mutations=0,mean_energy=36.297,actions={ 6: 18, 1: 6, 2: 3, 4: 1 },causes={  }
+POP_SAMPLE,t=240,n=19,births=4,deaths=10,generation=1,mutations=0,mean_energy=41.090,actions={ 1: 9, 2: 8, 6: 2 },causes={ 1: 10 }
+POP_SAMPLE,t=300,n=21,births=8,deaths=12,generation=1,mutations=1,mean_energy=35.223,actions={ 1: 13, 2: 7, 6: 1 },causes={ 1: 12 }
+POP_SAMPLE,t=360,n=15,births=8,deaths=18,generation=1,mutations=1,mean_energy=58.052,actions={ 1: 9, 2: 4, 6: 2 },causes={ 1: 18 }
+POP_SAMPLE,t=420,n=11,births=8,deaths=22,generation=1,mutations=1,mean_energy=48.667,actions={ 6: 7, 2: 3, 1: 1 },causes={ 1: 18, 5: 4 }
+POP_SAMPLE,t=480,n=10,births=8,deaths=23,generation=1,mutations=1,mean_energy=27.855,actions={ 1: 2, 6: 7, 4: 1 },causes={ 1: 19, 5: 4 }
+POP_SAMPLE,t=540,n=6,births=9,deaths=28,generation=2,mutations=1,mean_energy=26.522,actions={ 1: 4, 6: 1, 2: 1 },causes={ 1: 23, 5: 5 }
+POP_SAMPLE,t=600,n=4,births=9,deaths=30,generation=2,mutations=1,mean_energy=54.888,actions={ 1: 3, 2: 1 },causes={ 1: 25, 5: 5 }
+POP_RESULT,t=600.00,n=4,births=9,deaths=30,max_generation=2,mutations=1,causes={ 1: 25, 5: 5 }
+LINEAGE,id=32,parent=23,gen=1,genome={ "thermotolerance": 2, "mobility": 4, "size": 3, "membrane_strength": 2, "plasticity": 3, "metabolism": 3, "division_rate": 3, "feeding_efficiency": 5, "chemical_resistance": 1, "sensitivity": 3 },adapt={  },mutations=[{ "mutation_type": "numeric", "gene_id": "chemical_resistance", "previous_value": 2, "new_value": 1, "organism_id": 32, "parent_id": 23, "generation": 1, "simulation_time": 288.100000000031 }]

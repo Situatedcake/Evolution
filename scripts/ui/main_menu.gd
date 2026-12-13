@@ -26,6 +26,18 @@ var button_tweens: Dictionary = {}
 
 func _ready() -> void:
 	setup_buttons()
+	_apply_menu_fonts()
+	GameSettings.settings_changed.connect(_apply_menu_fonts)
+
+func _apply_menu_fonts() -> void:
+	var inter := preload("res://assets/fonts/Inter-Regular.ttf")
+	for button: Button in [simulation_button, free_mode_button, settings_button, exit_button]:
+		button.custom_maximum_size.x = 520
+		if TranslationServer.get_locale() == "ru":
+			button.add_theme_font_override("font", inter)
+		else:
+			button.remove_theme_font_override("font")
+
 
 func setup_buttons() -> void:
 	var buttons: Array[Button] = [
@@ -59,12 +71,12 @@ func setup_button(button: Button) -> void:
 
 	if button == free_mode_button:
 		base_color = UNAVAILABLE_COLOR
+		
+	button.flat = true
 
-	# Убираем стандартное оформление
 	for state in ["normal", "hover", "pressed", "focus"]:
 		button.add_theme_stylebox_override(
-			state,
-			StyleBoxEmpty.new()
+			state, StyleBoxEmpty.new()
 		)
 
 	# Устанавливаем одинаковый цвет текста
@@ -127,6 +139,9 @@ func animate_button(
 		target_scale = Vector2.ONE * HOVER_SCALE
 		target_color = HOVER_COLOR
 
+	if not GameSettings.options.animations:
+		button.self_modulate = target_color
+		return
 	var tween := create_tween()
 
 	button_tweens[button] = tween
@@ -154,12 +169,28 @@ func _on_simulation_pressed() -> void:
 
 func _on_free_mode_pressed() -> void:
 	toast_notification.show_notification(
-        "Work in progress"
+		tr("Work in progress")
 	)
 
 func _on_settings_pressed() -> void:
-	var settings := SETTINGS_SCENE.instantiate()
-	add_child(settings)
+	if get_node_or_null("SettingsMenu") == null:
+		var settings := SETTINGS_SCENE.instantiate()
+		add_child(settings)
+
 
 func _on_exit_pressed() -> void:
-	get_tree().quit()
+	var dialog := ConfirmationDialog.new()
+
+	dialog.title = tr("Exit")
+	dialog.dialog_text = tr("Exit the game?")
+	dialog.ok_button_text = tr("Exit")
+	dialog.cancel_button_text = tr("Cancel")
+
+	dialog.confirmed.connect(get_tree().quit)
+	dialog.canceled.connect(dialog.queue_free)
+
+	add_child(dialog)
+
+	preload("res://scripts/ui/dialog_style.gd").apply(dialog)
+
+	dialog.popup_centered(Vector2i(460, 160))

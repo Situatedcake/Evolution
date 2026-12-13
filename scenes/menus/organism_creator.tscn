@@ -269,6 +269,12 @@ layout_mode = 2
 size_flags_horizontal = 2
 mouse_filter = 2
 
+[node name="DemoGenomeButton" type="Button" parent="MainMargin/Layout/Footer" unique_id=751489505]
+custom_minimum_size = Vector2(190, 60)
+layout_mode = 2
+text = "DEMO GENOME"
+flat = true
+
 [node name="StartButton" type="Button" parent="MainMargin/Layout/Footer" unique_id=146188052]
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2

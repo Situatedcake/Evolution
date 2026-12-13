@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c75x7f1cw5pva"]
+
+[ext_resource type="Script" path="res://scripts/tests/mvp_detritus_decay_probe.gd" id="1_eqpw0"]
+
+[node name="MvpDetritusDecayProbe" type="Node2D" unique_id=1532853388]
+script = ExtResource("1_eqpw0")

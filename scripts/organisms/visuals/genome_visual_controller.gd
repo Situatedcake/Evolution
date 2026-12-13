@@ -7,8 +7,8 @@ extends Node2D
 @export var transition_duration: float = 0.35
 
 @export_group("Cell Size")
-@export var min_cell_scale: float = 0.85
-@export var max_cell_scale: float = 1.65
+@export var min_cell_scale: float = 1.8
+@export var max_cell_scale: float = 2.2
 
 @export_group("Membrane")
 @export var min_membrane_width: float = 1.5
@@ -33,12 +33,31 @@ extends Node2D
 @export var max_vacuoles: int = 6
 
 
-@onready var visual: Node2D = $AmoebaVisual
+@onready var visual = $AmoebaVisual
 @onready var organelles = $AmoebaVisual/Organelles
 
 var genome: OrganismGenome
-
 var transition_tween: Tween
+
+
+
+
+func _ready() -> void:
+	visual.show()
+	visual.process_mode = Node.PROCESS_MODE_INHERIT
+
+	# Detailed cell rendering
+	visual.detailed_membrane = true
+	visual.detailed_cytoplasm = true
+	organelles.detailed_nucleus = true
+
+	visual.update_shape()
+	organelles.queue_redraw()
+
+	GameSettings.settings_changed.connect(update_visual)
+	get_viewport().size_changed.connect(update_preview_fit)
+
+	update_preview_fit()
 
 
 func set_genome(new_genome: OrganismGenome) -> void:
@@ -52,15 +71,18 @@ func set_genome(new_genome: OrganismGenome) -> void:
 		return
 
 	genome.changed.connect(update_visual)
-
 	update_visual()
 
 
 func normalize_trait(trait_id: String) -> float:
-	return inverse_lerp(
-		1.0,
-		10.0,
-		float(genome.get_trait(trait_id))
+	return clampf(
+		inverse_lerp(
+			1.0,
+			10.0,
+			float(genome.get_trait(trait_id))
+		),
+		0.0,
+		1.0
 	)
 
 
@@ -69,18 +91,9 @@ func update_visual() -> void:
 		return
 
 	var size_factor := normalize_trait("size")
-
-	var strength_factor := normalize_trait(
-        "membrane_strength"
-	)
-
-	var plasticity_factor := normalize_trait(
-        "plasticity"
-	)
-
-	var mobility_factor := normalize_trait(
-        "mobility"
-	)
+	var strength_factor := normalize_trait("membrane_strength")
+	var plasticity_factor := normalize_trait("plasticity")
+	var mobility_factor := normalize_trait("mobility")
 
 	var target_scale := lerpf(
 		min_cell_scale,
@@ -112,58 +125,69 @@ func update_visual() -> void:
 		mobility_factor
 	)
 
+	visual.pseudopodia_enabled = (
+		genome.get_structure_level("pseudopodia") > 0
+	)
+
 	if transition_tween != null:
-		if transition_tween.is_valid():
-			transition_tween.kill()
+		transition_tween.kill()
+		transition_tween = null
 
-	transition_tween = create_tween()
+	var animated: bool = GameSettings.options.animations
 
-	transition_tween.set_parallel(true)
-	transition_tween.set_trans(Tween.TRANS_CUBIC)
-	transition_tween.set_ease(Tween.EASE_OUT)
+	visual.set_process(animated)
+	organelles.set_process(animated)
 
-	transition_tween.tween_property(
-		visual,
-		"scale",
-		Vector2.ONE * target_scale,
-		transition_duration
-	)
+	var targets := {
+		"scale": Vector2.ONE * target_scale,
+		"membrane_width": target_membrane_width,
+		"deformation": target_deformation,
+		"pseudopodia_length": target_pseudopodia_length,
+		"pseudopodia_speed": target_pseudopodia_speed
+	}
 
-	transition_tween.tween_property(
-		visual,
-		"membrane_width",
-		target_membrane_width,
-		transition_duration
-	)
+	if animated:
+		transition_tween = create_tween()
+		transition_tween.set_parallel(true)
+		transition_tween.set_trans(Tween.TRANS_CUBIC)
+		transition_tween.set_ease(Tween.EASE_OUT)
 
-	transition_tween.tween_property(
-		visual,
-		"deformation",
-		target_deformation,
-		transition_duration
-	)
+		for property in targets:
+			transition_tween.tween_property(
+				visual,
+				NodePath(property),
+				targets[property],
+				transition_duration
+			)
+	else:
+		for property in targets:
+			visual.set(property, targets[property])
 
-	transition_tween.tween_property(
-		visual,
-		"pseudopodia_length",
-		target_pseudopodia_length,
-		transition_duration
-	)
+		visual.update_shape()
 
-	transition_tween.tween_property(
-		visual,
-		"pseudopodia_speed",
-		target_pseudopodia_speed,
-		transition_duration
-	)
 	update_organelles()
+
+	if not animated:
+		organelles.update_organelle_visibility(
+			organelles.mitochondria,
+			organelles.target_mitochondria_count,
+			10.0
+		)
+
+		organelles.update_organelle_visibility(
+			organelles.vacuoles,
+			organelles.target_vacuole_count,
+			10.0
+		)
+
+		organelles.queue_redraw()
+
+	update_preview_fit()
+
 
 func update_organelles() -> void:
 	var metabolism_factor := normalize_trait("metabolism")
-
-	var feeding_factor := normalize_trait(
-		"feeding_efficiency"
-	)
+	var feeding_factor := normalize_trait("feeding_efficiency")
 
 	var mitochondria_count := roundi(
 		lerpf(
@@ -185,3 +209,35 @@ func update_organelles() -> void:
 		mitochondria_count,
 		vacuole_count
 	)
+
+
+func update_preview_fit() -> void:
+	var viewport_size := get_viewport_rect().size
+
+	if viewport_size.x <= 1.0 or viewport_size.y <= 1.0:
+		return
+
+	var camera := get_viewport().get_camera_2d()
+	var camera_zoom := Vector2.ONE
+
+	if camera != null:
+		camera_zoom = camera.zoom
+
+	var available_radius := minf(
+		viewport_size.x / camera_zoom.x,
+		viewport_size.y / camera_zoom.y
+	) * 0.46
+
+	var maximum_radius := (
+		float(visual.radius)
+		+ max_deformation
+		+ max_pseudopodia_length
+		+ max_membrane_width * 0.5
+	) * max_cell_scale
+
+	var fit := minf(
+		1.0,
+		available_radius / maximum_radius
+	)
+
+	scale = Vector2.ONE * fit

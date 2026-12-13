@@ -6,6 +6,7 @@ extends Camera2D
 var target_zoom := 1.7
 var extent := Vector2.ZERO
 var follow_target: Node2D
+var input_blocked := false
 
 
 func setup(world_size: Vector2) -> void:
@@ -16,6 +17,8 @@ func setup(world_size: Vector2) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if input_blocked or get_viewport().gui_get_hovered_control() != null:
+		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			target_zoom = clampf(target_zoom * 1.2, minimum_zoom, maximum_zoom)
@@ -28,7 +31,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	if extent == Vector2.ZERO:
+	if extent == Vector2.ZERO or input_blocked:
 		return
 	var axis := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	axis += Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),

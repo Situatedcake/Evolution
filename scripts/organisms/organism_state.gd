@@ -1,7 +1,7 @@
 class_name OrganismState
 extends RefCounted
 
-enum Action { WANDER, SEEK_FOOD, FEED, ESCAPE, REST, DIVIDE }
+enum Action { WANDER, SEEK_FOOD, FEED, ESCAPE, REST, DIVIDE, EXPLORE, SEEK_LIGHT, PHOTOSYNTHESIS, HUNT }
 enum Death { NONE, STARVATION, THERMAL_STRESS, CHEMICAL_DAMAGE, PREDATION, OLD_AGE }
 const DEATH_NAMES := ["", "Starvation", "Thermal stress", "Chemical damage", "Predation", "Old age"]
 
@@ -34,6 +34,7 @@ var speed := 0.0:
 	set(value):
 		if is_finite(value):
 			speed = maxf(0.0, value)
+var reproduction_energy_fraction := 0.9
 var action := Action.WANDER
 var alive := true
 var death_cause := Death.NONE
@@ -88,7 +89,7 @@ func advance_age(delta: float) -> void:
 
 
 func can_divide() -> bool:
-	return alive and division_progress >= 1.0 and energy >= stats.reproduction_threshold
+	return alive and division_progress >= 1.0 and energy >= maxf(stats.division_energy_cost, stats.max_energy * clampf(reproduction_energy_fraction, 0.0, 1.0))
 
 
 func die(cause: Death) -> bool:

@@ -23,12 +23,14 @@ func setup(source: WorldGrid) -> void:
 
 
 func water_color(i: int) -> Color:
-	var base := Color("#159fbd").lerp(Color("#a8f5f5"), grid.light[i] * 0.65)
+	var depth := float(i / float(WorldGrid.SIDE * WorldGrid.SIDE))
+	var base := Color("#103A48").lerp(Color("#081C2C"), depth * 0.55)
+	base = base.lerp(Color("#217C89"), grid.light[i] * 0.56)
 	var deviation := grid.temperature[i] - 24.0
-	var thermal := Color("#344c73") if deviation < 0.0 else Color("#63394d")
+	var thermal := Color("#263853") if deviation < 0.0 else Color("#503047")
 	base = base.lerp(thermal, absf(deviation) / 28.0)
-	base = base.lerp(Color("#526e51"), grid.toxicity(i) * 0.8)
-	base = base.lerp(Color("#325460"), grid.turbidity[i] * 0.58)
+	base = base.lerp(Color("#365641"), grid.toxicity(i) * 0.8)
+	base = base.lerp(Color("#253b45"), grid.turbidity[i] * 0.58)
 	return base.darkened(0.5 * (1.0 - grid.light[i]))
 
 

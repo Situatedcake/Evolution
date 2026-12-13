@@ -49,14 +49,14 @@ static func _ensure_definitions() -> void:
 		"decay_rate": 0.0, "visual_color": Color(0.95, 0.48, 0.23, 0.96), "visual_size": 7.0,
 		"visual_density": 0.75, "visual_variant": 2}))
 	_register(FoodDefinition.new({"id": DETRITUS, "display_name": "Детрит",
-		"description": "Остатки клеток и отходы, накапливающиеся в ходе симуляции", "energy_density": 2.0,
-		"digestibility": 0.48, "storage_mode": FoodDefinition.StorageMode.GRID, "base_capacity": 120.0,
+		"description": "Остатки клеток и отходы, накапливающиеся в ходе симуляции", "energy_density": 4.0,
+		"digestibility": 0.75, "storage_mode": FoodDefinition.StorageMode.GRID, "base_capacity": 120.0,
 	"spawn_density": 0.0, "initial_stock_multiplier": 1.0,
 	"noise_frequency": 0.03, "noise_threshold": 1.0, "noise_octaves": 1,
 	"noise_seed_offset": 0, "domain_warp_amplitude": 0.0, "patch_density": 1.0, "max_local_capacity": 120.0,
 		"patch_contrast": 0.0, "preferred_temperature": 24.0, "temperature_tolerance": 40.0,
 		"light_dependency": 0.0, "chemical_signal_strength": 0.0, "regeneration_rate": 0.0,
-		"decay_rate": 0.06, "visual_color": Color(0.73, 0.59, 0.42, 0.86), "visual_size": 3.2,
+		"decay_rate": 0.01, "visual_color": Color(0.73, 0.59, 0.42, 0.86), "visual_size": 3.2,
 		"visual_density": 0.3, "visual_variant": 3}))
 
 
@@ -150,3 +150,5 @@ static func get_visual_parameters(id: StringName) -> Dictionary:
 		return {}
 	return {"color": definition.visual_color, "size": definition.visual_size,
 		"density": definition.visual_density, "variant": definition.visual_variant}
+
+

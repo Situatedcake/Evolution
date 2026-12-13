@@ -3,6 +3,11 @@
 [ext_resource type="Theme" uid="uid://ccvykqrx6almf" path="res://assets/ui/themes/simulation_hud_theme.tres" id="1_qpkcd"]
 [ext_resource type="FontFile" uid="uid://bx7kg4e00idy4" path="res://assets/fonts/Inter-Medium.ttf" id="2_23xuu"]
 [ext_resource type="FontFile" uid="uid://b0abnaxe82ji" path="res://assets/fonts/Inter-Regular.ttf" id="2_cbwnd"]
+[ext_resource type="Script" uid="uid://dpfqq3sa5poky" path="res://scripts/ui/organism_inspector.gd" id="2_enhw4"]
+[ext_resource type="Script" uid="uid://bwu2bmpbeloca" path="res://scripts/ui/organism_preview.gd" id="3_riv72"]
+[ext_resource type="PackedScene" uid="uid://4r6p0fioa46q" path="res://scenes/interface/hud/progress_stat_row.tscn" id="4_hmfsi"]
+[ext_resource type="PackedScene" uid="uid://2wg5yf0rc0hl" path="res://scenes/interface/hud/stat_row.tscn" id="5_pvts0"]
+[ext_resource type="PackedScene" uid="uid://1ubyef7268fk" path="res://scenes/interface/hud/trait_chip.tscn" id="6_pvts0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejn8r"]
 content_margin_left = 0.0
@@ -107,12 +112,72 @@ shadow_size = 2
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_dso3i"]
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_xy2oe"]
+color = Color(0.50980395, 0.70980394, 0.76862746, 0.4)
+grow_begin = 0.0
+grow_end = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_riv72"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.38431373, 0.8745098, 0.8980392, 0.1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38431373, 0.8745098, 0.8980392, 0.55)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ns0x0"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.6039216, 0.89411765, 0.7411765, 0.1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6039216, 0.89411765, 0.7411765, 0.55)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2m6xh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.6431373, 0.6039216, 0.8784314, 0.1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6431373, 0.6039216, 0.8784314, 0.55)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.38431373, 0.8745098, 0.8980392, 0.14901961)
+shadow_size = 4
+
 [node name="OrganismInspector" type="PanelContainer" unique_id=1523678350]
 custom_minimum_size = Vector2(425, 670)
 offset_right = 40.0
 offset_bottom = 40.0
 theme = ExtResource("1_qpkcd")
 theme_override_styles/panel = SubResource("StyleBoxFlat_ejn8r")
+script = ExtResource("2_enhw4")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1533280438]
 layout_mode = 2
@@ -182,6 +247,7 @@ expand_icon = true
 custom_minimum_size = Vector2(90, 80)
 layout_mode = 2
 mouse_filter = 2
+script = ExtResource("3_riv72")
 
 [node name="OrganismInformation" type="VBoxContainer" parent="MarginContainer/Content/Header/OrganismNavigation" unique_id=90642872]
 layout_mode = 2
@@ -292,6 +358,117 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 8
+
+[node name="VitalStats" type="VBoxContainer" parent="MarginContainer/Content/TabContent/StatusTab" unique_id=1591014673]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="EnergyRow" parent="MarginContainer/Content/TabContent/StatusTab/VitalStats" unique_id=1230698168 instance=ExtResource("4_hmfsi")]
+layout_mode = 2
+bar_width = 120.0
+
+[node name="HealthRow" parent="MarginContainer/Content/TabContent/StatusTab/VitalStats" unique_id=1899393343 instance=ExtResource("4_hmfsi")]
+layout_mode = 2
+stat_title = "Health"
+current_value = 96.0
+bar_width = 120.0
+
+[node name="AgeRow" parent="MarginContainer/Content/TabContent/StatusTab/VitalStats" unique_id=1009339710 instance=ExtResource("5_pvts0")]
+layout_mode = 2
+
+[node name="GenerationRow" parent="MarginContainer/Content/TabContent/StatusTab/VitalStats" unique_id=1182502259 instance=ExtResource("5_pvts0")]
+layout_mode = 2
+stat_title = "Generation"
+stat_value = "F4"
+
+[node name="SpeciesRow" parent="MarginContainer/Content/TabContent/StatusTab/VitalStats" unique_id=1639547574 instance=ExtResource("5_pvts0")]
+layout_mode = 2
+stat_title = "Species"
+stat_value = "Amoeba sp."
+
+[node name="ActionRow" parent="MarginContainer/Content/TabContent/StatusTab/VitalStats" unique_id=1330453036 instance=ExtResource("5_pvts0")]
+layout_mode = 2
+stat_title = "Current Action"
+stat_value = "SEEK_FOOD"
+show_separator = false
+
+[node name="NeedsSeparator" type="HSeparator" parent="MarginContainer/Content/TabContent/StatusTab" unique_id=209091993]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_xy2oe")
+
+[node name="NeedsSection" type="VBoxContainer" parent="MarginContainer/Content/TabContent/StatusTab" unique_id=973976883]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NeedsTitle" type="Label" parent="MarginContainer/Content/TabContent/StatusTab/NeedsSection" unique_id=543756546]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88235295, 0.9411765, 0.9529412, 1)
+theme_override_fonts/font = ExtResource("2_23xuu")
+theme_override_font_sizes/font_size = 20
+text = "Needs & State"
+
+[node name="NeedsRows" type="VBoxContainer" parent="MarginContainer/Content/TabContent/StatusTab/NeedsSection" unique_id=1323024708]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HungerRow" parent="MarginContainer/Content/TabContent/StatusTab/NeedsSection/NeedsRows" unique_id=1301986694 instance=ExtResource("4_hmfsi")]
+layout_mode = 2
+stat_title = "Hunger"
+bar_color = Color(0.90588236, 0.7921569, 0.4627451, 1)
+current_value = 42.0
+show_value = false
+show_separator = false
+
+[node name="ReproductionRow" parent="MarginContainer/Content/TabContent/StatusTab/NeedsSection/NeedsRows" unique_id=749489401 instance=ExtResource("4_hmfsi")]
+layout_mode = 2
+stat_title = "Reproduction"
+bar_color = Color(0.6431373, 0.6039216, 0.8784314, 1)
+current_value = 31.0
+show_value = false
+show_separator = false
+
+[node name="StressRow" parent="MarginContainer/Content/TabContent/StatusTab/NeedsSection/NeedsRows" unique_id=1894072586 instance=ExtResource("4_hmfsi")]
+layout_mode = 2
+stat_title = "Stress"
+bar_color = Color(0.38431373, 0.7254902, 0.8745098, 1)
+current_value = 14.0
+show_value = false
+show_separator = false
+
+[node name="TraitsSeparator" type="HSeparator" parent="MarginContainer/Content/TabContent/StatusTab" unique_id=1408807051]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_xy2oe")
+
+[node name="TraitsSection" type="VBoxContainer" parent="MarginContainer/Content/TabContent/StatusTab" unique_id=949469]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TraitsTitle" type="Label" parent="MarginContainer/Content/TabContent/StatusTab/TraitsSection" unique_id=799600004]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_23xuu")
+theme_override_font_sizes/font_size = 20
+text = "Traits (summary)"
+
+[node name="TraitsFlow" type="HFlowContainer" parent="MarginContainer/Content/TabContent/StatusTab/TraitsSection" unique_id=1729710603]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Motile" parent="MarginContainer/Content/TabContent/StatusTab/TraitsSection/TraitsFlow" unique_id=367368188 instance=ExtResource("6_pvts0")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_riv72")
+
+[node name="Pseudopodia" parent="MarginContainer/Content/TabContent/StatusTab/TraitsSection/TraitsFlow" unique_id=291573271 instance=ExtResource("6_pvts0")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ns0x0")
+trait_title = "Pseudopodia"
+trait_color = Color(0.6039216, 0.89411765, 0.7411765, 1)
+
+[node name="Adaptive" parent="MarginContainer/Content/TabContent/StatusTab/TraitsSection/TraitsFlow" unique_id=1573689791 instance=ExtResource("6_pvts0")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2m6xh")
+trait_title = "Adaptive"
+trait_color = Color(0.6431373, 0.6039216, 0.8784314, 1)
 
 [node name="BehaivorTab" type="VBoxContainer" parent="MarginContainer/Content/TabContent" unique_id=1508991026]
 visible = false

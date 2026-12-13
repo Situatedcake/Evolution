@@ -15,6 +15,10 @@ var explore := Vector2.ZERO
 var gradient := Vector2.ZERO
 var signals: ChemicalSignals
 var spatial: Dictionary
+var prey_id := 0
+var prey_position := Vector2.ZERO
+var threat_id := 0
+var threat_position := Vector2.ZERO
 
 func scan(state: OrganismState, point: Vector2, grid: WorldGrid, food: FoodSystem) -> void:
 	var stats := state.stats
@@ -37,6 +41,7 @@ func scan(state: OrganismState, point: Vector2, grid: WorldGrid, food: FoodSyste
 			var g := signals.gradient(id, point)
 			if g.length() > lerpf(0.00015, 0.00001, stats.trait_factor("sensitivity")):
 				gradient += g * FoodCatalog.get_energy_density(id)
+	var gradient_direction := gradient.normalized()
 	var phase := state.organism_id * 2.4 + floorf(now / 5.0) * 0.27
 	for n in 9:
 		var direction := Vector2.from_angle(phase + n * TAU / 8.0)
@@ -52,7 +57,7 @@ func scan(state: OrganismState, point: Vector2, grid: WorldGrid, food: FoodSyste
 			if sees_light and grid.light[j] > light_score:
 				light_score = grid.light[j]
 				brightest = sample
-			var novelty := direction.dot(state.direction) * 0.15 - risk + direction.dot(gradient.normalized()) * 0.3
+			var novelty := direction.dot(state.direction) * 0.15 - risk + direction.dot(gradient_direction) * 0.3
 			if memory.visited.has(j):
 				novelty -= memory.confidence(memory.visited[j], now)
 			if memory.danger.has(j):
@@ -74,13 +79,18 @@ func scan(state: OrganismState, point: Vector2, grid: WorldGrid, food: FoodSyste
 			var known := food.get_object(-key)
 			if known == null or not known.available:
 				memory.food.erase(key)
-	var object := food.find_object(point, radius)
+	var object: FoodObject = food.find_object(point, radius)
 	if object != null and point.distance_to(object.position) <= radius:
 		memory.remember(memory.food, -object.id, {"position":object.position,"id":object.food_type,"mass":object.current_mass,"risk":danger}, now, 12)
 		local_food = local_food or point.distance_to(object.position) <= stats.body_radius + 12.0
 	memory.remember(memory.visited, i, {"position":point}, now, 24)
 	separation = Vector2.ZERO
 	neighbors = 0
+	prey_id = 0
+	threat_id = 0
+	var prey_distance := INF
+	var threat_distance := INF
+	var can_hunt := state.species_id == 3 or stats.genome.get_structure_level("pseudopodia") >= 3
 	var first := grid.cell_at(point - Vector2.ONE * radius)
 	var last := grid.cell_at(point + Vector2.ONE * radius)
 	for y in range(first.y, last.y+1):
@@ -89,10 +99,28 @@ func scan(state: OrganismState, point: Vector2, grid: WorldGrid, food: FoodSyste
 				continue
 			for other: Organism in spatial[Vector2i(x,y)]:
 				var offset := point - other.position
-				if other.state.organism_id == state.organism_id or offset.length_squared() > radius * radius:
+				if not other.state.alive or other.state.organism_id == state.organism_id or offset.length_squared() > radius * radius:
 					continue
 				neighbors += 1
+				var distance := offset.length()
+				if other.state.alive and other.state.species_id != state.species_id:
+					if can_hunt and other.stats.body_radius <= stats.body_radius * 0.9 and distance < prey_distance:
+						var travel_time := distance / maxf(0.01, stats.max_speed)
+						var effective_damage := other.stats.get_received_damage(2.5 + stats.body_radius * 0.25)
+						var kill_time := other.state.health / maxf(0.01, effective_damage)
+						var detritus := FoodCatalog.get_definition(FoodCatalog.DETRITUS)
+						var expected_energy := (other.biomass_energy + other.state.energy * 0.8) * detritus.digestibility * stats.feeding_efficiency
+						var hunt_cost := travel_time * (stats.basal_energy_cost + stats.movement_energy_cost) + kill_time * (stats.basal_energy_cost + 0.4)
+						if expected_energy > hunt_cost + 0.12 and state.energy > hunt_cost + 0.12:
+							prey_id = other.state.organism_id
+							prey_position = other.position
+							prey_distance = distance
+					if (other.state.species_id == 3 or other.genome.get_structure_level("pseudopodia") >= 3) and other.stats.body_radius > stats.body_radius * 1.1 and distance < threat_distance:
+						threat_id = other.state.organism_id
+						threat_position = other.position
+						threat_distance = distance
 				var clearance := stats.body_radius + other.stats.body_radius
 				separation += offset.normalized() * maxf(0.0, 1.0-offset.length()/clearance)
 				if neighbors >= 12:
 					return
+

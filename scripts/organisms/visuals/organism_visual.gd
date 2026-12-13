@@ -1,143 +1,138 @@
 class_name OrganismVisual
 extends RefCounted
 
-const LOW_SEGMENTS := 12
-const MEDIUM_SEGMENTS := 28
-const HIGH_SEGMENTS := 64
+const Atlas := preload("res://scripts/organisms/visuals/cell_atlas.gd")
+const GROUP_TINTS := {1: Color("#79d5dc"), 2: Color("#c0d992"), 3: Color("#dfaf89")}
+const BASE_GROUP_TINT := Color("#afcfd1")
 
-var directions := PackedVector2Array()
-var outline := PackedVector2Array()
-var edge := PackedVector2Array()
-var vacuoles := PackedVector2Array()
-var mitochondria := PackedVector2Array()
-var division_arc := PackedVector2Array()
-var detail_level := -1
-var _segment_count := 0
-
-
-func _init(cell: Organism) -> void:
-	directions.resize(HIGH_SEGMENTS)
-	for n in HIGH_SEGMENTS:
-		directions[n] = Vector2.from_angle(TAU * n / HIGH_SEGMENTS)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = cell.state.organism_id
-	var offset := rng.randf() * TAU
-	var vacuole_count := roundi(lerpf(1.0, 6.0, cell.stats.trait_factor("feeding_efficiency")))
-	var mitochondria_count := roundi(lerpf(2.0, 8.0, cell.stats.trait_factor("metabolism")))
-	for n in vacuole_count:
-		vacuoles.append(Vector2.from_angle(offset + TAU * n / vacuole_count) * rng.randf_range(0.44, 0.65))
-	for n in mitochondria_count:
-		mitochondria.append(Vector2.from_angle(offset + 0.6 + TAU * n / mitochondria_count) * rng.randf_range(0.58, 0.77))
-	set_detail_level(2)
+var style := PackedInt32Array()
+var frames: Array[Texture2D] = [null, null, null, null]
+var genome: OrganismGenome
+var variant := 0
+var next_style_check := -1.0
+var tint := Color.WHITE
+var tail := PackedVector2Array()
+var last_texture: Texture2D
+var last_position := Vector2.ZERO
+var last_rotation := 0.0
+var last_radius := 0.0
+var last_stretch := Vector2.ONE
 
 
-func set_detail_level(level: int) -> void:
-	var next_level := clampi(level, 0, 2)
-	if detail_level == next_level:
-		return
-	detail_level = next_level
-	_segment_count = HIGH_SEGMENTS if detail_level == 2 else MEDIUM_SEGMENTS if detail_level == 1 else LOW_SEGMENTS
-	outline.resize(_segment_count)
-	edge.resize(_segment_count + 1)
-	division_arc.resize(_segment_count)
+func _init(cell: Organism = null) -> void:
+	tail.resize(13)
+	if cell != null:
+		var family := cell.state.parent_id if cell.state.parent_id > 0 else cell.state.organism_id
+		variant = posmod(family, 3)
 
 
-func draw_at(canvas: Node2D, cell: Organism, selected: bool, at: Vector2,
-		size_factor: float = 1.0, shape_weight: float = 1.0, lod: int = 2) -> void:
-	set_detail_level(lod)
-	var radius := cell.stats.body_radius
-	var phase := cell.state.age * 1.8 + cell.state.organism_id
-	var protrusion := cell.phenotype.expressed_level("pseudopodia")
-	var pigment := cell.genome.pigmentation
-	canvas.draw_set_transform(at, cell.state.direction.angle(), Vector2.ONE * size_factor)
-	if detail_level == 0:
-		canvas.draw_circle(Vector2.ZERO, radius, Color(pigment.lightened(0.16), 0.86), true, -1.0, true)
-		if selected:
-			canvas.draw_arc(Vector2.ZERO, radius * 1.65, 0.0, TAU, 24, Color("#e8ffff"), 1.2, true)
-		canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		return
-	for n in _segment_count:
-		var angle := TAU * float(n) / float(_segment_count)
-		var variation := sin(angle * 3.0 + phase) + sin(angle * 5.0 - phase * 0.7)
-		var direction_index := floori(float(n * HIGH_SEGMENTS) / float(_segment_count))
-		var direction := directions[direction_index]
-		var reach := pow(maxf(direction.x, 0.0), 8.0) * (0.23 + 0.15 * sin(phase))
-		var point := direction * radius * (1.0 + shape_weight * (variation * 0.06 + reach * minf(protrusion, 1.5)))
-		point.x *= lerpf(1.0, cell.genome.body_aspect_ratio, shape_weight)
-		outline[n] = point
-	draw_membrane(canvas, radius, pigment)
-	if detail_level > 0:
-		draw_contents(canvas, radius)
-	if selected:
-		canvas.draw_arc(Vector2.ZERO, radius * 1.65, 0.0, TAU, 40, Color("#e8ffff"), 1.2, true)
+func prepare(source: OrganismGenome, stats: OrganismStats, species: int) -> void:
+	var next_style := PackedInt32Array([
+		variant, roundi(stats.trait_factor("membrane_strength") * 7.0),
+		source.get_structure_level("pseudopodia"), source.get_structure_level("cilia"),
+		source.get_structure_level("protective_shell"), source.get_structure_level("photoreceptor"),
+		source.get_structure_level("chloroplasts"), roundi(stats.trait_factor("metabolism") * 2.0),
+		roundi(stats.trait_factor("feeding_efficiency") * 3.0),
+	])
+	if style != next_style:
+		style = next_style
+		frames = [null, null, null, null]
+	genome = source
+	var pigment := source.pigmentation.lerp(GROUP_TINTS.get(species, BASE_GROUP_TINT), 0.32)
+	tint = Color.WHITE.lerp(pigment.lightened(0.13), 0.65)
+
+
+func _frame(lod: int) -> Texture2D:
+	if frames[lod] == null:
+		frames[lod] = Atlas.texture_for(style, lod)
+	return frames[lod]
+
+
+func draw_at(canvas: CanvasItem, cell: Organism, selected: bool, at: Vector2,
+		size_factor: float = 1.0, shape_weight: float = 1.0, lod: int = 2,
+		opacity: float = 1.0) -> void:
+	if genome != cell.genome or cell.state.age < next_style_check - 1.0 or cell.state.age >= next_style_check:
+		prepare(cell.genome, cell.stats, cell.state.species_id)
+		next_style_check = cell.state.age + 0.55
+	var motion := clampf(cell.state.speed / maxf(cell.stats.max_speed, 0.01), 0.0, 1.0)
+	var effort := 0.0
+	var gleam := 0.0
+	match cell.state.action:
+		OrganismState.Action.FEED:
+			effort = 0.045
+		OrganismState.Action.HUNT:
+			effort = 0.068
+			gleam = 0.05
+		OrganismState.Action.PHOTOSYNTHESIS:
+			gleam = 0.16
+	effort += clampf(cell.state.division_progress, 0.0, 1.0) * 0.07
+	draw_model(canvas, at, cell.stats.body_radius * size_factor, cell.state.direction.angle(),
+		cell.state.age * 2.3 + variant, lod, selected, (motion * 0.07 + effort) * shape_weight, gleam, opacity)
+
+
+func draw_model(canvas: CanvasItem, at: Vector2, radius: float, rotation: float,
+		phase: float, lod: int, selected: bool = false, stretch: float = 0.0,
+		gleam: float = 0.0, opacity: float = 1.0) -> void:
+	var pulse := sin(phase) * (0.023 if lod > 0 else 0.007)
+	var proportions := Vector2(genome.body_aspect_ratio * (1.0 + stretch + pulse), 1.0 - stretch * 0.65 - pulse)
+	var sprite := _frame(lod)
+	var color := tint.lightened(gleam * (0.5 + 0.5 * sin(phase * 0.6)))
+	color.a = opacity
+	canvas.draw_set_transform(at, rotation, proportions)
+	if lod > 0 and genome.get_structure_level("flagella") > 0:
+		_draw_flagellum(canvas, radius, phase, lod, color.a)
+	var reach := Vector2.ONE * (radius * Atlas.EXTENT)
+	canvas.draw_texture_rect(sprite, Rect2(-reach, reach * 2.0), false, color)
 	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if selected:
+		draw_selection(canvas, at, radius * maxf(1.46, 1.33 * proportions.x))
+	last_texture = sprite
+	last_position = at
+	last_rotation = rotation
+	last_radius = radius
+	last_stretch = proportions
 
 
-func draw_membrane(canvas: Node2D, radius: float, pigment: Color) -> void:
-	for n in _segment_count:
-		edge[n] = outline[n]
-	edge[_segment_count] = outline[0]
-	canvas.draw_colored_polygon(outline, Color(pigment.lightened(0.2), 0.86))
-	canvas.draw_polyline(edge, Color("#386e64"), radius * (0.15 if detail_level == 2 else 0.11), true)
-	if detail_level == 2:
-		canvas.draw_polyline(edge, Color("#b4d3a1"), radius * 0.045, true)
+func _draw_flagellum(canvas: CanvasItem, radius: float, phase: float, lod: int, opacity: float) -> void:
+	var level := genome.get_structure_level("flagella")
+	var reach := 0.55 + float(level) * 0.22
+	var wave := 0.13 + float(level) * 0.025
+	for index in tail.size():
+		var t := float(index) / (tail.size() - 1)
+		tail[index] = Vector2(-0.77 - reach * t, sin(t * TAU * 1.12 - phase * 2.8) * wave * t) * radius
+	canvas.draw_polyline(tail, Color(0.69, 0.87, 0.82, opacity * 0.72), maxf(0.42, radius * 0.062), true)
+	if lod == 2:
+		canvas.draw_polyline(tail, Color(0.88, 0.97, 0.89, opacity * 0.62), maxf(0.29, radius * 0.022), true)
 
 
-func draw_contents(canvas: Node2D, radius: float) -> void:
-	var nucleus := Vector2(-0.15, 0.05) * radius
-	canvas.draw_circle(nucleus, radius * 0.32, Color("#405f69"), true, -1, true)
-	canvas.draw_circle(nucleus, radius * (0.24 if detail_level == 2 else 0.20), Color("#8499a5"), true, -1, true)
-	if detail_level == 2:
-		canvas.draw_circle(nucleus - Vector2.ONE * radius * 0.055, radius * 0.11, Color("#526574"), true, -1, true)
-		canvas.draw_arc(nucleus, radius * 0.32, 0.0, TAU, 32, Color("#c0d7d0"), radius * 0.025, true)
-	for point in vacuoles:
-		canvas.draw_circle(point * radius, radius * (0.14 if detail_level == 2 else 0.10), Color("#d6efcf"), true, -1, true)
-		if detail_level == 2:
-			canvas.draw_circle(point * radius, radius * 0.075, Color("#a3c4a0"), true, -1, true)
-	for point in mitochondria:
-		var along := point.orthogonal() * radius * 0.15
-		canvas.draw_line(point * radius - along, point * radius + along, Color("#ad7962"), radius * (0.13 if detail_level == 2 else 0.09), true)
-		if detail_level == 2:
-			canvas.draw_line(point * radius - along * 0.45, point * radius + along * 0.45, Color("#f0c196"), radius * 0.035, true)
+func draw_selection(canvas: CanvasItem, center: Vector2, radius: float) -> void:
+	var zoom_factor := canvas.get_global_transform_with_canvas().get_scale().x
+	var stroke := 1.35 / maxf(zoom_factor, 0.1)
+	for index in 4:
+		var start := index * TAU / 4.0 + 0.10
+		var end := start + TAU / 4.0 - 0.20
+		canvas.draw_arc(center, radius, start, end, 12, Color("#62dfe52e"), stroke * 3.0, true)
+		canvas.draw_arc(center, radius, start, end, 12, Color("#62dfe5ec"), stroke, true)
 
 
-func draw_division(canvas: Node2D, parent: Organism, child: Organism, other: OrganismVisual,
-		progress: float, selected_id: int, lod: int = 2) -> void:
-	set_detail_level(lod)
-	other.set_detail_level(lod)
+func draw_division(canvas: CanvasItem, parent: Organism, child: Organism, other: OrganismVisual,
+		progress: float, selected_id: int, lod: int = 2, display_scale: float = 1.0) -> void:
 	var axis := parent.position.direction_to(child.position)
 	if axis.is_zero_approx():
 		axis = child.state.direction
-	var middle := (parent.position + child.position) * 0.5
-	var radius := parent.stats.body_radius
-	var lobe := radius * 0.72
-	var angle := axis.angle()
-	if progress < 0.65:
-		var pinch := smoothstep(0.0, 0.65, progress)
-		var center := parent.position.lerp(middle, pinch)
-		canvas.draw_set_transform(center, angle, Vector2.ONE)
-		for n in _segment_count:
-			var direction_index := floori(float(n * HIGH_SEGMENTS) / float(_segment_count))
-			var dir := directions[direction_index]
-			var side := 1.0 if dir.x >= 0.0 else -1.0
-			var arc_index := floori(float(n * 2 * HIGH_SEGMENTS) / float(_segment_count)) % HIGH_SEGMENTS
-			var arc := directions[arc_index]
-			var end := side * (Vector2.RIGHT + arc) * lobe
-			outline[n] = (dir * radius).lerp(end, pinch)
-		draw_membrane(canvas, radius, parent.genome.pigmentation)
-		var scale_factor := lerpf(1.0, 0.72, pinch)
-		canvas.draw_set_transform(center - axis * lobe * pinch, parent.state.direction.angle(), Vector2.ONE * scale_factor)
-		draw_contents(canvas, radius)
-		if pinch > 0.001:
-			canvas.draw_set_transform(center + axis * lobe * pinch, child.state.direction.angle(), Vector2.ONE * scale_factor * pinch)
-			other.draw_contents(canvas, radius)
-		canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		if selected_id == parent.state.organism_id or selected_id == child.state.organism_id:
-			canvas.draw_arc(center, radius * (1.65 + 0.4 * pinch), 0.0, TAU, 48, Color("#e8ffff"), 1.2, true)
-	else:
-		var release := smoothstep(0.65, 1.0, progress)
-		var scale_factor := lerpf(0.72, 1.0, release)
-		draw_at(canvas, parent, selected_id == parent.state.organism_id,
-			(middle - axis * lobe).lerp(parent.position, release), scale_factor, release, lod)
+	var bud := smoothstep(0.0, 0.64, progress)
+	var release := smoothstep(0.52, 1.0, progress)
+	var radius := parent.stats.body_radius * display_scale
+	var near_center := parent.position + axis * radius * bud * 0.42
+	var far_center := parent.position + axis * radius * bud * 0.9
+	var left := near_center.lerp(parent.position, release)
+	var right := far_center.lerp(child.position, release)
+	if lod > 0 and bud > 0.02 and release < 0.9:
+		var bridge := parent.genome.pigmentation.lightened(0.28)
+		bridge.a = 0.44 * bud * (1.0 - release)
+		canvas.draw_line(left, right, bridge, radius * (0.70 - release * 0.44), true)
+	draw_at(canvas, parent, selected_id == parent.state.organism_id,
+		left, display_scale * lerpf(1.0 - bud * 0.23, 1.0, release), 1.0, lod)
+	if bud > 0.01:
 		other.draw_at(canvas, child, selected_id == child.state.organism_id,
-			(middle + axis * lobe).lerp(child.position, release), scale_factor, release, lod)
+			right, display_scale * lerpf(0.33 + 0.40 * bud, 1.0, release), 1.0, lod, minf(1.0, bud * 1.7))

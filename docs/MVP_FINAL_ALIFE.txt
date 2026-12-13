@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+seed,mode,seconds,living,births,deaths,max_generation,mean_energy,food_consumed,cpu_ms
+42,full,300.00,9,0,16,0,31.023,4321.084,7340
+42,hidden_default,300.00,9,0,16,0,31.023,4321.084,7307
+42,background,300.00,10,1,16,1,32.970,4226.595,4530
+52,full,300.00,6,1,20,1,59.854,4215.437,7081
+52,hidden_default,300.00,6,1,20,1,59.854,4215.437,7136
+52,background,300.00,11,2,16,1,32.826,4590.650,4560
+123,full,300.00,2,2,25,1,0.000,3719.190,6011
+123,hidden_default,300.00,2,2,25,1,0.000,3719.190,5969
+123,background,300.00,6,1,20,1,1.788,3617.699,3868

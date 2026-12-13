@@ -44,10 +44,13 @@ func show_population(
 	births_card.set_value(str(manager.births))
 	deaths_card.set_value(str(manager.deaths))
 
-	# The current simulation has one founding species.
-	species_card.set_value("1" if population_count > 0 else "0")
+	var active_species := {}
+	for organism: Organism in manager.organisms.values():
+		active_species[organism.state.species_id] = true
+	species_card.set_value(str(active_species.size()))
 
 	# Keep the legacy HUD synchronized temporarily.
+	species.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	species.text = name_text
 	species.tooltip_text = name_text
 
@@ -79,20 +82,20 @@ func show_population(
 
 
 func show_cell(cell: Organism, dividing: bool) -> void:
-	subject.text = "Cell %d   ·   Gen %d" % [cell.state.organism_id, cell.state.generation]
-	var action := "Dividing" if dividing else String(OrganismState.Action.keys()[cell.state.action]).capitalize()
-	detail.text = "%s   ·   Cold %d%%   Heat %d%%   Chemical %d%%" % [action,
+	subject.text = tr("Cell %d   ·   Gen %d") % [cell.state.organism_id, cell.state.generation]
+	var action := tr("action.DIVIDE") if dividing else tr("action." + OrganismState.Action.keys()[cell.state.action])
+	detail.text = tr("%s   ·   Cold %d%%   Heat %d%%   Chemical %d%%") % [action,
 		roundi(cell.phenotype.cold_adaptation * 100), roundi(cell.phenotype.heat_adaptation * 100),
 		roundi(cell.phenotype.chemical_adaptation * 100)]
-	show_meters("Energy   %.1f / %.0f" % [cell.state.energy, cell.stats.max_energy], cell.state.energy / cell.stats.max_energy,
-		"Health   %.1f / %.0f" % [cell.state.health, cell.stats.max_health], cell.state.health / cell.stats.max_health)
+	show_meters(tr("Energy   %.1f / %.0f") % [cell.state.energy, cell.stats.max_energy], cell.state.energy / cell.stats.max_energy,
+		tr("Health   %.1f / %.0f") % [cell.state.health, cell.stats.max_health], cell.state.health / cell.stats.max_health)
 
 
 func show_water(sample: Dictionary) -> void:
 	subject.text = "Water sample"
 	detail.text = "%.1f °C   ·   Toxicity %d%%" % [sample.temperature, roundi(sample.toxicity * 100)]
-	show_meters("Food   %.1f / %.1f" % [sample.food, sample.capacity], sample.food / maxf(sample.capacity, 0.001),
-		"Light   %d%%" % roundi(sample.light * 100), sample.light)
+	show_meters(tr("Food   %.1f / %.1f") % [sample.food, sample.capacity], sample.food / maxf(sample.capacity, 0.001),
+		tr("Light   %d%%") % roundi(sample.light * 100), sample.light)
 
 
 func show_navigation() -> void:

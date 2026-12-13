@@ -16,6 +16,7 @@ func run() -> void:
 					continue
 				var grid := WorldGenerator.generate(seed)
 				var sim := SimulationManager.new(grid,seed)
+				sim.offscreen_biology_enabled = mode != "full"
 				sim.offscreen_update_interval = interval
 				var genome := OrganismGenome.new()
 				for id in TraitCatalog.DATA:

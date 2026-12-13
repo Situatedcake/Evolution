@@ -15,6 +15,9 @@ var starvation_adaptation: float = 0.0
 var light_adaptation: float = 0.0
 var development: Dictionary[String, float] = {}
 var activity: Dictionary[String, float] = {}
+# Whole inherited-compatible trait levels earned during the current lifetime.
+var trait_bonus: Dictionary[String, int] = {}
+var trait_experience: Dictionary[String, float] = {}
 
 
 func expressed_level(id: String) -> float:
@@ -44,7 +47,7 @@ func get_plasticity_factor() -> float:
 	var normalized := inverse_lerp(
 		1.0,
 		10.0,
-		float(genome.get_trait("plasticity"))
+		clampf(float(genome.get_trait("plasticity") + trait_bonus.get("plasticity", 0)), 1.0, 10.0)
 	)
 
 	return lerpf(0.5, 1.5, normalized)
@@ -119,6 +122,8 @@ func adapt(
 		return current
 	target = clampf(target, 0.0, 1.0)
 
+	if current == target:
+		return current
 	var rate: float = RECOVERY_RATE
 
 	if target > current:
@@ -137,6 +142,8 @@ func adapt(
 func reset() -> void:
 	development.clear()
 	activity.clear()
+	trait_bonus.clear()
+	trait_experience.clear()
 	cold_adaptation = 0.0
 	heat_adaptation = 0.0
 	chemical_adaptation = 0.0

@@ -36,11 +36,15 @@ func sync_section(index: int, food: FoodSystem) -> void:
 	var x0 := tile % SIDE * STRIDE
 	@warning_ignore("integer_division")
 	var y0 := tile / SIDE * STRIDE
+	var bacteria := grid.get_food_field(FoodCatalog.BACTERIOPLANKTON)
+	var algae := grid.get_food_field(FoodCatalog.MICROALGAE)
+	var detritus := grid.get_food_field(FoodCatalog.DETRITUS)
 	for y in range(y0, y0 + STRIDE):
 		for x in range(x0, x0 + STRIDE):
 			var i := y * WorldGrid.SIDE + x
-			for c in [0, 1, 3]:
-				sources[c][tile] += grid.get_food_amount(FoodCatalog.IDS[c], i)
+			sources[0][tile] += bacteria.amounts[i]
+			sources[1][tile] += algae.amounts[i]
+			sources[3][tile] += detritus.amounts[i]
 			if food.objects_by_section.has(i):
 				for object_id in food.objects_by_section[i]:
 					sources[2][tile] += food.get_object(object_id).current_mass
