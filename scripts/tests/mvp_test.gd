@@ -147,7 +147,8 @@ func run() -> void:
 	reproducer.state.division_progress = 1.0
 	genetics_manager.step(0.05)
 	assert(genetics_manager.organisms.size() == 2 and genetics_manager.births == 1)
-	assert(genetics_manager.population_limit_hits > 0 and reproducer.state.division_progress == 1.0)
+	assert(genetics_manager.population_limit_hits == 1 and reproducer.state.division_progress == 0.0)
+	assert(reproducer.reproduction_retry_remaining >= 5.0 and not reproducer.can_divide())
 	var manager := SimulationManager.new(WorldGrid.new(), 99)
 	var predator_genome := genome.clone()
 	predator_genome.set_trait_value("size", 8)

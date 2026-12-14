@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+ACTIVE SIMULATION SAMPLE | 47 organisms | 60 frames | 8.01 ms/frame | 124.9 FPS
+RENDER POPULATION | 149 organisms | technical cap 150
+ACTIVE SIMULATION SAMPLE | 149 organisms | 60 frames | 5.07 ms/frame | 197.1 FPS
+RENDER SAMPLE | 60 frames | 5.00 ms/frame | 200.1 FPS
+V25 EXTINCTION AND RESTARTS PASSED
+V25 PERF | 1 150 1 | 134.09 fps 7.458 ms 18.751 p95 911.2 draw | 1.006 actual 0.003 queue 0.000 lost
+V30 PERF DETAIL | 150 @ 1x | 150 → 150 live | 24.364 p99 29.400 max
+V25 PERF | 1 150 2 | 77.53 fps 12.898 ms 23.327 p95 904.8 draw | 2.003 actual 0.029 queue 0.000 lost
+V30 PERF DETAIL | 150 @ 2x | 150 → 148 live | 28.286 p99 28.603 max
+V25 PERF | 1 150 4 | 38.97 fps 25.658 ms 34.102 p95 905.5 draw | 3.297 actual 1.888 queue 0.869 lost
+V30 PERF DETAIL | 150 @ 4x | 147 → 141 live | 44.367 p99 45.607 max
+V25 PERF | 1 150 8 | 38.56 fps 25.931 ms 37.394 p95 900.4 draw | 3.374 actual 1.900 queue 14.476 lost
+V30 PERF DETAIL | 150 @ 8x | 141 → 139 live | 45.078 p99 68.420 max
+V25 PERF | 1 300 1 | 72.05 fps 13.880 ms 34.166 p95 1119.2 draw | 0.991 actual 0.044 queue 0.000 lost
+V30 PERF DETAIL | 300 @ 1x | 300 → 299 live | 36.803 p99 40.768 max
+V25 PERF | 1 300 2 | 31.93 fps 31.318 ms 40.128 p95 1116.0 draw | 1.597 actual 1.802 queue 0.000 lost
+V30 PERF DETAIL | 300 @ 2x | 298 → 291 live | 50.299 p99 52.448 max
+V25 PERF | 1 300 4 | 39.23 fps 25.491 ms 38.270 p95 654.6 draw | 1.961 actual 1.950 queue 6.241 lost
+V30 PERF DETAIL | 300 @ 4x | 291 → 286 live | 47.512 p99 58.998 max
+V25 PERF | 1 300 8 | 43.56 fps 22.957 ms 27.526 p95 463.6 draw | 2.178 actual 1.950 queue 15.985 lost
+V30 PERF DETAIL | 300 @ 8x | 286 → 282 live | 36.074 p99 47.519 max
+V25 PERF | 1 500 1 | 61.16 fps 16.350 ms 38.196 p95 761.8 draw | 0.994 actual 0.034 queue 0.000 lost
+V30 PERF DETAIL | 500 @ 1x | 500 → 500 live | 45.248 p99 45.756 max
+V25 PERF | 1 500 2 | 28.70 fps 34.838 ms 41.456 p95 734.5 draw | 1.435 actual 1.950 queue 1.054 lost
+V30 PERF DETAIL | 500 @ 2x | 496 → 486 live | 47.517 p99 53.879 max
+V25 PERF | 1 500 4 | 29.56 fps 33.825 ms 39.242 p95 677.4 draw | 1.478 actual 1.950 queue 10.199 lost
+V30 PERF DETAIL | 500 @ 4x | 485 → 475 live | 48.839 p99 51.918 max
+V25 PERF | 1 500 8 | 31.05 fps 32.210 ms 38.220 p95 622.4 draw | 1.552 actual 1.950 queue 24.754 lost
+V30 PERF DETAIL | 500 @ 8x | 472 → 466 live | 46.893 p99 50.473 max
+V25 PERF | 1 1000 1 | 13.79 fps 72.508 ms 94.652 p95 1231.1 draw | 0.690 actual 1.950 queue 1.452 lost
+V30 PERF DETAIL | 1000 @ 1x | 1000 → 975 live | 113.677 p99 118.365 max
+V25 PERF | 1 1000 2 | 14.70 fps 68.038 ms 82.631 p95 1048.0 draw | 0.735 actual 1.950 queue 10.240 lost
+V30 PERF DETAIL | 1000 @ 2x | 972 → 951 live | 118.116 p99 123.890 max
+V25 PERF | 1 1000 4 | 16.00 fps 62.493 ms 71.797 p95 854.7 draw | 0.800 actual 1.950 queue 23.723 lost
+V30 PERF DETAIL | 1000 @ 4x | 947 → 932 live | 121.431 p99 124.171 max
+V25 PERF | 1 1000 8 | 16.20 fps 61.713 ms 79.345 p95 762.5 draw | 0.810 actual 1.950 queue 52.637 lost
+V30 PERF DETAIL | 1000 @ 8x | 928 → 916 live | 122.337 p99 130.256 max
+V24 LAYOUT | ru (1280, 720) 125% OK
+V24 LAYOUT | ru (1500, 850) 125% OK
+V24 LAYOUT | ru (1920, 1080) 125% OK
+V24 LAYOUT | ru (2560, 1440) 125% OK
+V24 LAYOUT | en (1280, 720) 125% OK
+V24 LAYOUT | en (1500, 850) 125% OK
+V24 LAYOUT | en (1920, 1080) 125% OK
+V24 LAYOUT | en (2560, 1440) 125% OK
+SIMULATION FLOW TESTS PASSED

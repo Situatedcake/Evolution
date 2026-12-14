@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-13T23:54:55
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_balance_probe.log
+SEED 52: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=67 predator=8 | births=0 deaths=13 F0 mutations=0 attacks=1906 cap_hits=0
+t=120 s | player=41 passive=73 predator=8 | births=29 deaths=20 F1 mutations=4 attacks=1922 cap_hits=0
+t=180 s | player=50 passive=66 predator=12 | births=54 deaths=39 F1 mutations=8 attacks=2830 cap_hits=0
+t=240 s | player=50 passive=56 predator=15 | births=60 deaths=52 F2 mutations=9 attacks=3780 cap_hits=0
+t=300 s | player=64 passive=61 predator=15 | births=86 deaths=59 F2 mutations=11 attacks=4377 cap_hits=0
+t=360 s | player=92 passive=53 predator=18 | births=124 deaths=74 F3 mutations=15 attacks=4837 cap_hits=0
+t=420 s | player=112 passive=39 predator=23 | births=152 deaths=91 F3 mutations=19 attacks=6415 cap_hits=0
+t=480 s | player=155 passive=23 predator=25 | births=202 deaths=112 F3 mutations=29 attacks=7113 cap_hits=0
+t=540 s | player=197 passive=20 predator=31 | births=253 deaths=118 F4 mutations=36 attacks=7772 cap_hits=0
+t=600 s | player=249 passive=15 predator=36 | births=314 deaths=127 F4 mutations=47 attacks=8603 cap_hits=1
+t=660 s | player=254 passive=12 predator=34 | births=324 deaths=137 F5 mutations=49 attacks=8809 cap_hits=75
+t=720 s | player=257 passive=11 predator=32 | births=349 deaths=162 F5 mutations=50 attacks=8809 cap_hits=179
+t=780 s | player=257 passive=10 predator=33 | births=363 deaths=176 F5 mutations=52 attacks=8809 cap_hits=268
+t=840 s | player=254 passive=6 predator=39 | births=409 deaths=223 F6 mutations=57 attacks=8809 cap_hits=365
+t=900 s | player=248 passive=7 predator=43 | births=451 deaths=266 F6 mutations=65 attacks=8809 cap_hits=396
+t=960 s | player=247 passive=6 predator=47 | births=490 deaths=303 F7 mutations=70 attacks=8809 cap_hits=465
+t=1020 s | player=247 passive=5 predator=47 | births=504 deaths=318 F7 mutations=72 attacks=8809 cap_hits=581
+t=1080 s | player=250 passive=5 predator=45 | births=535 deaths=348 F7 mutations=73 attacks=8809 cap_hits=694
+t=1140 s | player=247 passive=7 predator=45 | births=566 deaths=380 F7 mutations=76 attacks=8922 cap_hits=793
+t=1200 s | player=245 passive=5 predator=44 | births=618 deaths=437 F8 mutations=84 attacks=8972 cap_hits=870
+FINAL seed=52 wall_seconds=390.76 alive={ 1: 245, 2: 5, 3: 44 } death_causes={ 4: 65, 3: 42, 2: 22, 5: 276, 1: 32 } births_by_group={ 2: 63, 1: 495, 3: 60 } deaths_by_group={ 2: 138, 3: 24, 1: 275 }
+DETRITUS pending=56.254 released=4220.280 overflow=0.000
+GENOMES group=1 F6 cells=103 chloroplasts=0 mean=3.69 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=1 F7 cells=83 chloroplasts=0 mean=3.50 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=2 F0 cells=1 chloroplasts=1 mean=3.00 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F4 cells=21 chloroplasts=0 mean=5.91 median=6.0 inherited_max=7.1% effective_max=10.0%
+GENOMES group=3 F3 cells=7 chloroplasts=0 mean=6.20 median=6.0 inherited_max=4.3% effective_max=11.4%
+GENOMES group=1 F5 cells=39 chloroplasts=1 mean=3.81 median=4.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=1 F8 cells=18 chloroplasts=0 mean=3.31 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F5 cells=16 chloroplasts=0 mean=5.56 median=6.0 inherited_max=8.8% effective_max=8.8%
+GENOMES group=2 F5 cells=2 chloroplasts=2 mean=3.50 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=2 F6 cells=2 chloroplasts=2 mean=3.45 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=1 F4 cells=2 chloroplasts=0 mean=4.15 median=4.0 inherited_max=0.0% effective_max=0.0%
+DIAGNOSTIC COMPLETE: invariant failures = 0
+Survival and speed metrics are observations, not proof of balanced ecology or rendered FPS.

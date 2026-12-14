@@ -1,0 +1,92 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T01:00:58
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_balance_probe.log
+SEED 123: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=58 predator=8 | births=0 deaths=22 F0 mutations=0 attacks=5342 cap_hits=0
+t=120 s | player=36 passive=57 predator=8 | births=14 deaths=26 F1 mutations=0 attacks=5860 cap_hits=0
+t=180 s | player=49 passive=69 predator=11 | births=46 deaths=30 F1 mutations=5 attacks=6797 cap_hits=0
+t=240 s | player=49 passive=48 predator=13 | births=56 deaths=59 F2 mutations=8 attacks=11796 cap_hits=0
+t=300 s | player=54 passive=35 predator=16 | births=67 deaths=75 F2 mutations=10 attacks=14498 cap_hits=0
+ECOLOGY hunters=68 photosynthetic=35 stalled_now=4 stored_E=8458.32 stocks_mass={ &"bacterioplankton": 2994111.29555252, &"microalgae": 52051.7133646719, &"detritus": 115.355785556254, &"rich_organic_matter": 32359.376714928 } consumed_mass={ &"bacterioplankton": 31748.7242761134, &"microalgae": 1308.50500313896, &"detritus": 50.9615796488837, &"rich_organic_matter": 428.85044504894 } regenerated_algae_E=55.90 detritus_converted=3.51 decayed_mass=1944.01
+t=360 s | player=79 passive=23 predator=18 | births=95 deaths=88 F2 mutations=14 attacks=14996 cap_hits=0
+t=420 s | player=98 passive=20 predator=24 | births=125 deaths=96 F3 mutations=19 attacks=17079 cap_hits=0
+t=480 s | player=143 passive=8 predator=28 | births=176 deaths=110 F4 mutations=27 attacks=19021 cap_hits=0
+t=540 s | player=171 passive=6 predator=35 | births=213 deaths=114 F4 mutations=31 attacks=19049 cap_hits=0
+t=600 s | player=211 passive=3 predator=45 | births=265 deaths=119 F5 mutations=35 attacks=19049 cap_hits=0
+ECOLOGY hunters=249 photosynthetic=3 stalled_now=25 stored_E=20797.55 stocks_mass={ &"bacterioplankton": 2939838.24661851, &"microalgae": 47114.5672647031, &"detritus": 19.7649271658156, &"rich_organic_matter": 31214.083933451 } consumed_mass={ &"bacterioplankton": 86022.7300706012, &"microalgae": 6359.81091241207, &"detritus": 169.19001704331, &"rich_organic_matter": 1574.14322652602 } regenerated_algae_E=398.39 detritus_converted=4.36 decayed_mass=2135.77
+t=660 s | player=241 passive=3 predator=54 | births=318 deaths=133 F5 mutations=40 attacks=22263 cap_hits=18
+t=720 s | player=242 passive=3 predator=55 | births=329 deaths=142 F5 mutations=41 attacks=23896 cap_hits=63
+t=780 s | player=243 passive=1 predator=56 | births=341 deaths=154 F5 mutations=44 attacks=24923 cap_hits=131
+t=840 s | player=238 passive=1 predator=61 | births=369 deaths=182 F6 mutations=46 attacks=25717 cap_hits=178
+t=900 s | player=225 passive=1 predator=72 | births=407 deaths=222 F6 mutations=52 attacks=27651 cap_hits=208
+ECOLOGY hunters=288 photosynthetic=3 stalled_now=18 stored_E=23886.05 stocks_mass={ &"bacterioplankton": 2837384.58952979, &"microalgae": 43245.6339883637, &"detritus": 20.9629925691988, &"rich_organic_matter": 30806.9854378593 } consumed_mass={ &"bacterioplankton": 188481.605114113, &"microalgae": 10332.6034454486, &"detritus": 877.032584237589, &"rich_organic_matter": 1981.40812996122 } regenerated_algae_E=709.97 detritus_converted=10.22 decayed_mass=2182.59
+t=960 s | player=189 passive=1 predator=88 | births=459 deaths=294 F6 mutations=59 attacks=29862 cap_hits=208
+t=1020 s | player=192 passive=1 predator=106 | births=518 deaths=332 F7 mutations=68 attacks=32555 cap_hits=216
+t=1080 s | player=192 passive=1 predator=107 | births=529 deaths=342 F7 mutations=70 attacks=33624 cap_hits=261
+t=1140 s | player=189 passive=1 predator=110 | births=543 deaths=356 F7 mutations=73 attacks=34796 cap_hits=316
+t=1200 s | player=188 passive=1 predator=111 | births=570 deaths=383 F8 mutations=76 attacks=35692 cap_hits=360
+ECOLOGY hunters=290 photosynthetic=1 stalled_now=26 stored_E=24531.36 stocks_mass={ &"bacterioplankton": 2721137.12267958, &"microalgae": 41152.7920008488, &"detritus": 16.0351086296141, &"rich_organic_matter": 29787.3896495317 } consumed_mass={ &"bacterioplankton": 304749.265765019, &"microalgae": 12554.8224443859, &"detritus": 1969.46030285898, &"rich_organic_matter": 3001.17710774155 } regenerated_algae_E=1098.11 detritus_converted=30.96 decayed_mass=2230.88
+t=1260 s | player=170 passive=0 predator=121 | births=614 deaths=436 F8 mutations=79 attacks=35710 cap_hits=382
+t=1320 s | player=168 passive=0 predator=131 | births=666 deaths=480 F9 mutations=87 attacks=36540 cap_hits=392
+t=1380 s | player=163 passive=0 predator=136 | births=684 deaths=498 F9 mutations=88 attacks=36540 cap_hits=425
+t=1440 s | player=167 passive=0 predator=132 | births=712 deaths=526 F9 mutations=91 attacks=36812 cap_hits=456
+t=1500 s | player=153 passive=0 predator=146 | births=751 deaths=565 F9 mutations=95 attacks=37444 cap_hits=492
+ECOLOGY hunters=293 photosynthetic=1 stalled_now=23 stored_E=26671.57 stocks_mass={ &"bacterioplankton": 2593142.11000179, &"microalgae": 38843.5144658424, &"detritus": 60.5337100476027, &"rich_organic_matter": 28842.238205426 } consumed_mass={ &"bacterioplankton": 432778.68707035, &"microalgae": 15002.6859514377, &"detritus": 2659.93694453027, &"rich_organic_matter": 3946.49328462181 } regenerated_algae_E=1513.86 detritus_converted=65.93 decayed_mass=2308.38
+t=1560 s | player=152 passive=0 predator=148 | births=787 deaths=600 F10 mutations=97 attacks=37860 cap_hits=515
+t=1620 s | player=140 passive=0 predator=159 | births=825 deaths=639 F10 mutations=102 attacks=37860 cap_hits=545
+t=1680 s | player=129 passive=0 predator=171 | births=846 deaths=659 F11 mutations=106 attacks=38107 cap_hits=582
+t=1740 s | player=42 passive=0 predator=193 | births=879 deaths=757 F11 mutations=107 attacks=38107 cap_hits=597
+t=1800 s | player=43 passive=0 predator=201 | births=928 deaths=797 F11 mutations=114 attacks=38107 cap_hits=597
+ECOLOGY hunters=240 photosynthetic=0 stalled_now=6 stored_E=25580.15 stocks_mass={ &"bacterioplankton": 2466697.40670822, &"microalgae": 35708.5637855101, &"detritus": 20.558364385739, &"rich_organic_matter": 27522.7851843154 } consumed_mass={ &"bacterioplankton": 559263.474923168, &"microalgae": 18347.938282449, &"detritus": 3396.0459636027, &"rich_organic_matter": 5266.43489805272 } regenerated_algae_E=2144.77 detritus_converted=107.88 decayed_mass=2459.63
+t=1860 s | player=49 passive=0 predator=201 | births=964 deaths=827 F12 mutations=114 attacks=38107 cap_hits=597
+t=1920 s | player=54 passive=0 predator=209 | births=1002 deaths=852 F12 mutations=118 attacks=38107 cap_hits=597
+t=1980 s | player=42 passive=0 predator=184 | births=1028 deaths=915 F12 mutations=120 attacks=38540 cap_hits=597
+t=2040 s | player=6 passive=0 predator=180 | births=1049 deaths=976 F12 mutations=122 attacks=38540 cap_hits=597
+t=2100 s | player=2 passive=0 predator=174 | births=1074 deaths=1011 F12 mutations=126 attacks=38540 cap_hits=597
+ECOLOGY hunters=174 photosynthetic=1 stalled_now=10 stored_E=18791.56 stocks_mass={ &"bacterioplankton": 2368103.80794053, &"microalgae": 32679.5162038701, &"detritus": 5.85362795682158, &"rich_organic_matter": 26254.3272662514 } consumed_mass={ &"bacterioplankton": 657863.108360327, &"microalgae": 21594.645155646, &"detritus": 3630.41292018187, &"rich_organic_matter": 6535.05488377118 } regenerated_algae_E=2797.75 detritus_converted=114.49 decayed_mass=2509.72
+t=2160 s | player=0 passive=0 predator=197 | births=1112 deaths=1028 F12 mutations=131 attacks=38540 cap_hits=597
+t=2220 s | player=0 passive=0 predator=197 | births=1134 deaths=1050 F12 mutations=137 attacks=38540 cap_hits=597
+t=2280 s | player=0 passive=0 predator=229 | births=1178 deaths=1062 F12 mutations=139 attacks=38540 cap_hits=597
+t=2340 s | player=0 passive=0 predator=245 | births=1218 deaths=1086 F12 mutations=144 attacks=38540 cap_hits=597
+t=2400 s | player=0 passive=0 predator=267 | births=1267 deaths=1113 F13 mutations=153 attacks=38540 cap_hits=597
+ECOLOGY hunters=267 photosynthetic=6 stalled_now=8 stored_E=27610.05 stocks_mass={ &"bacterioplankton": 2237013.39899185, &"microalgae": 29122.661184107, &"detritus": 8.92980431602336, &"rich_organic_matter": 25615.1667780312 } consumed_mass={ &"bacterioplankton": 788954.780914287, &"microalgae": 25362.8525565148, &"detritus": 3676.12617074258, &"rich_organic_matter": 7174.21537199136 } regenerated_algae_E=3431.81 detritus_converted=115.63 decayed_mass=2517.89
+t=2460 s | player=0 passive=0 predator=281 | births=1310 deaths=1142 F13 mutations=158 attacks=38540 cap_hits=597
+t=2520 s | player=0 passive=0 predator=284 | births=1351 deaths=1180 F14 mutations=163 attacks=38540 cap_hits=597
+t=2580 s | player=0 passive=0 predator=284 | births=1380 deaths=1209 F14 mutations=167 attacks=38540 cap_hits=597
+t=2640 s | player=0 passive=0 predator=240 | births=1396 deaths=1269 F14 mutations=170 attacks=38540 cap_hits=597
+t=2700 s | player=0 passive=0 predator=161 | births=1423 deaths=1375 F14 mutations=174 attacks=38540 cap_hits=597
+ECOLOGY hunters=161 photosynthetic=12 stalled_now=10 stored_E=13981.18 stocks_mass={ &"bacterioplankton": 2119975.01016093, &"microalgae": 26138.683487542, &"detritus": 8.92961599340197, &"rich_organic_matter": 24720.1183579249 } consumed_mass={ &"bacterioplankton": 905999.300691333, &"microalgae": 28527.5431793557, &"detritus": 3797.27493322842, &"rich_organic_matter": 8069.26379209772 } regenerated_algae_E=3973.95 detritus_converted=121.64 decayed_mass=2545.03
+t=2760 s | player=0 passive=0 predator=145 | births=1440 deaths=1408 F15 mutations=177 attacks=38540 cap_hits=597
+t=2820 s | player=0 passive=0 predator=159 | births=1468 deaths=1422 F15 mutations=178 attacks=38540 cap_hits=597
+t=2880 s | player=0 passive=0 predator=144 | births=1475 deaths=1444 F16 mutations=180 attacks=38540 cap_hits=597
+t=2940 s | player=0 passive=0 predator=131 | births=1484 deaths=1466 F17 mutations=182 attacks=38540 cap_hits=597
+t=3000 s | player=0 passive=0 predator=61 | births=1492 deaths=1544 F17 mutations=183 attacks=38540 cap_hits=597
+ECOLOGY hunters=61 photosynthetic=3 stalled_now=2 stored_E=5696.08 stocks_mass={ &"bacterioplankton": 2059570.60817949, &"microalgae": 25810.9340990745, &"detritus": 30.5554670720594, &"rich_organic_matter": 24406.3403520331 } consumed_mass={ &"bacterioplankton": 966412.782634196, &"microalgae": 29045.7273137522, &"detritus": 3878.71866492818, &"rich_organic_matter": 8383.04179798955 } regenerated_algae_E=4545.26 detritus_converted=130.64 decayed_mass=2593.71
+t=3060 s | player=0 passive=0 predator=52 | births=1494 deaths=1555 F17 mutations=183 attacks=38540 cap_hits=597
+t=3120 s | player=0 passive=0 predator=55 | births=1504 deaths=1562 F18 mutations=184 attacks=38540 cap_hits=597
+t=3180 s | player=0 passive=0 predator=66 | births=1519 deaths=1566 F18 mutations=184 attacks=38540 cap_hits=597
+t=3240 s | player=0 passive=0 predator=68 | births=1526 deaths=1571 F19 mutations=185 attacks=38540 cap_hits=597
+t=3300 s | player=0 passive=0 predator=80 | births=1544 deaths=1577 F20 mutations=186 attacks=38540 cap_hits=597
+ECOLOGY hunters=80 photosynthetic=16 stalled_now=4 stored_E=7856.86 stocks_mass={ &"bacterioplankton": 2021811.99817029, &"microalgae": 25879.9006116856, &"detritus": 1.31949616922066, &"rich_organic_matter": 23637.7230319483 } consumed_mass={ &"bacterioplankton": 1004182.37262501, &"microalgae": 29280.1021341747, &"detritus": 3965.74553293853, &"rich_organic_matter": 9151.65911807423 } regenerated_algae_E=5455.28 detritus_converted=141.58 decayed_mass=2627.07
+t=3360 s | player=0 passive=0 predator=77 | births=1552 deaths=1588 F20 mutations=186 attacks=38540 cap_hits=597
+t=3420 s | player=0 passive=0 predator=83 | births=1571 deaths=1601 F21 mutations=189 attacks=38540 cap_hits=597
+t=3480 s | player=0 passive=0 predator=78 | births=1574 deaths=1609 F21 mutations=190 attacks=38540 cap_hits=597
+t=3540 s | player=0 passive=0 predator=82 | births=1582 deaths=1613 F22 mutations=190 attacks=38540 cap_hits=597
+t=3600 s | player=0 passive=0 predator=75 | births=1585 deaths=1623 F22 mutations=190 attacks=38540 cap_hits=597
+ECOLOGY hunters=75 photosynthetic=19 stalled_now=0 stored_E=3998.43 stocks_mass={ &"bacterioplankton": 1983867.95637208, &"microalgae": 25982.6687668255, &"detritus": 1.26618468004745, &"rich_organic_matter": 23417.9881155209 } consumed_mass={ &"bacterioplankton": 1042127.68182883, &"microalgae": 29615.7684274068, &"detritus": 4027.74401457949, &"rich_organic_matter": 9371.55455617827 } regenerated_algae_E=6770.58 detritus_converted=143.45 decayed_mass=2633.10
+FINAL seed=123 wall_seconds=1571.33 alive={ 1: 0, 2: 0, 3: 75 } death_causes={ 4: 172, 3: 167, 1: 740, 2: 182, 5: 362 } births_by_group={ 1: 615, 2: 34, 3: 936 } deaths_by_group={ 2: 114, 1: 640, 3: 869 }
+DETRITUS pending=0.000 released=4788.985 overflow=0.000
+GENOMES group=3 F16 cells=17 chloroplasts=11 mean=8.15 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F15 cells=3 chloroplasts=0 mean=8.13 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F13 cells=2 chloroplasts=0 mean=8.40 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F21 cells=25 chloroplasts=0 mean=7.82 median=9.0 inherited_max=0.4% effective_max=0.4%
+GENOMES group=3 F10 cells=2 chloroplasts=0 mean=8.15 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F20 cells=2 chloroplasts=0 mean=8.00 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F17 cells=9 chloroplasts=8 mean=8.04 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F22 cells=10 chloroplasts=0 mean=7.67 median=9.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F14 cells=5 chloroplasts=0 mean=8.40 median=9.0 inherited_max=0.0% effective_max=0.0%
+BALANCE WARNING: one or more groups extinct; no artificial respawn applied
+DIAGNOSTIC COMPLETE: invariant failures = 0
+Survival and speed metrics are observations, not proof of balanced ecology or rendered FPS.

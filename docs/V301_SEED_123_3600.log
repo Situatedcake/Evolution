@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T00:57:59
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_balance_probe.log
+SEED 123: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=64 predator=8 | births=0 deaths=16 F0 mutations=0 attacks=2543 cap_hits=0
+t=120 s | player=31 passive=71 predator=8 | births=14 deaths=17 F1 mutations=0 attacks=2543 cap_hits=0
+t=180 s | player=49 passive=73 predator=12 | births=53 deaths=32 F1 mutations=5 attacks=4624 cap_hits=0
+t=240 s | player=47 passive=55 predator=15 | births=63 deaths=59 F2 mutations=7 attacks=7654 cap_hits=0
+t=300 s | player=55 passive=53 predator=16 | births=82 deaths=71 F2 mutations=8 attacks=8281 cap_hits=0
+t=360 s | player=66 passive=35 predator=23 | births=111 deaths=100 F2 mutations=10 attacks=11074 cap_hits=0
+t=420 s | player=91 passive=22 predator=30 | births=143 deaths=113 F3 mutations=13 attacks=12360 cap_hits=0
+t=480 s | player=114 passive=21 predator=30 | births=173 deaths=121 F3 mutations=15 attacks=12496 cap_hits=0
+t=540 s | player=148 passive=23 predator=42 | births=224 deaths=124 F4 mutations=20 attacks=12496 cap_hits=0
+t=600 s | player=197 passive=20 predator=56 | births=289 deaths=129 F4 mutations=28 attacks=12650 cap_hits=0
+t=660 s | player=223 passive=16 predator=60 | births=321 deaths=135 F4 mutations=29 attacks=12650 cap_hits=16

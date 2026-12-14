@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T11:09:25
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/Evolution/world_configuration_test.log
+STAGE 1: configuration validation
+PASS: Demo preset: 47 cells, seed 52
+PASS: Standard preset: 113 cells
+PASS: Cannibalism off in preset 0
+PASS: Cannibalism off in preset 1
+PASS: Cannibalism off in preset 2
+PASS: Cannibalism off in preset 3
+PASS: Older configurations without cannibalism remain valid
+PASS: Reject non-boolean cannibalism setting
+PASS: Reject population overflow
+PASS: Reject negative seed
+PASS: Reject unsupported limit
+STAGE 2: session and genome
+PASS: Valid 30-point genome
+PASS: Start configured session
+PASS: Session population limit
+PASS: Session stores independent configuration
+PASS: Invalid session rejected
+PASS: Invalid session preserves previous settings
+STAGE 3: generating world
+PASS: World generated
+PASS: Bacteria field available
+PASS: Normal food preserves initial stocks
+PASS: Low food = 65%, stocks within capacity
+STAGE 4: creating population
+PASS: World setting reaches the simulation manager
+PASS: Manager limit = 300
+PASS: Initial population = 113 (actual 113)
+PASS: Group counts: { 1: 25, 2: 80, 3: 8 }
+STAGE 5: population cap
+PASS: Population capped at 300 (actual 300)
+STAGE 6: session cleanup and legacy mode
+PASS: Session cleared
+PASS: Legacy session starts
+PASS: Legacy configuration remains empty
+RESULT: 29 passed / 0 failed
+WORLD CONFIGURATION TEST PASSED

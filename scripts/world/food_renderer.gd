@@ -15,6 +15,7 @@ var world_seed := 0
 var quality_level := 2
 var _organic_outlines: Dictionary[int, PackedVector2Array] = {}
 var _organic_shapes: Dictionary[int, PackedVector2Array] = {}
+var _detritus_origins: Dictionary[int, Vector2] = {}
 var _multimesh_by_type: Dictionary[StringName, MultiMesh] = {}
 var _detail_level := -1
 var _visible_particle_count := 0
@@ -45,14 +46,23 @@ func _make_particle_texture(variant: int) -> ImageTexture:
 				0:
 					shape = Vector2(offset.x * 1.05, offset.y * 1.05).length()
 				1:
-					shape = Vector2(offset.x * 0.72, offset.y * 1.35).length()
+					shape = minf(Vector2((offset.x + 0.25) * 1.7, offset.y * 1.45).length(),
+						minf(Vector2((offset.x - 0.36) * 1.9, (offset.y + 0.20) * 1.65).length(),
+						Vector2((offset.x - 0.18) * 1.9, (offset.y - 0.38) * 1.7).length()))
 				2:
 					var angle := atan2(offset.y, offset.x)
 					shape *= 0.82 + 0.12 * sin(angle * 3.0) + 0.06 * cos(angle * 5.0)
 				3:
-					shape = Vector2(offset.x * 0.9, offset.y * 0.62).length()
+					var a := atan2(offset.y, offset.x)
+					shape = offset.length() / (0.78 + sin(a * 5.0) * 0.12 + cos(a * 3.0) * 0.10)
 			var alpha := 1.0 - smoothstep(0.66, 1.0, shape)
-			image.set_pixel(x, y, Color(1.0, 1.0, 1.0, alpha))
+			var tone := 1.0
+			if variant == 1 or variant == 3:
+				tone = clampf(0.82 - offset.y * 0.19 + sin(offset.x * 19.0 + offset.y * 7.0) * 0.10, 0.52, 1.0)
+			if variant == 3:
+				# Dark fractures, not a second resource or a simulated corpse.
+				alpha *= 0.55 if absf(offset.y - offset.x * 0.44 + 0.13) < 0.075 else 1.0
+			image.set_pixel(x, y, Color(tone, tone, tone, alpha))
 	return ImageTexture.create_from_image(image)
 
 
@@ -147,6 +157,8 @@ func _store_cell_points(index: int, detail: int) -> void:
 	for id in FoodCatalog.grid_ids():
 		var definition := FoodCatalog.get_definition(id)
 		var amount := grid.get_food_amount(id, index)
+		if id == FoodCatalog.DETRITUS and amount <= 0.0:
+			_detritus_origins.erase(index)
 		var count := _particle_count(amount, definition, detail)
 		var points: Array = points_by_type.get(id, [])
 		points.clear()
@@ -266,19 +278,53 @@ func _shift_visible_cache(limits: Rect2i, detail: int) -> void:
 
 func _set_instance(multimesh: MultiMesh, instance: int, point: Vector2,
 		definition: FoodDefinition) -> void:
-	var size := definition.visual_size
+	var particle_size := definition.visual_size
+	var tint := definition.visual_color
+	if definition.id == FoodCatalog.DETRITUS:
+		particle_size = detritus_visual_size(grid.get_food_amount_at(definition.id, point))
+		tint = Color(0.85, 0.68, 0.44, 0.88)
+		tint.a *= clampf(grid.get_food_amount_at(definition.id, point) / 2.0, 0.0, 1.0)
+	elif definition.id == FoodCatalog.MICROALGAE:
+		particle_size *= 1.7
 	multimesh.set_instance_transform_2d(instance,
-		Transform2D(Vector2.RIGHT * size, Vector2.DOWN * size, point))
-	multimesh.set_instance_color(instance, definition.visual_color)
+		Transform2D(Vector2.RIGHT * particle_size, Vector2.DOWN * particle_size, point))
+	multimesh.set_instance_color(instance, tint)
+
+
+static func detritus_visual_size(amount: float) -> float:
+	return clampf(3.0 + sqrt(maxf(0.0, amount)) * 1.45, 3.0, 18.0)
 
 
 func _particle_count(amount: float, definition: FoodDefinition, detail: int) -> int:
 	var maximum := 4 if detail == 2 else 2 if detail == 1 else 1
 	var per_particle := 11.0 / maxf(definition.visual_density, 0.05)
+	if definition.id == FoodCatalog.MICROALGAE:
+		per_particle = 9.0
+	elif definition.id == FoodCatalog.DETRITUS:
+		per_particle = 12.0
 	return mini(maximum, ceili(amount / per_particle))
 
 
+func remember_detritus_origin(point: Vector2, mass: float) -> void:
+	if grid != null and mass > 0.0:
+		_detritus_origins[grid.index_at(point)] = point
+
+
 func _particle_position(index: int, particle: int, id: StringName) -> Vector2:
+	if id == FoodCatalog.DETRITUS and particle == 0 and _detritus_origins.has(index):
+		return _detritus_origins[index]
+	# Keep algae particles visibly clustered in a section instead of uniform scatter.
+	if id == FoodCatalog.MICROALGAE:
+		var section_x := index % WorldGrid.SIDE
+		var section_y := floori(float(index) / WorldGrid.SIDE)
+		var phase := fposmod(float(index) * 0.618 + float(world_seed) * 0.137, TAU)
+		var cell_noise := float(index) * 127.1 + float(world_seed) * 31.7
+		var center := Vector2(
+			0.19 + 0.62 * fposmod(sin(cell_noise) * 43758.5453, 1.0),
+			0.19 + 0.62 * fposmod(sin(cell_noise + 42.8) * 15473.271, 1.0))
+		var jitter := Vector2.from_angle(phase + particle * 2.4) * (0.035 + 0.031 * particle)
+		var local := (center + jitter).clamp(Vector2.ONE * 0.05, Vector2.ONE * 0.95)
+		return (Vector2(section_x, section_y) + local) * grid.cell_size
 	var type_seed := float(FoodCatalog.IDS.find(id) + 1) * 97.17
 	var seed_value := float(index) * 127.1 + float(particle) * 311.7 + float(world_seed) * 74.7 + type_seed
 	var horizontal := fposmod(sin(seed_value) * 43758.5453, 1.0)
@@ -313,7 +359,10 @@ func _draw() -> void:
 			_prepare_organic_shape(key)
 			var phase := float(posmod(object.id * 37, 360)) * PI / 180.0
 			draw_set_transform(object.position, phase, Vector2.ONE * radius)
-			draw_colored_polygon(_organic_shapes[key], tint)
+			draw_colored_polygon(_organic_shapes[key], tint.darkened(0.20))
+			if quality_level > 0:
+				draw_circle(Vector2(-0.15, -0.15), 0.46, tint.lightened(0.12))
+				draw_circle(Vector2(0.22, 0.21), 0.20, tint.darkened(0.35))
 			if radius * camera.zoom.x >= 2.0:
 				draw_polyline(_organic_outlines[key], Color(1.0, 0.83, 0.62, tint.a), 1.0 / radius, true)
 		draw_set_transform(Vector2.ZERO)

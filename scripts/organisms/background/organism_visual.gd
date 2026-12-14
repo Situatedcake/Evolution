@@ -34,6 +34,13 @@ const DETAIL_CYTOPLASM_SHADER = preload("res://assets/shaders/cytoplasm_detail.g
 @export var pseudopodia_speed: float = 0.8
 @export var pseudopodia_turn_speed: float = 1.5
 
+@export_group("Detailed Structures")
+@export var detailed_structures: bool = false
+var pseudopodia_level: int = 1
+var flagella_level: int = 0
+var cilia_level: int = 0
+var protective_shell_level: int = 0
+
 @export_group("Activity")
 @export var activity_transition_speed: float = 2.0
 @export var resting_deformation: float = 0.25
@@ -58,6 +65,7 @@ var _last_highlight_opacity: float = -1.0
 
 var _original_cytoplasm_material: Material
 var _detail_cytoplasm_material: ShaderMaterial
+var _structure_drawn: bool = false
 
 func _ready() -> void:
 	_original_cytoplasm_material = cytoplasm.material
@@ -242,6 +250,7 @@ func update_shape() -> void:
 			current_radius += (
 				forward_weight
 				* pseudopodia_length
+				* (0.75 + 0.15 * float(pseudopodia_level) if detailed_structures else 1.0)
 				* pulse
 				* clampf(current_activity, 0.0, 1.5)
 			)
@@ -254,6 +263,8 @@ func update_shape() -> void:
 	membrane.default_color = membrane_color
 	_update_membrane_details()
 	_update_cytoplasm_details()
+	if detailed_structures or _structure_drawn:
+		queue_redraw()
 
 
 func set_movement_direction(
@@ -297,3 +308,83 @@ func set_activity(target_activity: float, delta: float) -> void:
 		target_activity,
 		weight
 	)
+
+
+# Read-only projection of actual structural levels; never changes the genome.
+func set_visual_genome(source: OrganismGenome) -> void:
+	pseudopodia_level = clampi(source.get_structure_level("pseudopodia"), 0, 5)
+	pseudopodia_enabled = pseudopodia_level > 0
+	flagella_level = clampi(source.get_structure_level("flagella"), 0, 5)
+	cilia_level = clampi(source.get_structure_level("cilia"), 0, 5)
+	protective_shell_level = clampi(source.get_structure_level("protective_shell"), 0, 5)
+	var organelles = $Organelles
+	organelles.chloroplast_level = clampi(source.get_structure_level("chloroplasts"), 0, 5)
+	organelles.photoreceptor_level = clampi(source.get_structure_level("photoreceptor"), 0, 5)
+	update_shape()
+	organelles.queue_redraw()
+
+
+# Conservative interior radius, sampled from the actual deforming contour.
+func get_inner_limit(angle: float, margin: float) -> float:
+	if _points.is_empty():
+		return maxf(0.0, radius - margin)
+	var f := fposmod(angle, TAU) / TAU * float(_points.size())
+	var i := floori(f) % _points.size()
+	var j := (i + 1) % _points.size()
+	return maxf(0.0, minf(_points[i].length(), _points[j].length()) - margin - membrane_width * 0.5)
+
+
+# These primitives are behind the cytoplasm and are only used by the detailed visual.
+func _draw() -> void:
+	_structure_drawn = detailed_structures
+	if not detailed_structures or _points.is_empty():
+		return
+	if protective_shell_level > 0:
+		_draw_shell()
+	if cilia_level > 0:
+		_draw_cilia()
+	if flagella_level > 0:
+		_draw_flagellum()
+
+
+func _draw_shell() -> void:
+	var outer := PackedVector2Array()
+	var inner := PackedVector2Array()
+	var offset := 2.0 + float(protective_shell_level) * 0.85
+	for p in _points:
+		var direction := p.normalized()
+		outer.append(p + direction * offset)
+		inner.append(p + direction * offset * 0.48)
+	outer.append(outer[0])
+	inner.append(inner[0])
+	draw_polyline(inner, Color(0.35, 0.59, 0.65, 0.65), 1.4 + float(protective_shell_level) * 0.32, true)
+	draw_polyline(outer, Color(0.73, 0.89, 0.88, 0.85), 1.0 + float(protective_shell_level) * 0.18, true)
+
+
+func _draw_cilia() -> void:
+	var count := 12 + cilia_level * 8
+	var length := 3.5 + float(cilia_level) * 1.1
+	var shell_offset := 0.0 if protective_shell_level == 0 else 2.0 + float(protective_shell_level) * 0.85
+	for i in range(count):
+		var index := int(float(i) / float(count) * _points.size()) % _points.size()
+		var p := _points[index]
+		var direction := p.normalized()
+		var tangent := direction.orthogonal()
+		var wave := sin(elapsed_time * 6.0 - float(i) * 0.43)
+		var root := p + direction * shell_offset
+		var middle := root + direction * length * 0.53 + tangent * wave * length * 0.22
+		var tip := root + direction * length + tangent * (0.27 + wave * 0.38) * length
+		draw_polyline(PackedVector2Array([root, middle, tip]), Color(0.76, 0.95, 0.87, 0.77), 0.62, true)
+
+
+func _draw_flagellum() -> void:
+	var index := floori(float(_points.size()) * 0.5)
+	var root := _points[index]
+	var length := 22.0 + float(flagella_level) * 8.0
+	var curve := PackedVector2Array()
+	for i in range(33):
+		var t := float(i) / 32.0
+		var wave := sin(t * TAU * 1.1 - elapsed_time * 5.2) * (2.0 + float(flagella_level)) * t
+		curve.append(root + Vector2(-length * t, wave))
+	draw_polyline(curve, Color(0.33, 0.59, 0.53, 0.78), 1.7, true)
+	draw_polyline(curve, Color(0.78, 0.95, 0.83, 0.92), 0.75, true)

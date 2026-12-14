@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-13T23:50:28
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_balance_probe.log
+SEED 52: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=67 predator=8 | births=0 deaths=13 F0 mutations=0 attacks=1882 cap_hits=0
+t=120 s | player=37 passive=70 predator=8 | births=21 deaths=19 F1 mutations=1 attacks=1882 cap_hits=0
+t=180 s | player=50 passive=65 predator=13 | births=51 deaths=36 F1 mutations=6 attacks=2669 cap_hits=0
+t=240 s | player=52 passive=44 predator=14 | births=58 deaths=61 F2 mutations=9 attacks=5482 cap_hits=0
+t=300 s | player=64 passive=42 predator=15 | births=78 deaths=70 F2 mutations=14 attacks=6388 cap_hits=0
+t=360 s | player=86 passive=30 predator=18 | births=109 deaths=88 F3 mutations=16 attacks=7227 cap_hits=0
+t=420 s | player=108 passive=26 predator=21 | births=140 deaths=98 F3 mutations=21 attacks=7909 cap_hits=0
+t=480 s | player=149 passive=22 predator=23 | births=188 deaths=107 F3 mutations=30 attacks=8720 cap_hits=0
+t=540 s | player=191 passive=22 predator=26 | births=238 deaths=112 F4 mutations=34 attacks=9088 cap_hits=0
+t=600 s | player=250 passive=17 predator=33 | births=309 deaths=122 F5 mutations=43 attacks=10031 cap_hits=3
+FINAL seed=52 wall_seconds=120.50 alive={ 1: 250, 2: 17, 3: 33 } death_causes={ 4: 72, 3: 17, 2: 13, 5: 14, 1: 6 } births_by_group={ 1: 230, 2: 52, 3: 27 } deaths_by_group={ 2: 115, 3: 2, 1: 5 }
+SEED 123: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=65 predator=8 | births=0 deaths=15 F0 mutations=0 attacks=2281 cap_hits=0
+t=120 s | player=35 passive=80 predator=8 | births=28 deaths=18 F1 mutations=6 attacks=2562 cap_hits=0
+t=180 s | player=50 passive=66 predator=14 | births=63 deaths=46 F1 mutations=11 attacks=5809 cap_hits=0
+t=240 s | player=48 passive=46 predator=15 | births=66 deaths=70 F1 mutations=12 attacks=7869 cap_hits=0
+t=300 s | player=62 passive=57 predator=16 | births=95 deaths=73 F2 mutations=14 attacks=8800 cap_hits=0
+t=360 s | player=85 passive=24 predator=21 | births=126 deaths=109 F2 mutations=16 attacks=12384 cap_hits=0
+t=420 s | player=109 passive=16 predator=23 | births=153 deaths=118 F3 mutations=18 attacks=13392 cap_hits=0
+t=480 s | player=155 passive=14 predator=26 | births=205 deaths=123 F3 mutations=26 attacks=13436 cap_hits=0
+t=540 s | player=185 passive=13 predator=28 | births=239 deaths=126 F4 mutations=27 attacks=13436 cap_hits=0
+t=600 s | player=257 passive=12 predator=31 | births=319 deaths=132 F5 mutations=35 attacks=14260 cap_hits=12
+FINAL seed=123 wall_seconds=112.40 alive={ 1: 257, 2: 12, 3: 31 } death_causes={ 4: 97, 3: 13, 2: 5, 1: 4, 5: 13 } births_by_group={ 1: 237, 2: 59, 3: 23 } deaths_by_group={ 2: 127, 1: 5 }
+SEED 2026: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=71 predator=8 | births=0 deaths=9 F0 mutations=0 attacks=1434 cap_hits=0
+t=120 s | player=40 passive=85 predator=8 | births=34 deaths=14 F1 mutations=5 attacks=1448 cap_hits=0
+t=180 s | player=49 passive=85 predator=15 | births=69 deaths=33 F1 mutations=16 attacks=3813 cap_hits=0
+t=240 s | player=67 passive=71 predator=15 | births=92 deaths=52 F2 mutations=18 attacks=5210 cap_hits=0
+t=300 s | player=85 passive=75 predator=14 | births=126 deaths=65 F2 mutations=20 attacks=5589 cap_hits=0
+t=360 s | player=119 passive=52 predator=22 | births=173 deaths=93 F3 mutations=26 attacks=8931 cap_hits=0
+t=420 s | player=161 passive=49 predator=24 | births=227 deaths=106 F3 mutations=37 attacks=10259 cap_hits=0
+t=480 s | player=210 passive=35 predator=26 | births=282 deaths=124 F4 mutations=46 attacks=11614 cap_hits=0
+t=540 s | player=250 passive=20 predator=30 | births=329 deaths=142 F4 mutations=51 attacks=14131 cap_hits=53
+t=600 s | player=253 passive=17 predator=30 | births=332 deaths=145 F4 mutations=51 attacks=14131 cap_hits=146
+FINAL seed=2026 wall_seconds=167.69 alive={ 1: 253, 2: 17, 3: 30 } death_causes={ 4: 94, 3: 25, 2: 7, 1: 2, 5: 17 } births_by_group={ 1: 228, 2: 79, 3: 25 } deaths_by_group={ 2: 142, 3: 3 }
+DIAGNOSTIC COMPLETE: invariant failures = 0
+Survival and speed metrics are observations, not proof of balanced ecology or rendered FPS.

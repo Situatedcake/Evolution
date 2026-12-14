@@ -32,14 +32,15 @@ func prepare(source: OrganismGenome, stats: OrganismStats, species: int) -> void
 		source.get_structure_level("pseudopodia"), source.get_structure_level("cilia"),
 		source.get_structure_level("protective_shell"), source.get_structure_level("photoreceptor"),
 		source.get_structure_level("chloroplasts"), roundi(stats.trait_factor("metabolism") * 2.0),
-		roundi(stats.trait_factor("feeding_efficiency") * 3.0),
+		roundi(stats.trait_factor("feeding_efficiency") * 3.0), clampi(species, 1, 3),
 	])
 	if style != next_style:
 		style = next_style
 		frames = [null, null, null, null]
 	genome = source
-	var pigment := source.pigmentation.lerp(GROUP_TINTS.get(species, BASE_GROUP_TINT), 0.32)
-	tint = Color.WHITE.lerp(pigment.lightened(0.13), 0.65)
+	var pigment := source.pigmentation
+	# The atlas now owns the group palette. Preserve a small individual tint.
+	tint = Color.WHITE.lerp(pigment.lightened(0.25), 0.12)
 
 
 func _frame(lod: int) -> Texture2D:

@@ -9,7 +9,8 @@ static var order: Array[String] = []
 
 
 static func texture_for(style: PackedInt32Array, lod: int) -> Texture2D:
-	var key := str(lod) + ":" + str(style) if lod > 0 else "silhouette"
+	var group := clampi(style[9], 1, 3) if style.size() > 9 else 1
+	var key := str(lod) + ":" + str(style) if lod > 0 else "silhouette:" + str(group)
 	var texture: Texture2D = textures.get(key)
 	if texture != null:
 		return texture
@@ -24,6 +25,18 @@ static func texture_for(style: PackedInt32Array, lod: int) -> Texture2D:
 static func _bake(style: PackedInt32Array, lod: int) -> Texture2D:
 	var size := [40, 76, 128, 288][lod] as int
 	var image := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
+	var group := clampi(style[9], 1, 3) if style.size() > 9 else 1
+	var body_dark := Color("#237177")
+	var body_light := Color("#94e8e2")
+	var membrane_tint := Color("#9fe4df")
+	if group == 2:
+		body_dark = Color("#527835")
+		body_light = Color("#c8eaa1")
+		membrane_tint = Color("#c6e7a5")
+	elif group == 3:
+		body_dark = Color("#96504c")
+		body_light = Color("#efb49a")
+		membrane_tint = Color("#f0bd9e")
 	var step := EXTENT * 2.0 / size
 	var phase := float(style[0]) * 0.79 if lod > 0 else 0.0
 	var pseudopodia := float(style[2]) if lod > 0 else 0.0
@@ -45,11 +58,11 @@ static func _bake(style: PackedInt32Array, lod: int) -> Texture2D:
 			var light := clampf(0.64 - p.dot(Vector2(0.32, 0.46)), 0.18, 1.0)
 			var grain := float((x * 73 ^ y * 157 ^ x * y * 7) & 31) / 31.0 - 0.5
 			var clarity := lerpf(0.46, 0.70, depth) + grain * (0.055 if lod >= 2 else 0.015)
-			var color := Color(0.22, 0.55, 0.55).lerp(Color(0.77, 0.95, 0.80), light * 0.66 + depth * 0.22)
+			var color := body_dark.lerp(body_light, light * 0.66 + depth * 0.22)
 			var lining := 1.0 - smoothstep(rim_width, rim_width + step, distance)
-			color = color.lerp(MEMBRANE, clampf(lining * (0.53 + 0.25 * light), 0.0, 1.0))
+			color = color.lerp(membrane_tint, clampf(lining * (0.53 + 0.25 * light), 0.0, 1.0))
 			var inset := 1.0 - smoothstep(step * 0.4, step * 1.5, absf(distance - rim_width * 1.45))
-			color = color.lerp(Color("#d0ebbe"), inset * 0.36 if lod > 0 else 0.0)
+			color = color.lerp(membrane_tint.lightened(0.3), inset * 0.36 if lod > 0 else 0.0)
 			color.a = alpha * clampf(clarity + 0.25 * lining, 0.0, 0.9)
 			if lod > 0 and style[4] > 0:
 				var shell_offset := 0.055 + float(style[4]) * 0.013
@@ -82,7 +95,7 @@ static func _bake(style: PackedInt32Array, lod: int) -> Texture2D:
 		for index in style[6]:
 			var angle := phase + TAU * (float(index) + 0.28) / style[6]
 			var point := Vector2.from_angle(angle) * 0.68
-			_stamp(image, step, point, Vector2(0.15, 0.087), angle + PI / 2.0, Color("#3d995d"), Color("#99df83"), Color("#266948"), 1)
+			_stamp(image, step, point, Vector2(0.15, 0.087), angle + PI / 2.0, Color("#3d995d"), Color("#99df83"), Color("#266948"), 3)
 		if style[5] > 0:
 			var eye := 0.105 + float(style[5]) * 0.012
 			_stamp(image, step, Vector2(0.71, -0.16), Vector2(eye, eye * 0.82), -0.15, Color("#d89c49"), Color("#ffde8a"), Color("#8a555d"), 0)
@@ -109,10 +122,17 @@ static func _stamp(image: Image, step: float, point: Vector2, radii: Vector2, an
 				var halo := 1.0 - smoothstep(0.02, 0.064, absf(core_distance - 0.36))
 				color = color.lerp(dark.darkened(0.22), core * 0.91).lerp(rim, halo * 0.31)
 			elif pattern == 1:
-				var ridges := 0.5 + 0.5 * sin(p.x * 17.0 + p.y * 1.75)
-				color = color.lerp(rim, smoothstep(0.52, 0.88, ridges) * (1.0 - edge) * 0.72)
+				# Wavy cristae inside a double boundary, not simple stripes.
+				var ridge := absf(sin(p.x * 12.0 + sin(p.y * 3.2) * 1.35))
+				var folds := (1.0 - smoothstep(0.12, 0.36, ridge)) * (1.0 - smoothstep(0.66, 0.82, d))
+				var inner_rim := 1.0 - smoothstep(0.035, 0.095, absf(d - 0.73))
+				color = color.lerp(dark, folds * 0.85).lerp(rim, inner_rim * 0.5)
+			elif pattern == 3:
+				var stacks := 0.5 + 0.5 * sin(p.x * 15.0)
+				color = color.lerp(rim, smoothstep(0.55, 0.88, stacks) * (1.0 - edge) * 0.65)
 			else:
-				color = color.lerp(dark, (1.0 - edge) * 0.47)
+				var glint := 1.0 - smoothstep(0.12, 0.32, (p + Vector2(0.34, 0.34)).length())
+				color = color.lerp(dark, (1.0 - edge) * 0.47).lerp(rim, glint * 0.8)
 			color = color.lerp(rim, edge * (0.42 + light * 0.48))
 			color.a = (1.0 - smoothstep(0.89, 1.12, d)) * 0.89
 			image.set_pixel(x, y, image.get_pixel(x, y).blend(color))

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b5uembu5ekeju"]
+
+[ext_resource type="Script" uid="uid://c1g8ad7lbwv7l" path="res://scripts/tests/world_configuration_test.gd" id="1"]
+
+[node name="WorldConfigurationTest" type="Node" unique_id=1429078057]
+script = ExtResource("1")

@@ -27,25 +27,25 @@ func advance(delta: float) -> Array[int]:
 	for index: int in grid.grazed.keys():
 		_grow(index, delta)
 	var changed: Array[int] = grid.disturbed.keys()
+	var conversion_fraction := 1.0 - exp(-0.02 * delta)
+	var waste_remaining := exp(-0.09 * delta)
 	for i in changed:
 		if food != null and _detritus.amounts[i] >= 32.0 and not food.objects_by_section.has(i):
-			var spent := minf(16.0, _detritus.amounts[i] * (1.0 - exp(-0.02 * delta)))
+			var spent := minf(16.0, _detritus.amounts[i] * conversion_fraction)
 			if spent >= 0.5:
 				var point := (Vector2(i % WorldGrid.SIDE, floori(float(i) / WorldGrid.SIDE)) + Vector2.ONE * 0.5) * grid.cell_size
 				if food.create_object(FoodCatalog.RICH_ORGANIC_MATTER, point, spent * 0.25, 5.0) != null:
 					_detritus.amounts[i] -= spent
 					converted_detritus += spent
-		var previous_detritus := _detritus.amounts[i]
-		_detritus.amounts[i] *= exp(-FoodCatalog.get_definition(FoodCatalog.DETRITUS).decay_rate * delta)
-		decayed_mass += previous_detritus - _detritus.amounts[i]
-		if _detritus.amounts[i] != previous_detritus:
-			grid.signal_dirty[i] = true
-			grid.food_disturbed[i] = true
-		grid.waste[i] *= exp(-0.09 * delta)
-		if _detritus.amounts[i] < 0.001 and grid.waste[i] < 0.001:
-			_detritus.amounts[i] = 0.0
+					grid.signal_dirty[i] = true
+					grid.food_disturbed[i] = true
+		# No passive loss, even for sub-threshold remains. Only actual transfers
+		# to consumers, bacterial growth or organic food reduce the stock.
+		grid.waste[i] *= waste_remaining
+		if grid.waste[i] < 0.001:
 			grid.waste[i] = 0.0
-			grid.disturbed.erase(i)
+			if _detritus.amounts[i] < 32.0 or food == null:
+				grid.disturbed.erase(i)
 	if signals != null:
 		_sync_dirty_sources()
 		signal_time += delta
@@ -85,7 +85,9 @@ func _grow(index: int, delta: float) -> void:
 				if neighbor < 0 or neighbor >= WorldGrid.COUNT or abs(neighbor % WorldGrid.SIDE - index % WorldGrid.SIDE) > 1:
 					continue
 				if field.amounts[neighbor] > 1.0:
-					var transfer := minf(cap, 0.01 * minf(delta, 1.0))
+					# Move a fraction of an adjacent living colony, never seed from nothing.
+					var dispersal := 0.05 if id == FoodCatalog.MICROALGAE else 0.01
+					var transfer := minf(cap, dispersal * minf(delta, 1.0))
 					field.amounts[neighbor] -= transfer
 					field.amounts[index] += transfer
 					grid.grazed[neighbor] = true
@@ -95,7 +97,8 @@ func _grow(index: int, delta: float) -> void:
 					grid.food_disturbed[index] = true
 					break
 			continue
-		var gain := cap / (1.0 + (cap / mass - 1.0) * exp(-0.006 * delta * suitability)) - mass
+		var growth_rate := 0.035 if id == FoodCatalog.MICROALGAE else 0.006
+		var gain := cap / (1.0 + (cap / mass - 1.0) * exp(-growth_rate * delta * suitability)) - mass
 		if id == FoodCatalog.BACTERIOPLANKTON:
 			gain = minf(gain, _detritus.amounts[index])
 			_detritus.amounts[index] -= gain

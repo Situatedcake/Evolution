@@ -477,31 +477,30 @@ func _on_back_pressed() -> void:
 func _on_start_pressed() -> void:
 	if not genome.is_creator_complete():
 		return
-
 	var new_species_name := species_name.text.strip_edges()
-
-	if new_species_name.is_empty():
+	if new_species_name.is_empty() or has_node("WorldConfiguration"):
 		return
-
-	var selected_seed: int = GameSession.DEMO_SEED if GameSession.demo_seed_selected else -1
-	var success: bool = GameSession.start_new_session(
-		new_species_name,
-		genome,
-		selected_seed
-	)
-
-	if not success:
-		push_error("Failed to initialize simulation session")
-		return
-
-	get_tree().change_scene_to_file(SIMULATION_PATH)
-
-	if species_name.text.strip_edges().is_empty():
-		return
-
-	print("Starting evolution...")
-	print("Species: ", species_name.text.strip_edges())
-	print("Genome: ", genome.get_traits())
+	var overlay := preload("res://scripts/ui/world_configuration_menu.gd").new()
+	overlay.name = "WorldConfiguration"
+	overlay.initial_demo = GameSession.demo_seed_selected
+	var editor_layout := $MainMargin
+	overlay.canceled.connect(func():
+		editor_layout.show()
+		start_button.grab_focus())
+	overlay.confirmed.connect(func(config: Dictionary):
+		if not GameSession.start_new_session(new_species_name, genome, int(config.seed), config):
+			push_error("Failed to initialize configured simulation session")
+			overlay.queue_free()
+			editor_layout.show()
+			return
+		var result := get_tree().change_scene_to_file(SIMULATION_PATH)
+		if result != OK:
+			GameSession.clear_session()
+			push_error("Failed to open simulation: %s" % error_string(result))
+			overlay.queue_free()
+			editor_layout.show())
+	editor_layout.hide()
+	add_child(overlay)
 
 
 func apply_demo_genome_preset() -> void:

@@ -12,7 +12,7 @@ func _initialize() -> void:
 		assert(not FoodCatalog.get_visual_parameters(id).is_empty())
 	assert(FoodCatalog.get_energy_density(FoodCatalog.MICROALGAE) == 3.0)
 	var detritus := FoodCatalog.get_definition(FoodCatalog.DETRITUS)
-	assert(detritus.decay_rate == 0.01 and detritus.energy_density == 4.0 and detritus.digestibility == 0.75)
+	assert(detritus.decay_rate == 0.0 and detritus.energy_density == 4.0 and detritus.digestibility == 0.75)
 	assert(FoodCatalog.grid_ids().size() == 3 and FoodCatalog.object_ids().size() == 1)
 	assert(not FoodCatalog.is_valid_id(&"not_a_food"))
 	var extension := FoodDefinition.new({"id": &"catalog_test", "display_name": "Test",

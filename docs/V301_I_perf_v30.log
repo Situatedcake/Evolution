@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060
+
+ACTIVE SIMULATION SAMPLE | 47 organisms | 60 frames | 8.02 ms/frame | 124.7 FPS
+RENDER POPULATION | 149 organisms | technical cap 150
+ACTIVE SIMULATION SAMPLE | 149 organisms | 60 frames | 4.88 ms/frame | 205.0 FPS
+RENDER SAMPLE | 60 frames | 5.00 ms/frame | 200.1 FPS
+V25 EXTINCTION AND RESTARTS PASSED
+V25 PERF | 0 47 1 | 496.91 fps 2.012 ms 3.460 p95 744.1 draw | 0.828 actual 0.045 queue 0.000 lost
+V25 PERF | 0 100 1 | 355.80 fps 2.811 ms 8.710 p95 791.7 draw | 1.038 actual 0.022 queue 0.000 lost
+V25 PERF | 0 100 4 | 135.46 fps 7.382 ms 13.190 p95 789.9 draw | 4.064 actual 0.016 queue 0.000 lost
+V25 PERF | 0 150 1 | 272.38 fps 3.671 ms 12.898 p95 826.5 draw | 1.021 actual 0.027 queue 0.000 lost
+V25 PERF | 0 150 4 | 66.07 fps 15.135 ms 22.723 p95 830.3 draw | 3.992 actual 0.033 queue 0.000 lost
+V25 PERF | 1 47 1 | 299.18 fps 3.343 ms 9.155 p95 772.2 draw | 0.997 actual 0.035 queue 0.000 lost
+V25 PERF | 1 100 1 | 230.06 fps 4.347 ms 13.072 p95 822.9 draw | 1.054 actual 0.026 queue 0.000 lost
+V25 PERF | 1 100 4 | 68.78 fps 14.540 ms 26.640 p95 817.7 draw | 4.012 actual 0.024 queue 0.000 lost
+V25 PERF | 1 150 1 | 194.89 fps 5.131 ms 13.619 p95 880.5 draw | 0.974 actual 0.028 queue 0.000 lost
+V25 PERF | 1 150 4 | 38.42 fps 26.031 ms 33.994 p95 862.5 draw | 3.457 actual 1.900 queue 0.245 lost
+V25 PERF | 2 47 1 | 263.96 fps 3.789 ms 10.579 p95 844.3 draw | 0.990 actual 0.007 queue 0.000 lost
+V25 PERF | 2 100 1 | 215.08 fps 4.649 ms 12.298 p95 891.6 draw | 0.986 actual 0.023 queue 0.000 lost
+V25 PERF | 2 100 4 | 51.56 fps 19.394 ms 37.835 p95 896.1 draw | 3.695 actual 0.547 queue 0.000 lost
+V25 PERF | 2 150 1 | 161.56 fps 6.190 ms 16.531 p95 952.7 draw | 0.942 actual 0.046 queue 0.000 lost
+V25 PERF | 2 150 4 | 34.75 fps 28.779 ms 48.144 p95 950.6 draw | 3.055 actual 1.950 queue 2.401 lost
+V24 LAYOUT | ru (1280, 720) 125% OK
+V24 LAYOUT | ru (1500, 850) 125% OK
+V24 LAYOUT | ru (1920, 1080) 125% OK
+V24 LAYOUT | ru (2560, 1440) 125% OK
+V24 LAYOUT | en (1280, 720) 125% OK
+V24 LAYOUT | en (1500, 850) 125% OK
+V24 LAYOUT | en (1920, 1080) 125% OK
+V24 LAYOUT | en (2560, 1440) 125% OK
+SIMULATION FLOW TESTS PASSED

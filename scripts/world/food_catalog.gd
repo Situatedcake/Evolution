@@ -56,7 +56,7 @@ static func _ensure_definitions() -> void:
 	"noise_seed_offset": 0, "domain_warp_amplitude": 0.0, "patch_density": 1.0, "max_local_capacity": 120.0,
 		"patch_contrast": 0.0, "preferred_temperature": 24.0, "temperature_tolerance": 40.0,
 		"light_dependency": 0.0, "chemical_signal_strength": 0.0, "regeneration_rate": 0.0,
-		"decay_rate": 0.01, "visual_color": Color(0.73, 0.59, 0.42, 0.86), "visual_size": 3.2,
+		"decay_rate": 0.0, "visual_color": Color(0.73, 0.59, 0.42, 0.86), "visual_size": 3.2,
 		"visual_density": 0.3, "visual_variant": 3}))
 
 

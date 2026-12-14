@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T10:28:29
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_behavior_test.log
+PASS: Reduced lifespan cannot produce a negative time step or immortal survivor
+STAGE 1: passive decision policy
+PASS: Dark patch -> brighter target
+PASS: Sufficient light -> photosynthesis
+PASS: Passive scan does not build food/visit memory
+PASS: Dark patch with food -> feed
+PASS: Feeding consumes real food and restores energy
+PASS: No food or light -> explore
+PASS: Nearby predator -> escape away from threat
+PASS: Evolved passive hunter retains full perception and memory
+STAGE 2: predation and scavenging
+PASS: Profitable prey is not hidden by ordinary food
+PASS: Available substantial detritus takes priority over hunting
+PASS: Scavenging consumes real detritus
+PASS: Hunting resumes after carrion is exhausted
+PASS: A real reachable prey is killed through the existing attack routine
+PASS: Predation cannot create energy from nothing
+PASS: Dead prey is not pursued
+STAGE 3: camera independence
+PASS: Different camera bounds do not alter biology with offscreen approximation disabled
+PASS: Population accounting remains consistent
+DIET SAMPLE: algae=476 neutral=169
+PASS: Algae history biases positive chloroplast mutation
+PASS: Cap refusal resets readiness and starts cooldown
+PASS: Cap refusal leaves energy, lineage and mutations unchanged
+PASS: Death releases slot immediately and leaves exactly one inaccessible pending stock
+PASS: Pending detritus is transferred once and capacity losses are recorded
+PASS: Crowded carcass deposits respect field capacity and record overflow
+PASS: Alternating food goals cannot hide a closed search path
+PASS: Directed migration does not trigger a reset
+PASS: Stationary food search times out
+PASS: Critical hunger mobilizes search
+PASS: Emergency effort is finite
+PASS: Rest reduces fatigue
+PASS: Escape takes priority over recovery
+PASS: Emergency maneuver spends more energy than routine movement
+PASS: Photosynthesis trades digestion capacity for light income
+PASS: Observed diet determines specialization regardless of origin
+PASS: Algae intake biases chloroplast evolution
+PASS: Fourth live neighbor slows division
+PASS: Local photosynthetic competitors share light
+PASS: Critical hunger varies passive search headings
+PASS: Starvation queues exactly the remaining tissue energy
+DIET OFFSPRING: microalgae divisions=512 chloroplasts=3
+PASS: Each isolated feeder funds division from its diet
+DIET OFFSPRING: bacterioplankton divisions=512 chloroplasts=0
+PASS: Each isolated feeder funds division from its diet
+PASS: Algae specialists acquire chloroplasts without forcing a mutation
+PASS: Cannibalism is off by default
+PASS: Cannibalism does not target direct offspring
+PASS: A hungry hunter can select a profitable non-relative as fallback
+PASS: Newly available food cancels a cached cannibal attack
+PASS: Cannibal fallback uses the shared predation transfer
+RESULT: 47 passed / 0 failed
+ECOSYSTEM BEHAVIOR TEST PASSED

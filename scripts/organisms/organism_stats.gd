@@ -1,6 +1,14 @@
 class_name OrganismStats
 extends RefCounted
 
+const ATTACK_COST_PER_SECOND := 0.55
+const PREY_ASSIMILATION_FACTOR := 0.85
+const PURSUIT_COST_PER_SECOND := 0.20
+
+
+func attack_damage_per_second() -> float:
+	return 2.0 + body_radius * 0.15
+
 
 var genome: OrganismGenome
 var phenotype: OrganismPhenotype
@@ -149,7 +157,7 @@ func calculate_vital_stats() -> void:
 	)
 
 	max_age = lerpf(
-		300.0, 900.0, size_factor
+		525.0, 825.0, size_factor
 	)
 
 	max_age *= lerpf(
@@ -305,14 +313,18 @@ func calculate_feeding_stats() -> void:
 		0.5, 3.0, metabolism
 	)
 
+	# Photosynthetic membranes occupy space otherwise available for digestion.
+	digestion_rate /= 1.0 + chloroplasts * 0.45
 	photosynthesis_rate = (
-		chloroplasts
-		* lerpf(0.5, 2.0, metabolism)
+		# Independent light capture sites give diminishing returns as coverage grows.
+		(2.0 * chloroplasts / (1.0 + chloroplasts))
+		* lerpf(1.65, 3.8, metabolism)
 	)
 
-	photosynthesis_rate *= (
-		1.0 + phenotype.light_adaptation * 0.20
-	)
+	# Capture structures compete with light collection for the same surface.
+	# Use inherited capacity, so briefly idle appendages cannot erase the cost.
+	var capture_load := float(genome.get_structure_level("pseudopodia") + genome.get_structure_level("cilia")) / StructureCatalog.MAX_LEVEL
+	photosynthesis_rate *= (1.0 + phenotype.light_adaptation * 0.20) / (1.0 + capture_load)
 
 func can_photosynthesize() -> bool:
 	return genome.has_structure("chloroplasts")

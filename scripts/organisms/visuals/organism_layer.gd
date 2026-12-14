@@ -2,7 +2,7 @@ class_name OrganismLayer
 extends Node2D
 
 const DIVISION_DURATION := 3.2
-const FADE_DURATION := 0.55
+const FADE_DURATION := 6.0
 const MAX_FADES := 24
 
 class Division:
@@ -11,7 +11,12 @@ class Division:
 	var started_at: float
 
 var simulation: SimulationManager
-var selected_id := 0
+var selected_id := 0:
+	set(value):
+		if selected_id == value:
+			return
+		selected_id = value
+		queue_redraw()
 var visuals: Dictionary[int, OrganismVisual] = {}
 var divisions: Dictionary[int, Division] = {}
 var _organism_cells: Array[Organism] = []
@@ -72,6 +77,7 @@ func remove_visual(id: int) -> void:
 
 
 func refresh() -> void:
+	# World rendering stays atlas-only; selection never changes the LOD.
 	var delta := get_process_delta_time()
 	if not simulation.paused:
 		_redraw_elapsed += delta
@@ -157,9 +163,16 @@ func _draw() -> void:
 		var frame: OrganismVisual = entry.visual
 		var fade := clampf((simulation.simulation_time - float(entry.started)) / FADE_DURATION, 0.0, 1.0)
 		var reach := Vector2.ONE * frame.last_radius * 1.65
-		draw_set_transform(frame.last_position, frame.last_rotation, frame.last_stretch * (1.0 + fade * 0.13))
+		var split := smoothstep(0.16, 0.34, fade)
+		draw_set_transform(frame.last_position, frame.last_rotation, frame.last_stretch)
 		draw_texture_rect(frame.last_texture, Rect2(-reach, reach * 2.0), false,
-			Color(0.76, 0.73, 0.63, (1.0 - fade) * 0.50))
+			Color(0.72, 0.73, 0.73, (1.0 - split) * (1.0 - fade) * 0.65))
+		if split > 0.0:
+			for fragment in 4:
+				var angle := fragment * TAU / 4.0 + frame.last_rotation
+				var drift := Vector2.from_angle(angle) * frame.last_radius * (0.32 + fade * 0.75)
+				draw_circle(drift, frame.last_radius * (0.15 - fade * 0.06),
+					Color(0.65, 0.54, 0.44, split * (1.0 - fade) * 0.62))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for cell: Organism in _visible_cells:
 		var id := cell.state.organism_id

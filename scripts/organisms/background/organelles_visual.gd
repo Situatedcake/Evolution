@@ -17,6 +17,13 @@ extends Node2D
 @export_range(0, 20, 1) var mitochondria_count: int = 4
 @export var mitochondria_color: Color = Color("#C5A675")
 
+@export_group("Detailed Organelles")
+@export var detailed_mitochondria: bool = false
+@export var detailed_vacuoles: bool = false
+@export var detailed_structures: bool = false
+var chloroplast_level: int = 0
+var photoreceptor_level: int = 0
+
 @export_group("Vacuoles")
 @export_range(0, 20, 1) var vacuole_count: int = 3
 
@@ -44,9 +51,18 @@ var target_vacuole_count: int = 3
 var elapsed_time: float = 0.0
 var _mitochondrial_folds := PackedVector2Array()
 var _redraw_timer := 0.0
+var _cristae: Array[PackedVector2Array] = []
 
 
 func _ready() -> void:
+	# Cached folds of the inner mitochondrial membrane, in local coordinates.
+	for x: float in [-3.6, -1.2, 1.2, 3.6]:
+		var h := sqrt(maxf(0.0, 4.7 * 4.7 - x * x)) * 0.78
+		var fold := PackedVector2Array()
+		for j in range(13):
+			var t := float(j) / 12.0
+			fold.append(Vector2(x + 0.68 * sin(t * TAU), lerpf(-h, h, t)))
+		_cristae.append(fold)
 	_mitochondrial_folds.resize(21)
 	for i in range(_mitochondrial_folds.size()):
 		var x := -5.0 + float(i) * 0.5
@@ -83,7 +99,14 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+var visual_seed: int = 0
+
 func generate_organelles() -> void:
+	var rng := RandomNumberGenerator.new()
+	if visual_seed == 0:
+		rng.randomize()
+	else:
+		rng.seed = visual_seed
 	mitochondria.clear()
 	vacuoles.clear()
 	particles.clear()
@@ -94,7 +117,7 @@ func generate_organelles() -> void:
 		mitochondria.append({
 			"position": Vector2.from_angle(angle) * 29.0,
 			"rotation": angle + PI / 2.0,
-			"phase": randf_range(0.0, TAU),
+			"phase": rng.randf_range(0.0, TAU),
 			"visibility": 1.0 if i < target_mitochondria_count else 0.0
 		})
 
@@ -103,27 +126,31 @@ func generate_organelles() -> void:
 
 		vacuoles.append({
 			"position": Vector2.from_angle(angle) * 19.0,
-			"radius": randf_range(3.0, 4.5),
-			"phase": randf_range(0.0, TAU),
+			"radius": rng.randf_range(3.0, 4.5),
+			"phase": rng.randf_range(0.0, TAU),
 			"visibility": 1.0 if i < target_vacuole_count else 0.0
 		})
 
 	for i in range(particle_count):
-		var angle := randf_range(0.0, TAU)
+		var angle := rng.randf_range(0.0, TAU)
 
 		particles.append({
 			"position": Vector2.from_angle(angle)
-				* randf_range(16.0, 30.0),
-			"radius": randf_range(0.5, 1.5),
-			"phase": randf_range(0.0, TAU)
+				* rng.randf_range(16.0, 30.0),
+			"radius": rng.randf_range(0.5, 1.5),
+			"phase": rng.randf_range(0.0, TAU)
 		})
 
 
 func _draw() -> void:
 	draw_particles()
 	draw_vacuoles()
+	if detailed_structures:
+		_draw_chloroplasts()
 	draw_mitochondria()
 	draw_nucleus()
+	if detailed_structures:
+		_draw_photoreceptor()
 
 
 func get_drift(phase: float) -> Vector2:
@@ -275,6 +302,8 @@ func draw_mitochondria() -> void:
 		var angle: float = item["rotation"]
 
 		center += get_drift(phase)
+		if detailed_mitochondria:
+			center = _safe_center(center, 8.0)
 
 		angle += sin(
 			elapsed_time * 0.4 + phase
@@ -289,6 +318,10 @@ func draw_mitochondria() -> void:
 			angle,
 			Vector2(1.0, 0.48) * visual_scale
 		)
+
+		if detailed_mitochondria:
+			_draw_detailed_mitochondrion(visibility)
+			continue
 
 		draw_circle(
 			Vector2.ZERO,
@@ -343,6 +376,10 @@ func draw_vacuoles() -> void:
 
 		center += get_drift(phase)
 		radius *= lerpf(0.4, 1.0, visibility)
+		if detailed_vacuoles:
+			center = _safe_center(center, radius + 1.0)
+			_draw_detailed_vacuole(center, radius, phase, visibility)
+			continue
 
 		draw_circle(
 			center,
@@ -380,6 +417,8 @@ func draw_particles() -> void:
 		var radius: float = item["radius"]
 
 		center += get_drift(phase)
+		if detailed_structures:
+			center = _safe_center(center, radius + 1.5)
 
 		draw_circle(
 			center,
@@ -429,3 +468,68 @@ func with_opacity(color: Color, opacity: float) -> Color:
 		color.b,
 		color.a * opacity
 	)
+
+
+# Only the detailed preview uses these extra vector primitives.
+func _safe_center(center: Vector2, margin: float) -> Vector2:
+	var body = get_parent()
+	if body != null and body.has_method("get_inner_limit"):
+		var limit: float = body.get_inner_limit(center.angle(), margin)
+		return center.limit_length(limit)
+	return center
+
+
+func _draw_detailed_mitochondrion(opacity: float) -> void:
+	var rim := mitochondria_color.lightened(0.42)
+	var edge := mitochondria_color.darkened(0.46)
+	var matrix := mitochondria_color.darkened(0.12)
+	# The calling method already applies the elliptical transform.
+	draw_circle(Vector2.ZERO, 7.0, with_opacity(edge, opacity), true, -1.0, true)
+	draw_circle(Vector2.ZERO, 6.15, with_opacity(matrix, opacity), true, -1.0, true)
+	draw_circle(Vector2(-0.45, -0.5), 5.25, with_opacity(mitochondria_color.lightened(0.10), opacity), true, -1.0, true)
+	draw_arc(Vector2.ZERO, 6.7, 0.0, TAU, 48, with_opacity(rim, opacity), 0.65, true)
+	draw_arc(Vector2.ZERO, 5.85, 0.0, TAU, 40, with_opacity(edge, opacity * 0.9), 0.48, true)
+	for fold in _cristae:
+		draw_polyline(fold, with_opacity(edge, opacity), 0.88, true)
+		draw_polyline(fold, with_opacity(rim, opacity * 0.72), 0.35, true)
+	draw_arc(Vector2.ZERO, 6.85, PI * 1.05, PI * 1.62, 18, with_opacity(Color("#fff0c8"), opacity * 0.75), 0.65, true)
+
+
+func _draw_detailed_vacuole(center: Vector2, radius: float, phase: float, opacity: float) -> void:
+	draw_circle(center, radius, Color(0.35, 0.64, 0.67, 0.23 * opacity), true, -1.0, true)
+	draw_circle(center + Vector2(0.12, 0.14) * radius, radius * 0.77, Color(0.09, 0.25, 0.29, 0.33 * opacity), true, -1.0, true)
+	draw_arc(center, radius, 0.0, TAU, 40, Color(0.72, 0.95, 0.88, 0.66 * opacity), 0.65, true)
+	draw_arc(center, radius * 0.84, 0.0, TAU, 32, Color(0.45, 0.77, 0.75, 0.45 * opacity), 0.4, true)
+	draw_arc(center, radius * 0.87, PI * 1.10, PI * 1.56, 12, Color(0.94, 1.0, 0.97, 0.72 * opacity), 0.6, true)
+	# Illustrative suspended material, not measured food or a new biological state.
+	for i in range(3):
+		var a := phase + float(i) * 2.39996323 + elapsed_time * 0.12
+		var p := center + Vector2.from_angle(a) * radius * (0.25 + float(i) * 0.15)
+		draw_circle(p, radius * 0.09, Color(0.76, 0.86, 0.63, 0.38 * opacity), true, -1.0, true)
+
+
+func _draw_chloroplasts() -> void:
+	for i in range(clampi(chloroplast_level, 0, 5)):
+		var angle := TAU * (float(i) + 0.31) / float(chloroplast_level)
+		var center := _safe_center(Vector2.from_angle(angle) * 36.0 + get_drift(angle + 1.2), 8.0)
+		draw_set_transform(center, angle + PI * 0.5, Vector2(1.0, 0.55))
+		draw_circle(Vector2.ZERO, 6.0, Color("#245d43"), true, -1.0, true)
+		draw_circle(Vector2(-0.3, -0.4), 5.2, Color("#65b963"), true, -1.0, true)
+		for j in range(4):
+			var x := -3.3 + float(j) * 2.2
+			var h := sqrt(maxf(0.0, 20.25 - x * x))
+			draw_line(Vector2(x, -h), Vector2(x, h), Color("#326d46"), 0.9, true)
+			draw_line(Vector2(x + 0.35, -h * 0.8), Vector2(x + 0.35, h * 0.8), Color("#b7df8a"), 0.45, true)
+		draw_arc(Vector2.ZERO, 5.8, 0.0, TAU, 36, Color("#b4db84"), 0.65, true)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_photoreceptor() -> void:
+	if photoreceptor_level <= 0:
+		return
+	var r := 2.2 + float(photoreceptor_level) * 0.48
+	var center := _safe_center(Vector2(35.0, -12.0) + get_drift(1.8), r + 2.0)
+	draw_circle(center, r, Color("#b95d42"), true, -1.0, true)
+	draw_circle(center - Vector2.ONE * r * 0.13, r * 0.64, Color("#e9a458"), true, -1.0, true)
+	draw_circle(center - Vector2.ONE * r * 0.24, r * 0.23, Color("#ffe1a3"), true, -1.0, true)
+	draw_arc(center, r, 0.0, TAU, 24, Color("#efc087"), 0.6, true)

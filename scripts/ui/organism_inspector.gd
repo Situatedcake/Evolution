@@ -207,29 +207,87 @@ func show_organism(cell: Organism, paused: bool = false) -> void:
 	organism_preview.show_organism(cell)
 	id_label.text = tr("ID %d  ·  Parent %d") % [cell.state.organism_id, cell.state.parent_id]
 	name_label.text = SPECIES_NAMES.get(cell.state.species_id, tr("Group %d") % cell.state.species_id)
-	type_label.text = tr("Generation F%d") % cell.state.generation
+	type_label.text = "%s · %s" % [tr("Generation F%d") % cell.state.generation, _feeding_role(cell)]
 	_update_status(cell)
 	_update_behavior(cell, paused)
 	_update_genome(cell)
 	_update_history(cell)
 
 
+func _feeding_role(cell: Organism) -> String:
+	var russian := TranslationServer.get_locale().begins_with("ru")
+	var hunts := cell.genome.get_structure_level("pseudopodia") >= 3
+	if cell.stats.can_photosynthesize():
+		if hunts:
+			return "Миксотроф, может охотиться" if russian else "Mixotroph, can hunt"
+		return "Миксотроф" if russian else "Mixotroph"
+	if hunts:
+		return "Может охотиться" if russian else "Can hunt"
+	return "Гетеротроф" if russian else "Heterotroph"
+
+
+static func _key_traits(cell: Organism, ru: bool) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var h := cell.history
+	var total := h.food_energy + h.photosynthesis_energy
+	var stats := cell.stats
+	if total >= 25.0:
+		var diets := [
+			[h.photosynthesis_energy, "Фототроф", "Phototroph"],
+			[h.predation_energy, "Хищник", "Predator"],
+			[h.food_energy_by_type.get(FoodCatalog.DETRITUS, 0.0), "Детритофаг", "Detritivore"],
+			[h.food_energy_by_type.get(FoodCatalog.MICROALGAE, 0.0), "Альгофаг", "Algae grazer"],
+			[h.food_energy_by_type.get(FoodCatalog.BACTERIOPLANKTON, 0.0), "Бактериофагия", "Bacteria grazer"],
+			[h.food_energy_by_type.get(FoodCatalog.RICH_ORGANIC_MATTER, 0.0), "Органотроф", "Organic feeder"]]
+		for diet: Array in diets:
+			var share := float(diet[0]) / total
+			if share > 0.5:
+				result.append({"label": diet[1] if ru else diet[2], "hint": ("Источник дал %.0f%% энергии за жизнь. Порог >50%% при доходе ≥25 E." if ru else "Source supplied %.0f%% of lifetime energy. Requires >50%% of at least 25 E.") % (100.0 * share)})
+				break
+		if result.is_empty():
+			result.append({"label": "Смешанный рацион" if ru else "Mixed diet", "hint": "Доход ≥25 E, ни один источник не дал больше половины." if ru else "At least 25 E gained, no source supplied over half."})
+	if stats.can_photosynthesize():
+		result.append({"label": ("Фотосинтез" if ru else "Photosynthesis"), "hint": "Хлоропласты дают энергию на свету, но снижают скорость пищеварения." if ru else "Chloroplasts harvest light but slow digestion."})
+	if cell.genome.get_structure_level("pseudopodia") >= 3:
+		result.append({"label": "Захват добычи" if ru else "Prey capture", "hint": "Ложноножки ≥3 позволяют атаковать меньшую добычу." if ru else "Pseudopodia ≥3 enable attacks on smaller prey."})
+	if stats.damage_resistance >= 0.4:
+		result.append({"label": "Защищённый" if ru else "Armored", "hint": ("Снижение урона %.0f%%, порог 40%%." if ru else "Damage reduction %.0f%%, threshold 40%%.") % (stats.damage_resistance * 100.0)})
+	if stats.max_speed >= 60.0:
+		result.append({"label": "Быстроходный" if ru else "Swift", "hint": ("Скорость %.1f ед/с, порог 60." if ru else "Speed %.1f wu/s, threshold 60.") % stats.max_speed})
+	return result
+
+
 func _update_status(cell: Organism) -> void:
+	var russian := TranslationServer.get_locale().begins_with("ru")
 	energy_row.set_values(cell.state.energy, cell.stats.max_energy)
 	health_row.set_values(cell.state.health, cell.stats.max_health)
 	age_row.set_value(tr("%.1f s") % cell.state.age)
 	generation_row.set_value("F%d" % cell.state.generation)
-	species_row.set_value(SPECIES_NAMES.get(cell.state.species_id, tr("Group %d") % cell.state.species_id))
+	species_row.stat_title = "Происхождение" if russian else "Origin"
+	species_row.set_value(tr(SPECIES_NAMES.get(cell.state.species_id, "Group %d" % cell.state.species_id)))
 	action_row.set_value(tr("action." + OrganismState.Action.keys()[cell.state.action]))
 	hunger_row.set_values((1.0 - cell.state.energy / maxf(0.001, cell.stats.max_energy)) * 100.0, 100.0)
 	reproduction_row.set_values(cell.state.division_progress * 100.0, 100.0)
 	var stress := clampf(cell.behavior.sensors.danger, 0.0, 1.0) * 100.0
 	stress_row.set_values(stress, 100.0)
+	stress_row.tooltip_text = ("Утомление %.0f%% · голод %.1f с · смен поиска %d" if russian else "Fatigue %.0f%% · hunger %.1f s · search resets %d") % [cell.fatigue * 100.0, cell.hunger_streak, cell.search_resets]
 	var traits := $MarginContainer/Content/TabContent/TabScroll/StatusTab/TraitsSection/TraitsFlow
-	traits.get_node("Motile").trait_title = tr("Mobility gene %d") % cell.genome.get_trait("mobility")
-	traits.get_node("Motile").tooltip_text = "Heritable mobility gene level, not physical speed."
-	traits.get_node("Pseudopodia").trait_title = tr("Pseudopodia %d") % cell.genome.get_structure_level("pseudopodia")
-	traits.get_node("Adaptive").trait_title = tr("Adaptations %d") % cell.phenotype.trait_bonus.size()
+	var ranks := _key_traits(cell, russian)
+	for index in traits.get_child_count():
+		var chip = traits.get_child(index)
+		chip.visible = index < ranks.size()
+		if chip.visible:
+			chip.trait_title = ranks[index].label
+			chip.tooltip_text = ranks[index].hint
+	if cell.reproduction_retry_remaining > 0.0:
+		reproduction_row.stat_title = "Предел популяции" if russian else "Population cap"
+		reproduction_row.tooltip_text = tr("%.1f s") % cell.reproduction_retry_remaining
+	else:
+		reproduction_row.stat_title = tr("Reproduction")
+		if cell.state.energy < cell.stats.max_energy * cell.reproduction_energy_fraction:
+			reproduction_row.tooltip_text = "Недостаточно энергии для подготовки к делению" if russian else "Too little energy to prepare for division"
+		else:
+			reproduction_row.tooltip_text = ("Темп подготовки: %.0f%% · соседей: %d" if russian else "Preparation rate: %.0f%% · neighbors: %d") % [cell.reproduction_rate_factor * 100.0, cell.reproduction_neighbors]
 
 
 func _cumulative_energy_income(cell: Organism) -> float:
@@ -298,8 +356,9 @@ func _update_behavior(cell: Organism, paused: bool = false) -> void:
 
 
 func _update_genome(cell: Organism) -> void:
+	var founder_genome := cell.founder_genome
 	for gene: String in gene_rows:
-		var founder := cell.founder_genome.get_trait(gene)
+		var founder := founder_genome.get_trait(gene)
 		var inherited := cell.genome.get_trait(gene)
 		var bonus: int = cell.phenotype.trait_bonus.get(gene, 0)
 		var effective := mini(10, inherited + bonus)
@@ -310,11 +369,13 @@ func _update_genome(cell: Organism) -> void:
 			color = Color("#E38282")
 		var widgets: Array = gene_rows[gene]
 		widgets[0].text = "%s   %d → %d  ·  %+d  ·  %d" % [tr(TRAIT_NAMES.get(gene, gene)), founder, inherited, bonus, effective]
+		var delta_label := "Изменение от основателя" if TranslationServer.get_locale().begins_with("ru") else "Change from founder"
+		widgets[0].tooltip_text = "%s  %+d" % [delta_label, effective - founder]
 		widgets[0].add_theme_color_override("font_color", color)
 		widgets[1].value = effective
 		widgets[2].bg_color = color
 	for structure: String in structure_rows:
-		var founder := cell.founder_genome.get_structure_level(structure)
+		var founder := founder_genome.get_structure_level(structure)
 		var current := cell.genome.get_structure_level(structure)
 		var caption: Label = structure_rows[structure]
 		caption.text = "%s   %d → %d" % [tr(STRUCTURE_NAMES.get(structure, structure)), founder, current]

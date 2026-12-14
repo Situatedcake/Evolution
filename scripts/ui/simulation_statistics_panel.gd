@@ -128,7 +128,11 @@ func update_statistics(manager: SimulationManager) -> void:
 	genetics_chart.history = manager.statistics_history
 	var player_genes: Dictionary = manager.population_genomes.get(1, {})
 	var species: Dictionary = {}
+	var hunters := 0
+	var photosynthesizers := 0
 	for organism: Organism in manager.organisms.values():
+		hunters += int(organism.genome.get_structure_level("pseudopodia") >= 3)
+		photosynthesizers += int(organism.stats.can_photosynthesize())
 		species[organism.state.species_id] = int(species.get(organism.state.species_id, 0)) + 1
 	summary_label.text = tr("Total %d   Player %d   Passive %d   Predator %d\nBirths %d   Deaths %d   Highest generation F%d   Mutations %d\nPlayer means: mobility %.2f   feeding %.2f   thermotolerance %.2f") % [
 		manager.organisms.size(), int(species.get(1,0)), int(species.get(2,0)), int(species.get(3,0)),
@@ -137,6 +141,8 @@ func update_statistics(manager: SimulationManager) -> void:
 		float(player_genes.get("thermotolerance",0.0))]
 	if not species.has(1) and manager.simulation_time > 0.0:
 		summary_label.text = summary_label.text.get_slice("\n", 0) + "\n" + summary_label.text.get_slice("\n", 1) + "\n" + tr("Player lineage is extinct.")
+	var abilities := "Могут охотиться: %d · Могут фотосинтезировать: %d" if TranslationServer.get_locale().begins_with("ru") else "Can hunt: %d · Can photosynthesize: %d"
+	summary_label.text += "\n" + (abilities % [hunters, photosynthesizers])
 	var causes := PackedStringArray()
 	for cause: int in manager.death_causes:
 		var name_key: String = OrganismState.Death.keys()[cause]

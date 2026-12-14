@@ -24,6 +24,10 @@ $cases = [ordered]@{
     'res://scripts/tests/world_test.gd' = 'WORLD TESTS PASSED'
     'res://scripts/tests/lifecycle_test.gd' = 'LIFECYCLE TESTS PASSED'
     'res://scenes/tests/simulation_flow_test.tscn' = 'SIMULATION FLOW TESTS PASSED'
+    'res://scenes/tests/world_configuration_test.tscn' = 'WORLD CONFIGURATION TEST PASSED'
+    'res://scenes/tests/world_settlement_test.tscn' = 'WORLD SETTLEMENT TEST PASSED'
+    'res://scenes/tests/ecosystem_behavior_test.tscn' = 'ECOSYSTEM BEHAVIOR TEST PASSED'
+    'res://scenes/tests/world_environment_navigator_test.tscn' = 'WORLD ENVIRONMENT & NAVIGATOR TEST PASSED'
 }
 foreach ($resource in $cases.Keys) {
     $name = [IO.Path]::GetFileNameWithoutExtension($resource)

@@ -8,6 +8,7 @@ const SETTINGS_SCENE := preload("res://scenes/menus/settings_menu.tscn")
 const PauseMenu := preload("res://scripts/ui/simulation_pause_menu.gd")
 const MicroscopeParticles := preload("res://scripts/world/microscope_particles.gd")
 const SPEEDS := [1.0, 2.0, 4.0, 8.0]
+const Navigator := preload("res://scripts/ui/world_navigator.gd")
 
 @export_range(1, 120) var steps_per_second := 20
 @export_range(0.25, 5.0, 0.25) var offscreen_update_interval := 1.0
@@ -33,6 +34,8 @@ var inspector: OrganismInspector
 var trajectory: OrganismTrajectory
 var statistics_panel: SimulationStatisticsPanel
 var statistics_button: Button
+var navigator: Navigator
+var navigator_button: Button
 var world_information: WorldInformationPanel
 var scale_ruler: WorldScaleRuler
 var optics: CanvasLayer
@@ -59,24 +62,32 @@ func _ready() -> void:
 		get_tree().call_deferred("change_scene_to_file", CREATOR_PATH)
 		return
 	var grid := WorldGenerator.generate(GameSession.world_seed, cell_size)
+	preload("res://scripts/core/world_configuration.gd").apply_food(grid, GameSession.world_configuration)
 	manager = SimulationManager.new(grid, GameSession.world_seed)
+	manager.remains_delay = 2.5
 	manager.frame_budget_usec = 10000
 	manager.steps_per_second = steps_per_second
 	manager.offscreen_update_interval = offscreen_update_interval
 	manager.offscreen_biology_enabled = offscreen_biology_enabled
-	manager.seed_population(GameSession.initial_genome, 25, 1, grid.center)
-	manager.seed_demo_ecosystem(passive_count, predator_count)
+	preload("res://scripts/core/world_configuration.gd").seed_manager(manager, GameSession.initial_genome, GameSession.world_configuration, passive_count, predator_count)
 	inspected_point = grid.center
 	camera.setup(grid.extent)
 	water.setup(grid)
 	particles.grid = grid
 	particles.food_system = manager.food
 	particles.world_seed = GameSession.world_seed
+	manager.detritus_deposited.connect(particles.remember_detritus_origin)
+	var scenery := preload("res://scripts/world/organic_scenery.gd").new()
+	scenery.world_seed = GameSession.world_seed
+	scenery.extent = grid.extent
+	$World.add_child(scenery)
+	$World.move_child(scenery, particles.get_index())
 	cells.setup(manager)
 	trajectory = OrganismTrajectory.new()
 	$World.add_child(trajectory)
 	_setup_inspector()
 	_setup_statistics()
+	_setup_navigator()
 	_setup_world_panels()
 	_setup_visual_layers()
 	_setup_fps_label()
@@ -134,6 +145,41 @@ func _setup_statistics() -> void:
 	statistics_button.offset_bottom = 104.0
 	statistics_button.pressed.connect(_toggle_statistics)
 	hud.add_child(statistics_button)
+
+
+func _setup_navigator() -> void:
+	navigator = Navigator.new()
+	navigator.manager = manager
+	navigator.camera = camera
+	navigator.theme = hud.get_node("TopBar").theme
+	hud.add_child(navigator)
+	navigator.cell_requested.connect(_navigator_select)
+	navigator_button = Button.new()
+	navigator_button.theme = hud.get_node("TopBar").theme
+	navigator_button.pressed.connect(_toggle_navigator)
+	hud.add_child(navigator_button)
+
+
+func _navigator_select(id: int) -> void:
+	if not manager.organisms.has(id):
+		return
+	cells.selected_id = id
+	has_selection = false
+	update_hud()
+
+
+func _toggle_navigator() -> void:
+	if navigator.visible:
+		navigator.hide()
+		return
+	if statistics_panel.visible:
+		statistics_panel.hide()
+		world_information.show()
+	# Bring it over the inspector without changing its layout.
+	hud.move_child(navigator, hud.get_child_count() - 1)
+	navigator.open()
+	_layout_overlays()
+	_layout_overlays.call_deferred()
 
 
 func _setup_world_panels() -> void:
@@ -288,6 +334,14 @@ func _layout_overlays() -> void:
 	var button_top := 184.0 if compact else 88.0
 	statistics_button.size = Vector2(150.0, 38.0)
 	statistics_button.position = Vector2(view_size.x - statistics_button.size.x - 20.0, button_top)
+	if navigator_button != null:
+		navigator_button.text = "Навигатор" if GameSettings.options.language == "ru" else "Navigator"
+		navigator_button.size = Vector2(150.0, 38.0)
+		navigator_button.position = statistics_button.position - Vector2(158.0, 0.0)
+	if navigator != null:
+		var nav_size := Vector2(minf(520.0, view_size.x - 32.0), minf(610.0, view_size.y - 32.0))
+		navigator.size = nav_size
+		navigator.position = (view_size - navigator.size) * 0.5
 	var panel_top := button_top + 44.0
 	var panel_size := Vector2(minf(630.0, view_size.x - inspector_width - 54.0), minf(520.0, view_size.y - panel_top - 56.0))
 	statistics_panel.custom_minimum_size = Vector2(panel_size.x, 0)
@@ -306,7 +360,8 @@ func _process(delta: float) -> void:
 		return
 	var focused := get_viewport().gui_get_focus_owner()
 	camera.input_blocked = is_instance_valid(settings_menu) or is_instance_valid(pause_menu) \
-		or is_instance_valid(exit_dialog) or focused is LineEdit or focused is Range
+		or is_instance_valid(exit_dialog) or focused is LineEdit or focused is Range \
+		or (navigator != null and navigator.visible and focused is ItemList)
 	var view := get_canvas_transform().affine_inverse()
 	var viewport_size := get_viewport_rect().size
 	var visible_bounds := Rect2(view * Vector2.ZERO, Vector2.ZERO).expand(view * viewport_size).grow(90.0)
@@ -408,6 +463,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		if navigator != null and navigator.visible and pause_menu == null:
+			navigator.hide()
+			return
 		_toggle_pause_menu()
 		return
 	if pause_menu != null:
@@ -474,6 +532,8 @@ func _on_organism_added(id: int) -> void:
 
 
 func _on_organism_removed(id: int) -> void:
+	if camera.follow_cell != null and camera.follow_cell.state.organism_id == id:
+		camera.stop_following_cell()
 	player_ids.erase(id)
 	# OrganismLayer may clear selected_id first from the same removal signal.
 	if id != cells.selected_id and id != inspector.organism_id:
@@ -486,6 +546,8 @@ func _on_organism_removed(id: int) -> void:
 
 
 func _toggle_statistics() -> void:
+	if navigator != null:
+		navigator.hide()
 	var opening := world_information.visible
 	world_information.visible = not opening
 	Glass.fade(statistics_panel, opening)

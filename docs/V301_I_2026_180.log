@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T10:33:58
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_balance_probe_4480.log
+SEED 2026: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=80 predator=8 | births=0 deaths=0 F0 mutations=0 attacks=0 cap_hits=0
+t=120 s | player=38 passive=81 predator=8 | births=15 deaths=1 F1 mutations=1 attacks=31 cap_hits=0
+t=180 s | player=48 passive=91 predator=14 | births=46 deaths=6 F1 mutations=6 attacks=82 cap_hits=0
+SEARCH living_resets=121 stalled_window_seconds=490.05 observed_seconds=15615.30 fraction=0.031383
+DIETS { "bacterioplankton": 57, "microalgae": 20, "light": 74, "rich_organic_matter": 1, "prey": 1 } non_founder_photo=0 living_income=16338.02 living_spent=11510.42
+ECOLOGY hunters=62 photosynthetic=91 stalled_now=6 stored_E=13304.18 stocks_mass={ &"bacterioplankton": 2878289.58655349, &"microalgae": 70944.442753789, &"detritus": 326.821194884134, &"rich_organic_matter": 34037.8126324976 } consumed_mass={ &"microalgae": 1789.13293990693, &"bacterioplankton": 12340.4627412991, &"rich_organic_matter": 68.8429036473287, &"detritus": 11.2870469908467 } regenerated_algae_E=380.79 detritus_converted=0.00 decayed_mass=1650.78
+FINAL seed=2026 wall_seconds=36.90 alive={ 1: 48, 2: 91, 3: 14 } death_causes={ 4: 5, 3: 1 } births_by_group={ 1: 23, 2: 17, 3: 6 } deaths_by_group={ 2: 6 }
+DETRITUS pending=0.000 released=10.523 overflow=0.000
+GENOMES group=1 F0 cells=2 chloroplasts=0 mean=3.00 median=2.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=1 F1 cells=46 chloroplasts=0 mean=3.00 median=2.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=2 F0 cells=57 chloroplasts=57 mean=2.99 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=2 F1 cells=34 chloroplasts=34 mean=2.85 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F1 cells=12 chloroplasts=0 mean=4.58 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F0 cells=2 chloroplasts=0 mean=4.60 median=3.5 inherited_max=0.0% effective_max=0.0%
+BALANCE WARNING: fewer than three generations
+DIAGNOSTIC COMPLETE: invariant failures = 0
+Survival and speed metrics are observations, not proof of balanced ecology or rendered FPS.

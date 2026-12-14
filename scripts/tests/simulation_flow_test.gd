@@ -109,8 +109,19 @@ func run() -> void:
 		russian.language = "en"
 		GameSettings.commit(russian)
 	creator.start_button.pressed.emit()
+	creator.get_node("WorldConfiguration")._confirm()
 	await tree.scene_changed
 	var sim := tree.current_scene as Simulation
+	sim.set_process(false)
+	sim._toggle_navigator()
+	await tree.process_frame
+	await tree.process_frame
+	var nav_rect := sim.navigator.get_global_rect()
+	assert(sim.navigator.visible and nav_rect.position.x >= 0.0 and nav_rect.position.y >= 0.0)
+	assert(nav_rect.end.x <= sim.get_viewport_rect().size.x and nav_rect.end.y <= sim.get_viewport_rect().size.y)
+	sim._toggle_navigator()
+	assert(not sim.navigator.visible)
+	sim.set_process(true)
 	assert(sim != null and sim.manager.organisms.size() == 47)
 	assert(GameSession.world_seed == GameSession.DEMO_SEED)
 	assert(sim.manager.organisms[1].genome.get_traits() == expected_demo_genome)
@@ -370,10 +381,20 @@ func run() -> void:
 	var restarted_creator := tree.current_scene as Creator
 	restarted_creator.apply_demo_genome_preset()
 	restarted_creator.start_button.pressed.emit()
+	var world_menu := restarted_creator.get_node("WorldConfiguration")
+	var toggle := world_menu.get("_cannibalism") as CheckButton
+	assert(toggle != null and not toggle.button_pressed and not toggle.disabled)
+	toggle.button_pressed = true
+	assert(world_menu._configuration().cannibalism_enabled)
+	world_menu._select_preset(0)
+	assert(not toggle.button_pressed)
+	toggle.button_pressed = true
+	world_menu._confirm()
 	await tree.scene_changed
 	var restarted_sim := tree.current_scene as Simulation
 	assert(restarted_sim != null and restarted_sim.manager.organisms.size() == 47)
 	assert(GameSession.world_seed == GameSession.DEMO_SEED)
+	assert(restarted_sim.manager.cannibalism_enabled)
 	await _verify_extinction_and_restarts(restarted_sim)
 	restarted_sim = tree.current_scene as Simulation
 	if DisplayServer.get_name() != "headless":
@@ -405,6 +426,7 @@ func _verify_extinction_and_restarts(sim: Simulation) -> void:
 	await tree.scene_changed
 	var replacement := tree.current_scene as Simulation
 	assert(replacement.get_instance_id() != owner_id)
+	assert(replacement.manager.cannibalism_enabled)
 	assert(replacement.manager.organisms.size() == 47 and replacement.player_ids.size() == 25)
 	assert(replacement.manager.statistics_history.is_empty() and replacement.cells.selected_id == 0)
 	assert(not replacement.extinction_panel.visible and not replacement.manager.paused)
@@ -420,11 +442,14 @@ func _verify_extinction_and_restarts(sim: Simulation) -> void:
 	var creator := tree.current_scene as Creator
 	creator.apply_demo_genome_preset()
 	creator.start_button.pressed.emit()
+	creator.get_node("WorldConfiguration")._confirm()
 	await tree.scene_changed
 	var final := tree.current_scene as Simulation
 	assert(final.manager.organisms.size() == 47 and final.manager.simulation_time == 0.0)
 	assert(not final.trajectory.visible and not final.manager.paused and not final.extinction_panel.visible)
 	assert(final.manager.statistics_history.is_empty() and GameSession.world_seed == GameSession.DEMO_SEED)
+	assert(not final.manager.cannibalism_enabled)
+	print("CANNIBALISM TOGGLE, RESTART AND NEW WORLD PASSED")
 	print("V25 EXTINCTION AND RESTARTS PASSED")
 
 
@@ -443,9 +468,10 @@ func _capture(stem: String) -> void:
 
 func _measure_requested_graphical_matrix(first: Simulation) -> void:
 	var sim := first
+	var expanded := OS.get_cmdline_user_args().has("--profile-v30")
 	var options := GameSettings.DEFAULTS.duplicate()
 	options.vsync = false
-	for quality in [0, 1, 2]:
+	for quality: int in ([1] if expanded else [0, 1, 2]):
 		GameSettings.quality_options(quality, options)
 		GameSettings.commit(options)
 		if quality > 0:
@@ -457,10 +483,19 @@ func _measure_requested_graphical_matrix(first: Simulation) -> void:
 		sim._toggle_statistics()
 		if _captures_enabled():
 			await _capture("13_quality_%d" % quality)
-		for count in [47, 100, 150]:
+		for count: int in ([150, 300, 500, 1000] if expanded else [47, 100, 150]):
+			if expanded:
+				sim.manager.population_limit = count
 			if sim.manager.organisms.size() < count:
-				sim.manager.seed_population(GameSession.initial_genome, count - sim.manager.organisms.size(), 1, sim.manager.grid.center)
-			for speed: float in ([1.0] if count == 47 else [1.0, 4.0]):
+				var remaining := count - sim.manager.organisms.size()
+				if expanded:
+					var hunters := roundi(remaining * 0.10)
+					var passive := roundi(remaining * 0.70)
+					sim.manager.seed_population(SimulationManager.make_passive_genome(), passive, 2, sim.manager.grid.center + Vector2(220, 0), 180.0)
+					sim.manager.seed_population(SimulationManager.make_predator_genome(), hunters, 3, sim.manager.grid.center - Vector2(220, 0), 180.0)
+					remaining -= hunters + passive
+				sim.manager.seed_population(GameSession.initial_genome, remaining, 1, sim.manager.grid.center)
+			for speed: float in ([1.0, 2.0, 4.0, 8.0] if expanded else ([1.0] if count == 47 else [1.0, 4.0])):
 				sim.manager.speed = speed
 				sim.manager.paused = false
 				sim.manager._accumulator = 0.0
@@ -469,6 +504,7 @@ func _measure_requested_graphical_matrix(first: Simulation) -> void:
 					await get_tree().process_frame
 				var begin_sim := sim.manager.simulation_time
 				var begin_drop := sim.manager.dropped_simulation_time
+				var begin_count := sim.manager.organisms.size()
 				var frame_times := PackedFloat64Array()
 				var draw_calls := 0
 				var start := Time.get_ticks_usec()
@@ -487,6 +523,9 @@ func _measure_requested_graphical_matrix(first: Simulation) -> void:
 				print("V25 PERF | %d %d %.0f | %.2f fps %.3f ms %.3f p95 %.1f draw | %.3f actual %.3f queue %.3f lost" % [
 					quality, count, speed, 120.0 / elapsed, elapsed * 1000.0 / 120.0, frame_times[113], draw_calls / 120.0,
 					(sim.manager.simulation_time - begin_sim) / elapsed, sim.manager._accumulator, sim.manager.dropped_simulation_time - begin_drop])
+				if expanded:
+					print("V30 PERF DETAIL | %d @ %.0fx | %d → %d live | %.3f p99 %.3f max" % [
+						count, speed, begin_count, sim.manager.organisms.size(), frame_times[118], frame_times[119]])
 	sim.manager.paused = true
 	for locale in ["ru", "en"]:
 		options.language = locale
@@ -505,6 +544,13 @@ func _measure_requested_graphical_matrix(first: Simulation) -> void:
 					"%s %s %s -> %s / %s" % [locale, resolution, control.name, actual, logical])
 			assert(not sim.statistics_panel.get_global_rect().intersects(sim.inspector.get_global_rect()))
 			assert(not sim.statistics_button.get_global_rect().intersects(sim.hud.deaths_card.get_global_rect()))
+			sim._toggle_navigator()
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var navigator_rect := sim.navigator.get_global_rect()
+			assert(navigator_rect.position.x >= 0.0 and navigator_rect.position.y >= 0.0)
+			assert(navigator_rect.end.x <= logical.x + 0.5 and navigator_rect.end.y <= logical.y + 0.5)
+			sim._toggle_navigator()
 			print("V24 LAYOUT | %s %s 125%% OK" % [locale, resolution])
 		if _captures_enabled() and locale == "ru":
 			options.hud_scale = 100

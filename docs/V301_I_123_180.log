@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T10:33:58
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/ecosystem_balance_probe_7776.log
+SEED 123: generating standard world
+Initial: { 1: 25, 2: 80, 3: 8 }
+t=60 s | player=25 passive=79 predator=8 | births=0 deaths=1 F0 mutations=0 attacks=230 cap_hits=0
+t=120 s | player=38 passive=80 predator=8 | births=14 deaths=1 F1 mutations=2 attacks=230 cap_hits=0
+t=180 s | player=48 passive=93 predator=13 | births=42 deaths=1 F1 mutations=5 attacks=249 cap_hits=0
+SEARCH living_resets=33 stalled_window_seconds=133.65 observed_seconds=16555.50 fraction=0.008073
+DIETS { "bacterioplankton": 70, "rich_organic_matter": 11, "light": 73 } non_founder_photo=0 living_income=14928.57 living_spent=11609.43
+ECOLOGY hunters=61 photosynthetic=93 stalled_now=2 stored_E=12038.03 stocks_mass={ &"bacterioplankton": 3013842.72307993, &"microalgae": 53210.2984194038, &"detritus": 332.127892903052, &"rich_organic_matter": 32577.2355216637 } consumed_mass={ &"bacterioplankton": 12013.7221055767, &"microalgae": 138.394010810522, &"detritus": 6.32330304378365, &"rich_organic_matter": 210.991638313306 } regenerated_algae_E=21.33 detritus_converted=0.00 decayed_mass=1678.95
+FINAL seed=123 wall_seconds=36.03 alive={ 1: 48, 2: 93, 3: 13 } death_causes={ 4: 1 } births_by_group={ 1: 23, 2: 14, 3: 5 } deaths_by_group={ 2: 1 }
+DETRITUS pending=0.000 released=0.000 overflow=0.000
+GENOMES group=1 F1 cells=46 chloroplasts=0 mean=3.00 median=2.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=1 F0 cells=2 chloroplasts=0 mean=3.00 median=2.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=2 F1 cells=28 chloroplasts=28 mean=2.81 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=2 F0 cells=65 chloroplasts=65 mean=2.93 median=3.0 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F0 cells=3 chloroplasts=0 mean=4.67 median=3.5 inherited_max=0.0% effective_max=0.0%
+GENOMES group=3 F1 cells=10 chloroplasts=0 mean=4.48 median=3.0 inherited_max=0.0% effective_max=0.0%
+BALANCE WARNING: fewer than three generations
+DIAGNOSTIC COMPLETE: invariant failures = 0
+Survival and speed metrics are observations, not proof of balanced ecology or rendered FPS.

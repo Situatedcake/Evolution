@@ -1,0 +1,69 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START: 2026-12-14T11:04:45
+Log: C:/Users/situa/AppData/Roaming/Godot/app_userdata/ePrototype/world_settlement_test.log
+STAGE 1: configuration and backward compatibility
+PASS: Demo selects legacy layout
+PASS: Standard selects safe colonies
+PASS: Reject unknown distribution
+PASS: Reject non-boolean safety
+PASS: Reject contradictory demo safety
+PASS: v2.7.1 configuration remains valid
+STAGE 2: original demo (seed 52)
+PASS: Demo count and limit
+PACKS hunters=4 closest non-hunter=364.6
+PASS: Demo: separated predator pairs
+PASS: Demo matches direct seeding positions and energy
+PACKS hunters=4 closest non-hunter=364.6
+PASS: Legacy configuration: separated predator pairs
+PASS: Old dictionaries preserve local positions
+STAGE 3: standard colonies on seeds 52, 123, 2026
+PASS: Seed 52: 113 cells in correct groups
+PASS: Seed 52: All predators outside safety radius
+PASS: Seed 52: All cells within map
+PACKS hunters=8 closest non-hunter=1653.1
+PASS: Seed 52: Predators in small packs outside perception range
+PASS: Seed 52: Passive colonies occupy multiple sectors
+PASS: Seed 52: Predators occupy multiple sectors
+PASS: Seed 52: Spatial index consistent
+PASS: Seed 52: No artificial births or deaths
+PASS: Seed 123: 113 cells in correct groups
+PASS: Seed 123: All predators outside safety radius
+PASS: Seed 123: All cells within map
+PACKS hunters=8 closest non-hunter=1448.8
+PASS: Seed 123: Predators in small packs outside perception range
+PASS: Seed 123: Passive colonies occupy multiple sectors
+PASS: Seed 123: Predators occupy multiple sectors
+PASS: Seed 123: Spatial index consistent
+PASS: Seed 123: No artificial births or deaths
+PASS: Same seed reproduces layout and energy
+PASS: Seed 2026: 113 cells in correct groups
+PASS: Seed 2026: All predators outside safety radius
+PASS: Seed 2026: All cells within map
+PACKS hunters=8 closest non-hunter=748.2
+PASS: Seed 2026: Predators in small packs outside perception range
+PASS: Seed 2026: Passive colonies occupy multiple sectors
+PASS: Seed 2026: Predators occupy multiple sectors
+PASS: Seed 2026: Spatial index consistent
+PASS: Seed 2026: No artificial births or deaths
+STAGE 4: uniform distribution and edge configurations
+PASS: Uniform: exact counts
+PASS: Uniform: dispersed and safe
+PACKS hunters=8 closest non-hunter=326.7
+PASS: Uniform: safe packs outside prey range
+PASS: Zero passive: no artificial prey
+PACKS hunters=8 closest non-hunter=2778.6
+PASS: Zero passive: predators placed safely
+PACKS hunters=5 closest non-hunter=759.4
+PASS: Five predators form a pair and a trio
+PASS: Zero predators: no artificial hunters
+PASS: Player-only configuration
+PACKS hunters=40 closest non-hunter=1740.4
+PASS: One prey and forty predators: exact counts and safety
+PASS: Safety can be disabled
+PASS: Experimental: 320 founders and limit 1000
+PACKS hunters=20 closest non-hunter=360.4
+PASS: Experimental: safe positions
+PASS: Population cap still enforced
+RESULT: 49 passed / 0 failed
+WORLD SETTLEMENT TEST PASSED
